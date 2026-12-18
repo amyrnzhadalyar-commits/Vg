@@ -45,18 +45,20 @@ button:disabled{opacity:.35;cursor:not-allowed}
 #hpFill{height:100%;width:100%;background:linear-gradient(90deg,#ef4444,#f97316);transition:width .15s}
 #waveTxt{position:absolute;left:14px;top:36px;font-size:12px;font-weight:800;color:#ffd24d;text-shadow:0 2px 4px #000}
 #killTxt{position:absolute;left:14px;top:54px;font-size:11px;color:#e2e8f0;text-shadow:0 2px 4px #000}
-#todTxt{position:absolute;left:14px;top:72px;font-size:14px;font-weight:800;color:#fbbf24;text-shadow:0 2px 4px #000}
-#timeTxt{position:absolute;left:14px;top:94px;font-size:10px;color:#e2e8f0;font-weight:700;text-shadow:0 2px 4px #000}
+#zombieCountTxt{position:absolute;left:14px;top:72px;font-size:11px;color:#ef4444;text-shadow:0 2px 4px #000;font-weight:800}
+#todTxt{position:absolute;left:14px;top:90px;font-size:14px;font-weight:800;color:#fbbf24;text-shadow:0 2px 4px #000}
+#timeTxt{position:absolute;left:14px;top:112px;font-size:10px;color:#e2e8f0;font-weight:700;text-shadow:0 2px 4px #000}
 #coinTxt{position:absolute;right:14px;top:14px;font-size:16px;font-weight:900;color:#facc15;text-shadow:0 2px 4px #000}
 #topShopBtn{position:absolute;right:14px;top:42px;pointer-events:auto;background:rgba(0,0,0,.75);border:1px solid rgba(255,210,77,.55);color:#ffd24d;padding:7px 12px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer;width:auto}
 #packBtn{position:absolute;right:14px;top:78px;pointer-events:auto;background:rgba(0,0,0,.75);border:1px solid rgba(168,85,247,.55);color:#c084fc;padding:7px 12px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer;width:auto}
+#mapBtn{position:absolute;right:14px;top:114px;pointer-events:auto;background:rgba(0,0,0,.75);border:1px solid rgba(56,189,248,.65);color:#38bdf8;padding:7px 12px;border-radius:8px;font-size:11px;font-weight:900;cursor:pointer;width:auto}
 #voiceBtn{position:absolute;left:50%;top:6px;transform:translateX(-50%);pointer-events:auto;background:rgba(0,0,0,.75);border:2px solid #64748b;color:#fff;padding:6px 12px;border-radius:10px;font-size:10px;font-weight:900;cursor:pointer;width:auto;display:none;z-index:15}
-#playerListPanel{position:absolute;left:14px;top:118px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:8px;min-width:130px;display:none;font-size:11px;max-height:150px;overflow-y:auto}
+#playerListPanel{position:absolute;left:14px;top:140px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:8px;min-width:130px;display:none;font-size:11px;max-height:150px;overflow-y:auto}
 #playerListPanel.show{display:block}
 #playerListPanel .plp-title{font-size:9px;color:#facc15;font-weight:900;margin-bottom:4px}
 .plp-item{display:flex;gap:5px;padding:2px 0;color:#e2e8f0;font-weight:700;font-size:10px}
 .plp-item .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
-#minimapWrap{position:absolute;right:14px;top:118px;width:120px;height:120px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,.4);background:rgba(5,12,8,.72);pointer-events:none}
+#minimapWrap{position:absolute;right:14px;top:155px;width:140px;height:140px;border-radius:50%;overflow:hidden;border:3px solid #facc15;background:rgba(5,12,8,.85);pointer-events:auto;box-shadow:0 0 20px rgba(250,204,21,.4);cursor:pointer}
 #minimapCanvas{width:100%;height:100%;display:block}
 #weaponTxt{position:absolute;right:14px;bottom:14px;font-size:12px;font-weight:800;color:#e2e8f0;background:rgba(0,0,0,.55);padding:6px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.2)}
 #reloadTxt{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);font-size:11px;font-weight:900;color:#ffb020;display:none}
@@ -119,7 +121,7 @@ body.has-touch #touch{display:block}
 <div id="menu">
 <div class="card">
 <h1>DEAD ZONE</h1>
-<div class="sub">v10 — نقشه کامل · فروشگاه · روز روشن · مینی‌مپ</div>
+<div class="sub">v10 — نقشه · خورشید · زامبی · ماشین · سختی بالا</div>
 <div id="authSection">
   <div class="row"><button id="quickPlayBtn" class="byellow" style="font-size:15px;padding:14px">▶ بازی سریع (تک‌نفره)</button></div>
   <div style="text-align:center;color:#64748b;font-size:10px;margin:8px 0">— یا با حساب کاربری —</div>
@@ -161,13 +163,15 @@ body.has-touch #touch{display:block}
   <div id="hpWrap"><div id="hpFill"></div></div>
   <div id="waveTxt">WAVE 1</div>
   <div id="killTxt">KILLS 0</div>
+  <div id="zombieCountTxt">🧟 0</div>
   <div id="todTxt">☀️</div>
   <div id="timeTxt">DAY 08:00</div>
   <div id="coinTxt">$0</div>
   <button id="topShopBtn">🛒 SHOP</button>
   <button id="packBtn">🎒 BAG</button>
+  <button id="mapBtn">🗺️ MAP</button>
   <button id="voiceBtn">🎤 MIC</button>
-  <div id="minimapWrap"><canvas id="minimapCanvas" width="120" height="120"></canvas></div>
+  <div id="minimapWrap"><canvas id="minimapCanvas" width="140" height="140"></canvas></div>
   <div id="comboTxt">x2</div>
   <div id="weaponTxt">PISTOL · 12/48</div>
   <div id="reloadTxt">RELOADING...</div>
@@ -193,6 +197,7 @@ body.has-touch #touch{display:block}
 <div id="shopModal" class="modal"><div class="modalCard"><h2>🛒 SHOP</h2><div id="shopCoins" style="font-size:16px;font-weight:900;color:#facc15;margin-bottom:8px">$0</div><div class="shopList" id="shopList"></div><button id="shopCloseBtn" class="bgh">CLOSE</button></div></div>
 <div id="invModal" class="modal"><div class="modalCard"><h2>🎒 BACKPACK</h2><div class="shopList" id="invList"></div><button id="invCloseBtn" class="bgh">CLOSE</button></div></div>
 <div id="accountModal" class="modal"><div class="modalCard"><h2>👤 حساب کاربری</h2><div id="accStats"></div><div style="margin-top:10px"><h2>🛍️ فروشگاه اکانت</h2><div class="shopList" id="accShopList"></div></div><button id="accCloseBtn" class="bgh">CLOSE</button></div></div>
+<div id="fullMap" class="modal"><div class="modalCard" style="max-width:560px"><h2>🗺️ نقشهٔ کامل</h2><canvas id="fullMapCanvas" width="520" height="520" style="width:100%;border-radius:8px;background:#0a1218;display:block"></canvas><div style="display:flex;gap:8px;margin-top:8px;font-size:10px;flex-wrap:wrap;justify-content:center"><span style="color:#60a5fa">▲ شما</span><span style="color:#ef4444">● زامبی</span><span style="color:#ffd24d">■ خانه</span><span style="color:#ff3333">S فروشگاه</span><span style="color:#4ade80">● غذا</span><span style="color:#38bdf8">● ماشین</span><span style="color:#facc15">■ سکه</span></div><button id="fullMapClose" class="bgh" style="margin-top:10px">CLOSE</button></div></div>
 <div id="gameOver" class="modal"><div class="modalCard"><h1>YOU DIED</h1><div id="goStats"></div><button id="restartBtn" class="bb" style="margin-bottom:8px">RESTART</button><button id="backMenuBtn" class="bgh">بازگشت به منو</button></div></div>
 
 <script>
@@ -211,8 +216,8 @@ var SHOP = { x: 0, z: -90, w: 10, d: 8 };
 var LAKE = { x: 240, z: 100, r: 28 };
 var FOREST = { x: 0, z: -290, radius: 60 };
 var BOUNDS = { player: 420, wallR: 470 };
-var DAY_DURATION = 600;   // 10 دقیقه روز کامل روشن
-var NIGHT_DURATION = 180; // 3 دقیقه شب
+var DAY_DURATION = 600;
+var NIGHT_DURATION = 180;
 
 var SERVERS = [
   { id:'spongebob', name:'باب اسفنجی', topic:'deadzone_v10_spongebob' },
@@ -325,10 +330,10 @@ var currentServer = SERVERS[0];
 var hostId=null, hostTs=0, hostHeartbeatT=0, hostCheckT=0;
 var remotePlayers = new Map();
 var coinIdCounter=1, zombieIdCounter=1, foodIdCounter=1;
-var lastNetSyncT=0, lastHostBroadcastT=0, hudTimer=0, mapTimer=0;
+var lastNetSyncT=0, lastHostBroadcastT=0, hudTimer=0, mapTimer=0, fullMapTimer=0;
 var gameStartTime=0, gameLoopStarted=false;
 var mqttClient=null, topicBase='';
-var colliders=[], houses=[];
+var colliders=[], houses=[], cars=[];
 var zombies=[], coins=[], foodItems=[], dmgNumbers=[], fireflies=[];
 var tracersPool=[], bloodPool=[];
 var projectiles=[], explosions=[], fireZones=[];
@@ -433,7 +438,9 @@ var SFX = {
   boss: function(){ this.tone('sawtooth',190,55,1.6,0.2); this.tone('sine',60,28,1.9,0.24); },
   boom: function(){ this.tone('sawtooth',80,30,0.6,0.25); },
   door: function(){ this.tone('sine',380,620,0.18,0.11); },
-  pickup: function(){ this.tone('sine',600,900,0.1,0.09); }
+  pickup: function(){ this.tone('sine',600,900,0.1,0.09); },
+  carEnter: function(){ this.tone('sine',300,500,0.15,0.12); },
+  carExit: function(){ this.tone('sine',500,300,0.15,0.12); }
 };
 
 // ===================== VOICE =====================
@@ -621,7 +628,7 @@ function updatePlayerList(){
   });
 }
 
-// ===================== COLLISION HELPERS =====================
+// ===================== COLLISION =====================
 function isPointBlocked(x, z, radius){
   for(var i = 0; i < colliders.length; i++){
     var c = colliders[i];
@@ -685,17 +692,13 @@ function freshPlayer(){
   var hx = Math.cos(angle) * HOUSE_RING_RADIUS;
   var hz = Math.sin(angle) * HOUSE_RING_RADIUS;
 
-  // Spawn OUTSIDE the front door (south side of house), clear of colliders
   var spawnX = hx;
   var spawnZ = hz - HOUSE_HALF - 6.5;
-  // If blocked by something (e.g. farm), move a bit east/west
   if(isPointBlocked(spawnX, spawnZ, 0.8)){
-    spawnX = hx + 3.0;
-    spawnZ = hz - HOUSE_HALF - 7.5;
+    spawnX = hx + 3.0; spawnZ = hz - HOUSE_HALF - 7.5;
   }
   if(isPointBlocked(spawnX, spawnZ, 0.8)){
-    spawnX = hx - 3.0;
-    spawnZ = hz - HOUSE_HALF - 8.0;
+    spawnX = hx - 3.0; spawnZ = hz - HOUSE_HALF - 8.0;
   }
 
   var bonusHp = 0, bonusSpeed = 0, bonusAmmo = 0, luckMult = 1;
@@ -732,8 +735,9 @@ function freshPlayer(){
     reloading:false, reloadT:0, fireCd:0,
     dashT:0, dashCd:0, invuln:0,
     houseIdx:idx, luckMult:luckMult,
-    inv:{ food:{ beans:1, tuna:0, rawMeat:0, herb:0, vegetable:0, ghormeh:0 } },
-    skin:mySkin.id, name:myName || 'Player', alive:true, id:myId
+    inv:{ food:{ beans:0, tuna:0, rawMeat:0, herb:0, vegetable:0, ghormeh:0 } },
+    skin:mySkin.id, name:myName || 'Player', alive:true, id:myId,
+    inCar: null
   };
 }
 
@@ -760,7 +764,7 @@ function initThree(){
     } catch(e){}
   }
 
-  colliders.length = 0; houses.length = 0;
+  colliders.length = 0; houses.length = 0; cars.length = 0;
   zombies.length = 0; coins.length = 0; foodItems.length = 0; fireflies.length = 0;
   tracersPool.length = 0; bloodPool.length = 0; dmgNumbers.length = 0;
   projectiles.length = 0; explosions.length = 0; fireZones.length = 0;
@@ -774,7 +778,7 @@ function initThree(){
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.2;
   renderer.shadowMap.enabled = !isMobile;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -782,22 +786,22 @@ function initThree(){
   scene.background = new THREE.Color(0x8fd3ff);
   scene.fog = new THREE.FogExp2(0xcbe8ff, 0.0012);
 
-  camera = new THREE.PerspectiveCamera(55, window.innerWidth/window.innerHeight, 0.3, 1400);
-  camera.position.set(0, 18, 22);
-  camera.lookAt(0, 0.6, 5);
+  // Camera tilted to see sky
+  camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.3, 1400);
+  camera.position.set(0, 6, 14);
+  camera.lookAt(0, 2, 1);
 
-  // Lights - bright daytime
-  hemi = new THREE.HemisphereLight(0xdfeeff, 0x6e8f4a, 0.85); scene.add(hemi);
-  ambLight = new THREE.AmbientLight(0xffffff, 0.45); scene.add(ambLight);
+  hemi = new THREE.HemisphereLight(0xeaf4ff, 0x7a9a52, 0.9); scene.add(hemi);
+  ambLight = new THREE.AmbientLight(0xffffff, 0.5); scene.add(ambLight);
 
-  sun = new THREE.DirectionalLight(0xfff6dc, 2.2);
-  sun.position.set(120, 180, 90); sun.castShadow = !isMobile;
+  sun = new THREE.DirectionalLight(0xfff6dc, 2.4);
+  sun.position.set(150, 100, -400); sun.castShadow = !isMobile;
   if(sun.castShadow){
     var shSize = 1024;
     sun.shadow.mapSize.width = shSize; sun.shadow.mapSize.height = shSize;
     sun.shadow.camera.left = -220; sun.shadow.camera.right = 220;
     sun.shadow.camera.top = 220; sun.shadow.camera.bottom = -220;
-    sun.shadow.camera.near = 1; sun.shadow.camera.far = 600;
+    sun.shadow.camera.near = 1; sun.shadow.camera.far = 700;
     sun.shadow.bias = -0.0004;
   }
   scene.add(sun);
@@ -836,10 +840,11 @@ function buildSkyDome(){
   c.width = 32; c.height = 256;
   var ctx = c.getContext('2d');
   var grad = ctx.createLinearGradient(0, 0, 0, 256);
-  grad.addColorStop(0.0, '#2f7fe0');
-  grad.addColorStop(0.45, '#69b8f5');
-  grad.addColorStop(0.75, '#b9e4ff');
-  grad.addColorStop(1.0, '#e8f7ff');
+  grad.addColorStop(0.0, '#1c6fd4');
+  grad.addColorStop(0.4, '#5ab2f2');
+  grad.addColorStop(0.7, '#a8dbff');
+  grad.addColorStop(0.88, '#e5f5ff');
+  grad.addColorStop(1.0, '#fff8e8');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 32, 256);
   var tex = new THREE.CanvasTexture(c);
@@ -852,29 +857,34 @@ function buildSkyDome(){
 }
 
 function buildSunAndMoon(){
-  // Sun
+  // Visual sun - at (150, 100, -400) which is visible at top of screen
   sunGroup = new THREE.Group();
   var sunBall = new THREE.Mesh(
-    new THREE.SphereGeometry(28, 16, 12),
+    new THREE.SphereGeometry(45, 20, 14),
     new THREE.MeshBasicMaterial({ color: 0xfff3a0, fog: false })
   );
-  sunBall.position.set(260, 380, 180);
+  sunBall.position.set(150, 100, -400);
   sunGroup.add(sunBall);
   var glow = new THREE.Mesh(
-    new THREE.SphereGeometry(46, 16, 12),
-    new THREE.MeshBasicMaterial({ color: 0xffe066, transparent: true, opacity: 0.28, fog: false })
+    new THREE.SphereGeometry(70, 20, 14),
+    new THREE.MeshBasicMaterial({ color: 0xffe066, transparent: true, opacity: 0.35, fog: false })
   );
   glow.position.copy(sunBall.position);
   sunGroup.add(glow);
+  var glow2 = new THREE.Mesh(
+    new THREE.SphereGeometry(110, 20, 14),
+    new THREE.MeshBasicMaterial({ color: 0xffcc33, transparent: true, opacity: 0.15, fog: false })
+  );
+  glow2.position.copy(sunBall.position);
+  sunGroup.add(glow2);
   scene.add(sunGroup);
 
-  // Moon
   moonGroup = new THREE.Group();
   var moon = new THREE.Mesh(
-    new THREE.SphereGeometry(24, 16, 12),
+    new THREE.SphereGeometry(30, 16, 12),
     new THREE.MeshBasicMaterial({ color: 0xe8e4cc, fog: false })
   );
-  moon.position.set(-260, 340, -280);
+  moon.position.set(-200, 180, -400);
   moonGroup.add(moon);
   moonGroup.visible = false;
   scene.add(moonGroup);
@@ -904,7 +914,6 @@ function makeGroundTexture(){
     x.fillStyle = 'rgb('+r+','+g+','+b+')';
     x.fillRect(Math.random()*512, Math.random()*512, 1+Math.random()*2.5, 1+Math.random()*2.5);
   }
-  // subtle lighter patches
   for(var p = 0; p < 40; p++){
     x.fillStyle = 'rgba(140,210,90,0.08)';
     x.beginPath();
@@ -951,7 +960,6 @@ function buildArena(){
     new THREE.MeshStandardMaterial({ map: makeGroundTexture(), roughness: 0.95 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = !isMobile; scene.add(ground);
 
-  // Boundary wall ring
   var wallMat = new THREE.MeshStandardMaterial({ color: 0x5a6068, roughness: 0.9 });
   var wallN = 100;
   for(var i = 0; i < wallN; i++){
@@ -965,7 +973,6 @@ function buildArena(){
     scene.add(m);
   }
 
-  // Scattered crates, barrels, rocks (deterministic-ish random around map, avoiding structures)
   var crateMat = new THREE.MeshStandardMaterial({ color: 0x8a6030, roughness: 0.9 });
   var barrelMat = new THREE.MeshStandardMaterial({ color: 0xcc3b2a, roughness: 0.7, metalness: 0.3 });
   var rockMat = new THREE.MeshStandardMaterial({ color: 0x7a7e85, roughness: 0.95 });
@@ -1006,7 +1013,6 @@ function buildArena(){
 }
 
 function buildAllHouses(){
-  // Always build all 10 houses so neighborhood is full in both solo and online
   for(var idx = 0; idx < HOUSE_SLOTS; idx++){
     var angle = (idx / HOUSE_SLOTS) * Math.PI * 2;
     var x = Math.cos(angle) * HOUSE_RING_RADIUS;
@@ -1019,7 +1025,6 @@ function buildAllHouses(){
 }
 
 function buildYardTreesForHouse(HX, HZ, idx){
-  // Place 3-4 trees around each house (avoiding house, farm, parking, road south)
   var offsets = [
     { dx: -15, dz: 6 },
     { dx: 5, dz: -13 },
@@ -1062,7 +1067,6 @@ function buildParkingForHouse(HX, HZ, idx){
   var asphaltMat = new THREE.MeshStandardMaterial({ color: 0x555a62, roughness: 0.92 });
   var lot = new THREE.Mesh(new THREE.BoxGeometry(10, 0.08, 8), asphaltMat);
   lot.position.set(px, 0.04, pz); lot.receiveShadow = !isMobile; scene.add(lot);
-  // Parking lines
   var lineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
   for(var l = -3; l <= 3; l += 2){
     var ln = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.02, 6.5), lineMat);
@@ -1087,7 +1091,22 @@ function buildParkingForHouse(HX, HZ, idx){
   carGroup.position.set(px, 0, pz); carGroup.rotation.y = Math.PI / 2;
   carGroup.traverse(function(o){ if(o.isMesh){ o.castShadow = !isMobile; o.receiveShadow = !isMobile; } });
   scene.add(carGroup);
-  colliders.push({ x:px, z:pz, hx:1.1, hz:2.1 });
+
+  var carCollider = { x:px, z:pz, hx:1.1, hz:2.1, car:true };
+  colliders.push(carCollider);
+
+  var car = {
+    group: carGroup,
+    x: px, z: pz,
+    angle: 0,
+    baseAngle: Math.PI / 2,
+    speed: 0,
+    maxSpeed: 18,
+    collider: carCollider,
+    id: 'car' + idx
+  };
+  cars.push(car);
+
   var label = makeLabelSprite('PARKING', '#fbbf24', 1.7);
   label.position.set(px, 2.8, pz); scene.add(label);
 }
@@ -1136,7 +1155,6 @@ function buildHouseAt(HX, HZ, idx){
   var wWall = new THREE.Mesh(new THREE.BoxGeometry(wallT, wallH, 9), wallMat); wWall.position.set(-half, wallH/2, 0); g.add(wWall);
   var roof = new THREE.Mesh(new THREE.BoxGeometry(9.7, 0.35, 9.7), roofMat); roof.position.set(0, wallH + 0.175, 0); g.add(roof);
 
-  // Bed
   var bed = new THREE.Group();
   var bedBase = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.4, 3.2), new THREE.MeshStandardMaterial({ color: 0x5a4030, roughness: 0.85 }));
   bedBase.position.y = 0.4; bed.add(bedBase);
@@ -1146,7 +1164,6 @@ function buildHouseAt(HX, HZ, idx){
   pillow.position.set(0, 0.98, -1.1); bed.add(pillow);
   bed.position.set(-3.15, 0, 0); g.add(bed);
 
-  // Fridge
   var fridge = new THREE.Group();
   var fBody = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.9, 0.8), new THREE.MeshStandardMaterial({ color: 0xf0f4f5, roughness: 0.35, metalness: 0.5 }));
   fBody.position.y = 0.95; fridge.add(fBody);
@@ -1181,13 +1198,12 @@ function buildHouseAt(HX, HZ, idx){
   houses.push({ x:HX, z:HZ, hw:half, group:g, door:door, bed:bed, fridge:fridge });
 }
 
-// ===================== SHOP (FULL with shelves + fridge + seller) =====================
+// ===================== SHOP =====================
 function buildShop(){
   var SX = SHOP.x, SZ = SHOP.z, W = SHOP.w, D = SHOP.d, H = 4;
   var halfW = W / 2, halfD = D / 2;
   var g = new THREE.Group(); g.position.set(SX, 0, SZ);
 
-  // Plaza around shop
   var plaza = new THREE.Mesh(new THREE.CircleGeometry(16, 28),
     new THREE.MeshStandardMaterial({ color: 0xb8a888, roughness: 0.95 }));
   plaza.rotation.x = -Math.PI / 2;
@@ -1195,32 +1211,26 @@ function buildShop(){
   plaza.receiveShadow = !isMobile;
   scene.add(plaza);
 
-  // Floor
   var floor = new THREE.Mesh(new THREE.BoxGeometry(W, 0.15, D),
     new THREE.MeshStandardMaterial({ color: 0x9a7040, roughness: 0.9 }));
   floor.position.y = 0.08; g.add(floor);
 
-  // Walls (back, left, right) - front open
   var wallMat = new THREE.MeshStandardMaterial({ color: 0xc09a6a, roughness: 0.85 });
   var backWall = new THREE.Mesh(new THREE.BoxGeometry(W, H, 0.3), wallMat); backWall.position.set(0, H/2, -halfD); g.add(backWall);
   var leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.3, H, D), wallMat); leftWall.position.set(-halfW, H/2, 0); g.add(leftWall);
   var rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.3, H, D), wallMat); rightWall.position.set(halfW, H/2, 0); g.add(rightWall);
 
-  // Roof frame
   var roof = new THREE.Mesh(new THREE.BoxGeometry(W+0.5, 0.3, D+0.5),
     new THREE.MeshStandardMaterial({ color: 0xcc3333, roughness: 0.9, transparent: true, opacity: 0.45 }));
   roof.position.set(0, H + 0.15, 0); g.add(roof);
 
-  // Awning
   var awning = new THREE.Mesh(new THREE.BoxGeometry(W+0.8, 0.15, 2.2),
     new THREE.MeshStandardMaterial({ color: 0xe63946, roughness: 0.85 }));
   awning.position.set(0, H - 0.4, halfD + 1.0); awning.rotation.x = -0.35; g.add(awning);
 
-  // Sign
   var sign = makeLabelSprite('SHOP', '#ffe066', 6.5);
   sign.position.set(0, H + 1.6, 0); g.add(sign);
 
-  // Counter
   var counterMat = new THREE.MeshStandardMaterial({ color: 0xa06b35, roughness: 0.85 });
   var counter = new THREE.Mesh(new THREE.BoxGeometry(8, 1.0, 0.7), counterMat);
   counter.position.set(0, 0.5, -halfD + 1.6); g.add(counter);
@@ -1228,7 +1238,6 @@ function buildShop(){
     new THREE.MeshStandardMaterial({ color: 0xc89050, roughness: 0.7 }));
   counterTop.position.set(0, 1.05, -halfD + 1.6); g.add(counterTop);
 
-  // SELLER
   var keeper = new THREE.Group();
   var kBody = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.45, 1.25, 10),
     new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.8 }));
@@ -1247,7 +1256,6 @@ function buildShop(){
   var sellerLabel = makeLabelSprite('SELLER', '#4ade80', 1.6);
   sellerLabel.position.set(0, 2.55, -halfD + 0.9); g.add(sellerLabel);
 
-  // Shelves with products
   var shelfMat = new THREE.MeshStandardMaterial({ color: 0xa06b35, roughness: 0.85 });
   var productColors = [0xe63946, 0x2a9d8f, 0x3a86ff, 0xffbe0b, 0x8338ec, 0xfb5607, 0x06d6a0, 0xf4a261];
 
@@ -1280,7 +1288,6 @@ function buildShop(){
   buildShelfWall(-1);
   buildShelfWall(1);
 
-  // Glass fridge with bottles
   var fridgeGroup = new THREE.Group();
   var fw = 1.6, fh = 2.4, fd = 0.85;
   var frameMat = new THREE.MeshStandardMaterial({ color: 0x222436, metalness: 0.7, roughness: 0.35 });
@@ -1328,10 +1335,8 @@ function buildShop(){
   fridgeGroup.position.set(halfW - 1.1, 0, -halfD + 1.0);
   g.add(fridgeGroup);
 
-  // Interior bright light
   var shopLight = new THREE.PointLight(0xfff0cc, 2.5, 24); shopLight.position.set(0, 3.6, 0.5); g.add(shopLight);
 
-  // Display crates of produce outside shop front
   var crateMat = new THREE.MeshStandardMaterial({ color: 0x9a6a35, roughness: 0.9 });
   var produceColors = [0xff4444, 0xffaa22, 0x44cc44, 0xdd44dd];
   for(var cIdx = 0; cIdx < 4; cIdx++){
@@ -1353,14 +1358,12 @@ function buildShop(){
   g.traverse(function(o){ if(o.isMesh){ o.castShadow = !isMobile; o.receiveShadow = !isMobile; } });
   scene.add(g);
 
-  // Colliders (walls, counter, fridge; front open)
   colliders.push({ x:SX, z:SZ - halfD, hx:halfW, hz:0.15 });
   colliders.push({ x:SX - halfW, z:SZ, hx:0.15, hz:halfD });
   colliders.push({ x:SX + halfW, z:SZ, hx:0.15, hz:halfD });
   colliders.push({ x:SX, z:SZ - halfD + 1.6, hx:4, hz:0.35 });
   colliders.push({ x:SX + halfW - 1.1, z:SZ - halfD + 1.0, hx:0.85, hz:0.5 });
 
-  // Lamps near shop
   for(var li = 0; li < 4; li++){
     var ang = li * Math.PI/2 + Math.PI/4;
     addLamp(SX + Math.cos(ang) * 13, SZ + 4 + Math.sin(ang) * 13);
@@ -1373,16 +1376,15 @@ function addLamp(x, z){
     new THREE.MeshStandardMaterial({ color: 0x2a2e35, roughness: 0.7, metalness: 0.5 }));
   pole.position.y = 2.1; g.add(pole);
   var lampHead = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 6),
-    new THREE.MeshStandardMaterial({ color: 0xfff2b0, emissive: 0xffcc55, emissiveIntensity: 0.8 }));
+    new THREE.MeshStandardMaterial({ color: 0xfff2b0, emissive: 0xffcc55, emissiveIntensity: 0.5 }));
   lampHead.position.y = 4.25; g.add(lampHead);
   g.position.set(x, 0, z);
   scene.add(g);
   colliders.push({ x:x, z:z, r:0.5 });
 }
 
-// ===================== NATURE (Forest + Scattered Trees + Bushes + Flowers + Grass) =====================
+// ===================== NATURE =====================
 function buildNature(){
-  // Dense forest
   var f = FOREST;
   var treeCount = isMobile ? 35 : 65;
   var placed = 0, tries = 0;
@@ -1397,7 +1399,6 @@ function buildNature(){
     placed++;
   }
 
-  // Scattered trees across entire map (including near neighborhood!)
   var scatterCount = isMobile ? 90 : 160;
   placed = 0; tries = 0;
   while(placed < scatterCount && tries < 1500){
@@ -1409,7 +1410,6 @@ function buildNature(){
     if(dist2D(tx2, tz2, FOREST.x, FOREST.z) < FOREST.radius) continue;
     if(dist2D(tx2, tz2, LAKE.x, LAKE.z) < LAKE.r + 5) continue;
     if(Math.abs(tx2 - SHOP.x) < 15 && Math.abs(tz2 - SHOP.z) < 13) continue;
-    // Don't block roads near player spawn/door: keep clear zone just south of doors
     var nearDoorClear = false;
     for(var h = 0; h < houses.length; h++){
       var hs = houses[h];
@@ -1421,7 +1421,6 @@ function buildNature(){
     placed++;
   }
 
-  // Bushes
   var mats = [
     new THREE.MeshStandardMaterial({ color: 0x2f8a3a, roughness: 0.95 }),
     new THREE.MeshStandardMaterial({ color: 0x45a04a, roughness: 0.95 })
@@ -1443,7 +1442,6 @@ function buildNature(){
     placed++;
   }
 
-  // Flowers
   var colors = [0xff5577, 0xffee55, 0xff99cc, 0xaa88ff, 0xffffff, 0xff8844];
   var fmax = isMobile ? 80 : 180;
   placed = 0; tries = 0;
@@ -1466,7 +1464,6 @@ function buildNature(){
     placed++;
   }
 
-  // Grass instanced
   var grassTex = makeGrassTexture();
   var geo = new THREE.PlaneGeometry(1.4, 1.4);
   var mat = new THREE.MeshLambertMaterial({ map:grassTex, alphaTest:0.4, side:THREE.DoubleSide });
@@ -1494,13 +1491,11 @@ function buildNature(){
 
 function buildLake(){
   var LX = LAKE.x, LZ = LAKE.z, R = LAKE.r;
-  // Sand ring
   var sand = new THREE.Mesh(new THREE.CircleGeometry(R + 4, 28),
     new THREE.MeshStandardMaterial({ color: 0xd9c88a, roughness: 0.95 }));
   sand.rotation.x = -Math.PI / 2; sand.position.set(LX, 0.03, LZ);
   sand.receiveShadow = !isMobile;
   scene.add(sand);
-  // Water
   var waterMat = new THREE.MeshStandardMaterial({
     color: 0x3a9ad0, metalness: 0.5, roughness: 0.15, transparent: true, opacity: 0.9 });
   var water = new THREE.Mesh(new THREE.CircleGeometry(R, isMobile ? 24 : 40), waterMat);
@@ -1586,24 +1581,25 @@ function buildPlayer(skinColor, accentColor, castShadow){
   return { group:g, legL:legL, legR:legR, gun:gun, beam:beam, bulb:bulb, spot:spot, spotTarget:spotTarget };
 }
 
+// ===================== ZOMBIE MESH (contrasting colors) =====================
 function buildZombieMesh(type){
   var defs = {
-    walker: { color: 0x8fa36b, scale: 1.0 },
-    runner: { color: 0x9bb872, scale: 0.92 },
-    brute:  { color: 0x6f8d5f, scale: 1.55 },
-    boss:   { color: 0x5c7840, scale: 2.0 }
+    walker: { color: 0xd0a0a0, scale: 1.0 },
+    runner: { color: 0xffb070, scale: 0.95 },
+    brute:  { color: 0x606080, scale: 1.55 },
+    boss:   { color: 0xdc2626, scale: 2.0 }
   };
   var d = defs[type] || defs.walker;
-  var skinMat = new THREE.MeshStandardMaterial({ color: d.color, roughness: 0.95 });
+  var skinMat = new THREE.MeshStandardMaterial({ color: d.color, roughness: 0.9 });
   var shirtCols = [0x4a4e58, 0x5d4a4c, 0x48525f, 0x55584a];
-  var shirtMat = new THREE.MeshStandardMaterial({ color: shirtCols[Math.floor(Math.random()*shirtCols.length)], roughness: 0.98 });
-  var eyeMat = new THREE.MeshBasicMaterial({ color: (type === 'boss' || type === 'brute') ? 0xff7722 : 0xff3322 });
+  var shirtMat = new THREE.MeshStandardMaterial({ color: shirtCols[Math.floor(Math.random()*shirtCols.length)], roughness: 0.95 });
+  var eyeMat = new THREE.MeshBasicMaterial({ color: (type === 'boss' || type === 'brute') ? 0xff7722 : 0xff0000 });
   var dark = new THREE.MeshStandardMaterial({ color: 0x24252a, roughness: 0.9 });
   var g = new THREE.Group();
   var torso = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.30, 0.85, 10), shirtMat); torso.position.y = 1.12; torso.castShadow = !isMobile;
   var head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), skinMat); head.position.set(0, 1.78, 0.06); head.castShadow = !isMobile;
-  var eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.055, 6, 6), eyeMat); eyeL.position.set(0.09, 1.83, 0.26);
-  var eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.055, 6, 6), eyeMat); eyeR.position.set(-0.09, 1.83, 0.26);
+  var eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.06, 6, 6), eyeMat); eyeL.position.set(0.09, 1.83, 0.28);
+  var eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.06, 6, 6), eyeMat); eyeR.position.set(-0.09, 1.83, 0.28);
   var armGeo = new THREE.BoxGeometry(0.14, 0.14, 0.62);
   var armL = new THREE.Mesh(armGeo, skinMat); armL.position.set(0.42, 1.38, 0.34); armL.rotation.x = -0.2;
   var armR = new THREE.Mesh(armGeo, skinMat); armR.position.set(-0.42, 1.38, 0.34); armR.rotation.x = -0.2;
@@ -1615,8 +1611,33 @@ function buildZombieMesh(type){
     new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.55, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.02;
   g.add(torso, head, eyeL, eyeR, armL, armR, shadow);
+
+  // Health bar sprite
+  var hbCanvas = document.createElement('canvas');
+  hbCanvas.width = 64; hbCanvas.height = 8;
+  var hbCtx = hbCanvas.getContext('2d');
+  hbCtx.fillStyle = '#000'; hbCtx.fillRect(0, 0, 64, 8);
+  hbCtx.fillStyle = '#ef4444'; hbCtx.fillRect(0, 0, 64, 8);
+  var hbTex = new THREE.CanvasTexture(hbCanvas);
+  var hbMat = new THREE.SpriteMaterial({ map: hbTex, depthTest: false, transparent: true });
+  var hbSprite = new THREE.Sprite(hbMat);
+  hbSprite.scale.set(1.4, 0.18, 1);
+  hbSprite.position.y = 2.7 * d.scale;
+  g.add(hbSprite);
+
   g.scale.setScalar(d.scale);
-  return { group:g, legL:legL, legR:legR, mats:[skinMat, shirtMat], scale:d.scale };
+  return { group:g, legL:legL, legR:legR, mats:[skinMat, shirtMat], scale:d.scale, hbCanvas:hbCanvas, hbCtx:hbCtx, hbTex:hbTex, hbSprite:hbSprite };
+}
+
+function updateZombieHPBar(z){
+  if(!z || !z.parts || !z.parts.hbCtx) return;
+  var ctx = z.parts.hbCtx;
+  var pct = Math.max(0, z.hp / z.maxHp);
+  ctx.clearRect(0, 0, 64, 8);
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 64, 8);
+  ctx.fillStyle = pct > 0.5 ? '#22c55e' : (pct > 0.25 ? '#facc15' : '#ef4444');
+  ctx.fillRect(0, 0, 64 * pct, 8);
+  if(z.parts.hbTex) z.parts.hbTex.needsUpdate = true;
 }
 
 // ===================== POOLS =====================
@@ -1827,13 +1848,13 @@ function updateFireZones(dt){
   }
 }
 
-// ===================== ZOMBIES =====================
+// ===================== ZOMBIES (HARDER) =====================
 function zombieStats(type, n){
   switch(type){
-    case 'runner': return { hp:65 + n*10, speed:4.8 + Math.min(2.0, n*0.08), radius:0.52, dmg:12 };
-    case 'brute':  return { hp:280 + n*40, speed:2.3 + Math.min(0.8, n*0.04), radius:0.95, dmg:25 };
-    case 'boss':   return { hp:600 + n*90, speed:2.6, radius:1.15, dmg:36, boss:true };
-    default:       return { hp:80 + n*14, speed:3.2 + Math.min(1.8, n*0.08), radius:0.60, dmg:14 };
+    case 'runner': return { hp:75 + n*12,  speed:5.6 + Math.min(2.4, n*0.10), radius:0.52, dmg:18 };
+    case 'brute':  return { hp:350 + n*50, speed:2.8 + Math.min(1.0, n*0.05), radius:0.95, dmg:35 };
+    case 'boss':   return { hp:800 + n*110, speed:3.0, radius:1.15, dmg:50, boss:true };
+    default:       return { hp:100 + n*18, speed:4.0 + Math.min(2.2, n*0.10), radius:0.60, dmg:20 };
   }
 }
 
@@ -1843,26 +1864,38 @@ function spawnZombie(type){
   var md = buildZombieMesh(type);
   var sx = 0, sz = 0, ok = false, tries = 0;
   var px = player.x, pz = player.z;
-  while(!ok && tries < 60){
+  while(!ok && tries < 40){
     tries++;
     var a = Math.random() * Math.PI * 2;
-    var r = 18 + Math.random() * 14; // 18..32 units from player - visible!
+    var r = 10 + Math.random() * 8; // 10-18m: visible right away
     sx = px + Math.cos(a) * r;
     sz = pz + Math.sin(a) * r;
     if(Math.abs(sx) > BOUNDS.player + 20 || Math.abs(sz) > BOUNDS.player + 20) continue;
-    if(isPointBlocked(sx, sz, 1.0)) continue;
+    if(isPointBlocked(sx, sz, 1.2)) continue;
     ok = true;
   }
   if(!ok){
-    sx = clamp(px + 22, -BOUNDS.player, BOUNDS.player);
-    sz = clamp(pz + 22, -BOUNDS.player, BOUNDS.player);
+    // Fallback: place at 15m and resolve collisions
+    var a2 = Math.random() * Math.PI * 2;
+    sx = px + Math.cos(a2) * 15;
+    sz = pz + Math.sin(a2) * 15;
+    if(isPointBlocked(sx, sz, 1.2)){
+      var res = resolveCollision(sx, sz, 1.5);
+      sx = res[0]; sz = res[1];
+    }
   }
+  sx = clamp(sx, -BOUNDS.player, BOUNDS.player);
+  sz = clamp(sz, -BOUNDS.player, BOUNDS.player);
+
   var z = { id:'z' + myId + '_' + (zombieIdCounter++), type:type, x:sx, z:sz,
     hp:st.hp, maxHp:st.hp, speed:st.speed, radius:st.radius, dmg:st.dmg,
     boss:!!st.boss, mesh:md.group, parts:md, dead:false, deathT:0,
     fallDir: Math.random() < 0.5 ? 1 : -1, flash:0, attackT: Math.random()*0.4,
     phase: Math.random()*6, lunge:0 };
-  z.mesh.position.set(sx, 0, sz); scene.add(z.mesh); zombies.push(z);
+  z.mesh.position.set(sx, 0, sz);
+  scene.add(z.mesh);
+  zombies.push(z);
+  updateZombieHPBar(z);
 
   if(type === 'boss'){
     showBanner('⚠ BOSS ⚠', '#ff3333', 'It is coming...');
@@ -1914,10 +1947,8 @@ function updateZombies(dt){
         } else { damagePlayer(z2.dmg); }
       }
     } else {
-      var nx = z2.x + (dx/dist) * z2.speed * dt;
-      var nz = z2.z + (dz/dist) * z2.speed * dt;
-      // Simple obstacle avoidance for circle colliders (trees/rocks/crates) but allow doors/walls logic
-      z2.x = nx; z2.z = nz;
+      z2.x += (dx/dist) * z2.speed * dt;
+      z2.z += (dz/dist) * z2.speed * dt;
       z2.mesh.rotation.y = Math.atan2(dx, dz);
       var sw = Math.sin(z2.phase);
       z2.parts.legL.rotation.x = sw * 0.55;
@@ -1930,25 +1961,24 @@ function updateZombies(dt){
 // ===================== WAVE / COMBAT =====================
 function getZombieTypeForWave(w){
   var r = Math.random();
-  if(w >= 8 && r < 0.08) return 'boss';
-  if(w >= 4 && r < 0.22) return 'brute';
-  if(w >= 2 && r < 0.50) return 'runner';
+  if(w >= 6 && r < 0.10) return 'boss';
+  if(w >= 3 && r < 0.25) return 'brute';
+  if(w >= 2 && r < 0.55) return 'runner';
   return 'walker';
 }
 
 function startWave(w){
   wave = w;
-  waveTotal = 5 + w * 2;
+  waveTotal = 8 + w * 3; // harder: 11 for wave 1
   waveSpawned = 0;
   waveClearT = 0;
-  spawnTimer = 0.3;
-  // Immediate visible zombies around player
-  var initial = Math.min(6, waveTotal);
+  spawnTimer = 0.2;
+  var initial = Math.min(8, waveTotal);
   for(var i = 0; i < initial; i++){
-    spawnZombie(getZombieTypeForWave(wave));
+    spawnZombie(getZombieTypeForWave(w));
     waveSpawned++;
   }
-  showBanner('WAVE ' + wave, '#ffd24d', 'Survive!');
+  showBanner('WAVE ' + wave, '#ffd24d', 'Incoming: ' + waveTotal + ' zombies');
   SFX.wave();
 }
 
@@ -1958,13 +1988,13 @@ function updateWave(dt){
   var alive = 0;
   for(var j = 0; j < zombies.length; j++){ if(!zombies[j].dead) alive++; }
 
-  var maxAlive = Math.min(14, 6 + Math.floor(wave * 1.3));
+  var maxAlive = Math.min(20, 10 + Math.floor(wave * 1.5));
   if(waveSpawned < waveTotal && alive < maxAlive){
     spawnTimer -= dt;
     if(spawnTimer <= 0){
       spawnZombie(getZombieTypeForWave(wave));
       waveSpawned++;
-      spawnTimer = Math.max(0.35, 1.1 - wave * 0.05);
+      spawnTimer = Math.max(0.25, 0.9 - wave * 0.04);
     }
   }
 
@@ -1990,6 +2020,7 @@ function damageZombie(z, dmg, dx, dz){
   if(dx || dz){ z.x += dx * 0.35; z.z += dz * 0.35; }
   spawnBlood(z.x, 1.2 * z.parts.scale, z.z, dx, dz);
   spawnDamageNumber(z.x, 2.2 * z.parts.scale, z.z, Math.round(dmg), '#ff6644');
+  updateZombieHPBar(z);
   SFX.hit();
   if(z.hp <= 0){
     z.dead = true; z.deathT = 0; kills++;
@@ -1997,7 +2028,7 @@ function damageZombie(z, dmg, dx, dz){
     var base = z.boss ? 50 : (z.type === 'brute' ? 15 : (z.type === 'runner' ? 5 : 8));
     var value = Math.floor(base * (player && player.luckMult ? player.luckMult : 1));
     spawnCoin(z.x, z.z, value);
-    if(Math.random() < 0.20){
+    if(Math.random() < 0.10){
       var fid = FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)];
       spawnFoodItem(fid, z.x + (Math.random()-0.5)*1.5, z.z + (Math.random()-0.5)*1.5);
     }
@@ -2032,24 +2063,34 @@ function breakDoor(door){
   if(door.panel && door.panel.parent) door.panel.parent.remove(door.panel);
 }
 
-// ===================== INTERACT (DOORS + FOOD) =====================
-function findNearestInteractable(x, z, maxDist){
-  var best = null, bestD = maxDist, bestType = null;
-
+// ===================== INTERACT (DOORS + FOOD + CARS) =====================
+function findNearestDoor(x, z, maxDist){
+  var best = null, bestD = maxDist;
   for(var i = 0; i < houses.length; i++){
     var h = houses[i];
     if(!h.door || h.door.broken) continue;
     var d = dist2D(x, z, h.door.wx, h.door.wz);
-    if(d < bestD){ bestD = d; best = h.door; bestType = 'door'; }
+    if(d < bestD){ bestD = d; best = h.door; }
   }
-
-  for(var j = 0; j < foodItems.length; j++){
-    var f = foodItems[j];
-    var df = dist2D(x, z, f.x, f.z);
-    if(df < bestD){ bestD = df; best = f; bestType = 'food'; }
+  return best;
+}
+function findNearestCar(x, z, maxDist){
+  var best = null, bestD = maxDist;
+  for(var i = 0; i < cars.length; i++){
+    var c = cars[i];
+    var d = dist2D(x, z, c.x, c.z);
+    if(d < bestD){ bestD = d; best = c; }
   }
-
-  return best ? { obj:best, type:bestType, dist:bestD } : null;
+  return best;
+}
+function findNearestFood(x, z, maxDist){
+  var best = null, bestD = maxDist;
+  for(var i = 0; i < foodItems.length; i++){
+    var f = foodItems[i];
+    var d = dist2D(x, z, f.x, f.z);
+    if(d < bestD){ bestD = d; best = f; }
+  }
+  return best;
 }
 
 function toggleDoor(door){
@@ -2081,12 +2122,62 @@ function pickupFood(item){
   if(idx >= 0) foodItems.splice(idx, 1);
 }
 
+function enterCar(car){
+  if(!car || !player || player.inCar) return;
+  player.inCar = car;
+  player.x = car.x;
+  player.z = car.z;
+  player.angle = car.angle;
+  if(playerMesh) playerMesh.visible = false;
+  car.collider.disabled = true;
+  car.speed = 0;
+  SFX.carEnter();
+  toast('🚗 سوار ماشین شدی — با آنالوگ حرکت کن');
+}
+
+function exitCar(){
+  if(!player || !player.inCar) return;
+  var car = player.inCar;
+  var exitX = car.x, exitZ = car.z + 3.5;
+  var offsets = [[0, 3.5], [3.5, 0], [-3.5, 0], [0, -3.5], [3, 3], [-3, 3], [3, -3], [-3, -3]];
+  for(var i = 0; i < offsets.length; i++){
+    var tx = car.x + offsets[i][0];
+    var tz = car.z + offsets[i][1];
+    if(!isPointBlocked(tx, tz, 0.6)){
+      exitX = tx; exitZ = tz; break;
+    }
+  }
+  player.x = exitX;
+  player.z = exitZ;
+  player.inCar = null;
+  car.collider.disabled = false;
+  car.speed = 0;
+  if(playerMesh){
+    playerMesh.visible = true;
+    playerMesh.position.set(exitX, 0, exitZ);
+  }
+  SFX.carExit();
+  toast('🚶 از ماشین پیاده شدی');
+}
+
 function tryInteract(){
   if(!player || !player.alive) return;
-  var near = findNearestInteractable(player.x, player.z, 4.0);
-  if(!near){ toast('✋ چیزی نزدیک نیست'); return; }
-  if(near.type === 'door') toggleDoor(near.obj);
-  else if(near.type === 'food') pickupFood(near.obj);
+
+  if(player.inCar){ exitCar(); return; }
+
+  // Priority: car
+  var nearCar = findNearestCar(player.x, player.z, 5.0);
+  if(nearCar){ enterCar(nearCar); return; }
+
+  // Then food
+  var nearFood = findNearestFood(player.x, player.z, 4.0);
+  if(nearFood){ pickupFood(nearFood); return; }
+
+  // Then door
+  var nearDoor = findNearestDoor(player.x, player.z, 4.0);
+  if(nearDoor){ toggleDoor(nearDoor); return; }
+
+  toast('✋ چیزی نزدیک نیست');
 }
 
 // ===================== FOOD ITEMS =====================
@@ -2126,12 +2217,12 @@ function spawnInitialFood(){
   }
   foodItems.length = 0;
 
-  // 2 food near player's yard
+  // Only 1 food near player (harder)
   if(player){
-    for(var p = 0; p < 2; p++){
+    for(var p = 0; p < 1; p++){
       var fid = FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)];
-      var fx = player.x + (Math.random()-0.5)*10;
-      var fz = player.z + (Math.random()-0.5)*10;
+      var fx = player.x + (Math.random()-0.5)*12;
+      var fz = player.z + (Math.random()-0.5)*12;
       if(!isPointBlocked(fx, fz, 0.5)) spawnFoodItem(fid, fx, fz);
     }
   }
@@ -2145,8 +2236,8 @@ function spawnInitialFood(){
     if(!isPointBlocked(fx2, fz2, 0.5)) spawnFoodItem(fid2, fx2, fz2);
   }
 
-  // 5 near shop plaza
-  for(var s = 0; s < 5; s++){
+  // 3 near shop
+  for(var s = 0; s < 3; s++){
     var a = Math.random() * Math.PI * 2;
     var r = 10 + Math.random() * 12;
     var fid3 = FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)];
@@ -2157,10 +2248,10 @@ function spawnInitialFood(){
 }
 
 function spawnWaveFood(){
-  var n = 2 + Math.floor(Math.random() * 2);
+  var n = 1;
   for(var i = 0; i < n; i++){
     var a = Math.random() * Math.PI * 2;
-    var r = 15 + Math.random() * 45;
+    var r = 20 + Math.random() * 40;
     var fx = player.x + Math.cos(a) * r;
     var fz = player.z + Math.sin(a) * r;
     if(Math.abs(fx) > BOUNDS.player || Math.abs(fz) > BOUNDS.player) continue;
@@ -2182,6 +2273,7 @@ function updateFoodItems(dt){
 // ===================== SHOOTING =====================
 function canShoot(){
   if(!player || !player.alive || player.reloading) return false;
+  if(player.inCar) return false; // can't shoot while driving
   if(player.fireCd > 0) return false;
   if(player.magAmmo[player.weapon] <= 0) return false;
   return true;
@@ -2248,7 +2340,7 @@ function fireWeapon(){
 }
 
 function startReload(){
-  if(!player || player.reloading) return;
+  if(!player || player.reloading || player.inCar) return;
   var w = WEAPONS[player.weapon], key = player.weapon;
   if(player.reserveAmmo[key] <= 0) return;
   if(player.magAmmo[key] >= Math.ceil(w.mag * player.magMult)) return;
@@ -2273,7 +2365,7 @@ function finishReload(){
 }
 
 function swapWeapon(){
-  if(!player) return;
+  if(!player || player.inCar) return;
   var list = [];
   for(var i = 0; i < WKEYS.length; i++) if(player.unlocked[WKEYS[i]]) list.push(WKEYS[i]);
   if(list.length < 2) return;
@@ -2317,6 +2409,68 @@ function updateCoins(dt){
   }
 }
 
+// ===================== CAR MOVEMENT =====================
+function updateCarMovement(dt, mx, mz, ml){
+  var car = player.inCar;
+  if(!car) return;
+
+  if(ml > 0.01){
+    // forward: mz < 0, backward: mz > 0
+    if(mz < -0.1){
+      car.speed = Math.min(car.maxSpeed, car.speed + 25 * dt);
+    } else if(mz > 0.1){
+      car.speed = Math.max(-car.maxSpeed * 0.45, car.speed - 20 * dt);
+    } else {
+      car.speed *= 0.94;
+    }
+    // steering
+    car.angle += mx * 2.4 * dt * (car.speed >= 0 ? 1 : -1);
+  } else {
+    car.speed *= 0.94;
+    if(Math.abs(car.speed) < 0.15) car.speed = 0;
+  }
+
+  // move
+  car.x += Math.sin(car.angle) * car.speed * dt;
+  car.z += Math.cos(car.angle) * car.speed * dt;
+
+  // collision
+  car.collider.disabled = true;
+  var res = resolveCollision(car.x, car.z, 1.5);
+  car.x = res[0]; car.z = res[1];
+  car.collider.disabled = false;
+
+  // bounds
+  car.x = clamp(car.x, -BOUNDS.player, BOUNDS.player);
+  car.z = clamp(car.z, -BOUNDS.player, BOUNDS.player);
+
+  // update mesh
+  car.group.position.set(car.x, 0, car.z);
+  car.group.rotation.y = car.angle + car.baseAngle;
+
+  // update collider
+  car.collider.x = car.x;
+  car.collider.z = car.z;
+
+  // player follows car
+  player.x = car.x;
+  player.z = car.z;
+  player.angle = car.angle;
+  if(playerMesh) playerMesh.position.set(player.x, 0, player.z);
+
+  // RAM ZOMBIES! damage proportional to speed
+  var dmgBase = Math.abs(car.speed) * 12;
+  if(dmgBase > 15){
+    for(var i = 0; i < zombies.length; i++){
+      var z = zombies[i]; if(z.dead) continue;
+      if(dist2D(car.x, car.z, z.x, z.z) < 2.2 + z.radius){
+        damageZombie(z, dmgBase, 0, 0);
+        shakeT = Math.max(shakeT, 0.15);
+      }
+    }
+  }
+}
+
 // ===================== PLAYER UPDATE =====================
 function updatePlayer(dt){
   if(!player || !player.alive) return;
@@ -2339,6 +2493,14 @@ function updatePlayer(dt){
   if(joyActive){ mx += joyX; mz += joyY; }
 
   var ml = Math.hypot(mx, mz);
+
+  // CAR MODE
+  if(player.inCar){
+    updateCarMovement(dt, mx, mz, ml);
+    return;
+  }
+
+  // Normal on-foot
   if(ml > 0.01){
     mx /= ml; mz /= ml;
     var spd = player.speed * (player.dashT > 0 ? 2.2 : 1);
@@ -2382,7 +2544,7 @@ function updatePlayer(dt){
 
 function updateCamera(dt){
   if(!player || !camera) return;
-  var tx = player.x, ty = 15.5, tz = player.z + 9.5;
+  var tx = player.x, ty = 6, tz = player.z + 13;
   camera.position.x += (tx - camera.position.x) * Math.min(1, dt * 6);
   camera.position.y += (ty - camera.position.y) * Math.min(1, dt * 6);
   camera.position.z += (tz - camera.position.z) * Math.min(1, dt * 6);
@@ -2392,10 +2554,10 @@ function updateCamera(dt){
     camera.position.x += (Math.random() - 0.5) * s;
     camera.position.y += (Math.random() - 0.5) * s;
   }
-  camera.lookAt(player.x, 1.2, player.z + 1.5);
+  camera.lookAt(player.x, 2, player.z + 1);
 }
 
-// ===================== DAY / NIGHT (BRIGHT REALISTIC DAY) =====================
+// ===================== DAY / NIGHT =====================
 function updateDayNight(dt){
   dayTime += dt;
   var total = DAY_DURATION + NIGHT_DURATION;
@@ -2404,9 +2566,8 @@ function updateDayNight(dt){
 
   if(cyc < DAY_DURATION){
     isDay = true;
-    // Start bright almost immediately; only last 20s dims slightly
-    if(cyc < 8) df = 0.55 + 0.45 * (cyc / 8);
-    else if(cyc > DAY_DURATION - 20) df = 0.55 + 0.45 * ((DAY_DURATION - cyc) / 20);
+    if(cyc < 8) df = 0.6 + 0.4 * (cyc / 8);
+    else if(cyc > DAY_DURATION - 20) df = 0.6 + 0.4 * ((DAY_DURATION - cyc) / 20);
     else df = 1.0;
   } else {
     isDay = false;
@@ -2414,10 +2575,10 @@ function updateDayNight(dt){
   }
   dayFactor = df;
 
-  if(sun)       sun.intensity       = 0.1 + df * 2.2;
-  if(hemi)      hemi.intensity      = 0.15 + df * 0.75;
-  if(ambLight)  ambLight.intensity  = 0.10 + df * 0.42;
-  if(moonLight) moonLight.intensity = 0.35 * (1 - df);
+  if(sun)       sun.intensity       = 0.1 + df * 2.6;
+  if(hemi)      hemi.intensity      = 0.15 + df * 0.85;
+  if(ambLight)  ambLight.intensity  = 0.10 + df * 0.5;
+  if(moonLight) moonLight.intensity = 0.4 * (1 - df);
 
   if(skyDome){
     var cDay = new THREE.Color(1, 1, 1);
@@ -2429,7 +2590,7 @@ function updateDayNight(dt){
     var fn = new THREE.Color(0x060812);
     var fd = new THREE.Color(0xcbe8ff);
     scene.fog.color.copy(fn).lerp(fd, df);
-    scene.fog.density = 0.006 - df * 0.0048; // day very light fog
+    scene.fog.density = 0.006 - df * 0.0048;
   }
   if(scene && scene.background){
     var bn = new THREE.Color(0x060812);
@@ -2441,11 +2602,9 @@ function updateDayNight(dt){
   if(moonGroup) moonGroup.visible = df < 0.4;
   if(stars) stars.material.opacity = (1 - df) * 0.9;
 
-  // Night vignette only
   var vg = $('vignette');
   if(vg) vg.style.opacity = (1 - df) * 0.85;
 
-  // Flashlight only at night
   if(playerParts && playerParts.beam){
     var fl = (1 - df);
     playerParts.beam.visible = fl > 0.25;
@@ -2455,7 +2614,6 @@ function updateDayNight(dt){
     if(playerParts.spot) playerParts.spot.intensity = 4.5 * fl;
   }
 
-  // HUD time: map day cycle to 06:00 - 18:00, night 18:00 - 06:00
   if(player){
     if(isDay){
       var frac = cyc / DAY_DURATION;
@@ -2486,104 +2644,96 @@ function updateFireflies(dt){
   }
 }
 
-// ===================== MINIMAP / RADAR =====================
+// ===================== MINIMAP =====================
 function updateMinimap(){
   var c = $('minimapCanvas');
   if(!c || !player) return;
   var ctx = c.getContext('2d');
   var W = c.width, H = c.height;
   var cx = W / 2, cy = H / 2;
-  var RANGE = 130; // world units radius shown
+  var RANGE = 130;
   var scale = (W / 2 - 4) / RANGE;
 
   ctx.clearRect(0, 0, W, H);
 
-  // Background
-  ctx.fillStyle = 'rgba(8, 22, 12, 0.85)';
+  ctx.fillStyle = 'rgba(8, 30, 12, 0.85)';
   ctx.beginPath(); ctx.arc(cx, cy, W/2 - 1, 0, Math.PI*2); ctx.fill();
 
-  // Grid rings
-  ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+  ctx.strokeStyle = 'rgba(255,255,255,0.15)';
   ctx.lineWidth = 1;
   for(var g = 1; g <= 3; g++){
     ctx.beginPath();
     ctx.arc(cx, cy, (W/2 - 4) * g / 3, 0, Math.PI*2);
     ctx.stroke();
   }
-  // Cross lines
   ctx.beginPath();
   ctx.moveTo(cx, 4); ctx.lineTo(cx, H-4);
   ctx.moveTo(4, cy); ctx.lineTo(W-4, cy);
   ctx.stroke();
 
   function toMap(wx, wz){
-    return {
-      x: cx + (wx - player.x) * scale,
-      y: cy + (wz - player.z) * scale
-    };
+    return { x: cx + (wx - player.x) * scale, y: cy + (wz - player.z) * scale };
   }
   function inRange(px, py){
     var dx = px - cx, dy = py - cy;
     return (dx*dx + dy*dy) <= (W/2 - 5) * (W/2 - 5);
   }
 
-  // Lake
   var lk = toMap(LAKE.x, LAKE.z);
   if(inRange(lk.x, lk.y)){
     ctx.fillStyle = 'rgba(56,180,255,0.5)';
     ctx.beginPath(); ctx.arc(lk.x, lk.y, LAKE.r * scale, 0, Math.PI*2); ctx.fill();
   }
 
-  // Houses
   for(var i = 0; i < houses.length; i++){
     var hs = houses[i];
     var mp = toMap(hs.x, hs.z);
     if(!inRange(mp.x, mp.y)) continue;
     ctx.fillStyle = '#ffd24d';
-    ctx.fillRect(mp.x - 3, mp.y - 3, 6, 6);
+    ctx.fillRect(mp.x - 3.5, mp.y - 3.5, 7, 7);
     ctx.strokeStyle = '#000';
     ctx.lineWidth = 1;
-    ctx.strokeRect(mp.x - 3, mp.y - 3, 6, 6);
+    ctx.strokeRect(mp.x - 3.5, mp.y - 3.5, 7, 7);
   }
 
-  // Shop (with rim arrow if out of range)
+  for(var ci = 0; ci < cars.length; ci++){
+    var car = cars[ci];
+    var cmp = toMap(car.x, car.z);
+    if(!inRange(cmp.x, cmp.y)) continue;
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath(); ctx.arc(cmp.x, cmp.y, 3, 0, Math.PI*2); ctx.fill();
+  }
+
   var sp = toMap(SHOP.x, SHOP.z);
   if(inRange(sp.x, sp.y)){
     ctx.fillStyle = '#ff4d4d';
-    ctx.beginPath();
-    ctx.arc(sp.x, sp.y, 4.5, 0, Math.PI*2);
-    ctx.fill();
+    ctx.beginPath(); ctx.arc(sp.x, sp.y, 5, 0, Math.PI*2); ctx.fill();
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 7px Arial';
     ctx.textAlign = 'center';
     ctx.fillText('S', sp.x, sp.y + 2.5);
   } else {
-    // Arrow on rim pointing to shop
     var dxs = sp.x - cx, dys = sp.y - cy;
     var ang = Math.atan2(dys, dxs);
     var rim = W/2 - 8;
     var ax = cx + Math.cos(ang) * rim;
     var ay = cy + Math.sin(ang) * rim;
     ctx.save();
-    ctx.translate(ax, ay);
-    ctx.rotate(ang);
+    ctx.translate(ax, ay); ctx.rotate(ang);
     ctx.fillStyle = '#ff4d4d';
-    ctx.beginPath();
-    ctx.moveTo(6, 0); ctx.lineTo(-4, -4); ctx.lineTo(-4, 4);
+    ctx.beginPath(); ctx.moveTo(6, 0); ctx.lineTo(-4, -4); ctx.lineTo(-4, 4);
     ctx.closePath(); ctx.fill();
     ctx.restore();
   }
 
-  // Food items
   for(var f = 0; f < foodItems.length; f++){
     var fi = foodItems[f];
     var fp = toMap(fi.x, fi.z);
     if(!inRange(fp.x, fp.y)) continue;
     ctx.fillStyle = '#4ade80';
-    ctx.beginPath(); ctx.arc(fp.x, fp.y, 2.2, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(fp.x, fp.y, 2.5, 0, Math.PI*2); ctx.fill();
   }
 
-  // Coins
   for(var cn = 0; cn < coins.length; cn++){
     var co = coins[cn];
     var cp = toMap(co.x, co.z);
@@ -2592,18 +2742,16 @@ function updateMinimap(){
     ctx.fillRect(cp.x - 1.5, cp.y - 1.5, 3, 3);
   }
 
-  // Zombies
   for(var z = 0; z < zombies.length; z++){
     var zb = zombies[z];
     if(zb.dead) continue;
     var zp = toMap(zb.x, zb.z);
     if(!inRange(zp.x, zp.y)) continue;
     ctx.fillStyle = zb.boss ? '#ff00ff' : '#ef4444';
-    var r = zb.boss ? 4 : 2.8;
+    var r = zb.boss ? 4.5 : 3.2;
     ctx.beginPath(); ctx.arc(zp.x, zp.y, r, 0, Math.PI*2); ctx.fill();
   }
 
-  // Remote players
   remotePlayers.forEach(function(rp){
     var mp2 = toMap(rp.x, rp.z);
     if(!inRange(mp2.x, mp2.y)) return;
@@ -2611,21 +2759,161 @@ function updateMinimap(){
     ctx.beginPath(); ctx.arc(mp2.x, mp2.y, 3, 0, Math.PI*2); ctx.fill();
   });
 
-  // Player center triangle
   ctx.save();
   ctx.translate(cx, cy);
   ctx.rotate(player.angle);
   ctx.fillStyle = '#60a5fa';
   ctx.strokeStyle = '#fff';
-  ctx.lineWidth = 1;
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(0, 6);
-  ctx.lineTo(-4, -4);
-  ctx.lineTo(4, -4);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
+  ctx.moveTo(0, 7); ctx.lineTo(-5, -5); ctx.lineTo(5, -5);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.restore();
+}
+
+// ===================== FULL MAP =====================
+function updateFullMap(){
+  var c = $('fullMapCanvas');
+  if(!c) return;
+  var ctx = c.getContext('2d');
+  var W = c.width, H = c.height;
+  ctx.clearRect(0, 0, W, H);
+
+  var worldSize = BOUNDS.player * 2.1;
+  var scale = W / worldSize;
+  var cx = W / 2, cy = H / 2;
+
+  function toMap(wx, wz){
+    return { x: cx + wx * scale, y: cy + wz * scale };
+  }
+
+  // Grass background
+  ctx.fillStyle = '#2a4a2a'; ctx.fillRect(0, 0, W, H);
+
+  // Forest
+  var fr = toMap(FOREST.x, FOREST.z);
+  ctx.fillStyle = 'rgba(20,80,20,0.55)';
+  ctx.beginPath(); ctx.arc(fr.x, fr.y, FOREST.radius * scale, 0, Math.PI*2); ctx.fill();
+
+  // Lake
+  var lk = toMap(LAKE.x, LAKE.z);
+  ctx.fillStyle = 'rgba(56,180,255,0.65)';
+  ctx.beginPath(); ctx.arc(lk.x, lk.y, LAKE.r * scale, 0, Math.PI*2); ctx.fill();
+
+  // Grid
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  ctx.lineWidth = 1;
+  for(var g = -400; g <= 400; g += 100){
+    var gy = toMap(0, g).y;
+    ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+    var gx = toMap(g, 0).x;
+    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+  }
+
+  // Houses
+  for(var i = 0; i < houses.length; i++){
+    var hs = houses[i];
+    var mp = toMap(hs.x, hs.z);
+    ctx.fillStyle = '#ffd24d';
+    ctx.fillRect(mp.x - 7, mp.y - 7, 14, 14);
+    ctx.strokeStyle = '#000';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(mp.x - 7, mp.y - 7, 14, 14);
+    ctx.fillStyle = '#000';
+    ctx.font = 'bold 9px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('H' + (i+1), mp.x, mp.y + 3.5);
+  }
+
+  // Shop
+  var sp = toMap(SHOP.x, SHOP.z);
+  ctx.fillStyle = '#ff3333';
+  ctx.beginPath(); ctx.arc(sp.x, sp.y, 12, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 12px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText('S', sp.x, sp.y + 4);
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 9px Arial';
+  ctx.fillText('SHOP', sp.x, sp.y + 24);
+
+  // Cars
+  for(var ci = 0; ci < cars.length; ci++){
+    var car = cars[ci];
+    var cmp = toMap(car.x, car.z);
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath(); ctx.arc(cmp.x, cmp.y, 5, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // Food
+  for(var f = 0; f < foodItems.length; f++){
+    var fi = foodItems[f];
+    var fp = toMap(fi.x, fi.z);
+    ctx.fillStyle = '#4ade80';
+    ctx.beginPath(); ctx.arc(fp.x, fp.y, 3.5, 0, Math.PI*2); ctx.fill();
+  }
+
+  // Coins
+  for(var cn = 0; cn < coins.length; cn++){
+    var co = coins[cn];
+    var cp = toMap(co.x, co.z);
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(cp.x - 2.5, cp.y - 2.5, 5, 5);
+  }
+
+  // Zombies
+  for(var z = 0; z < zombies.length; z++){
+    var zb = zombies[z];
+    if(zb.dead) continue;
+    var zp = toMap(zb.x, zb.z);
+    ctx.fillStyle = zb.boss ? '#ff00ff' : '#ef4444';
+    var r = zb.boss ? 6 : 4.5;
+    ctx.beginPath(); ctx.arc(zp.x, zp.y, r, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // Remote players
+  remotePlayers.forEach(function(rp){
+    var mp2 = toMap(rp.x, rp.z);
+    ctx.fillStyle = '#a855f7';
+    ctx.beginPath(); ctx.arc(mp2.x, mp2.y, 5, 0, Math.PI*2); ctx.fill();
+  });
+
+  // Player
+  if(player){
+    var pp = toMap(player.x, player.z);
+    ctx.save();
+    ctx.translate(pp.x, pp.y);
+    ctx.rotate(player.angle);
+    ctx.fillStyle = '#60a5fa';
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, 12); ctx.lineTo(-8, -8); ctx.lineTo(8, -8);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  // Border
+  ctx.strokeStyle = '#facc15';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(0, 0, W, H);
+}
+
+function openFullMap(){
+  if(!player) return;
+  updateFullMap();
+  $('fullMap').classList.add('show');
+  if(fullMapTimer) clearInterval(fullMapTimer);
+  fullMapTimer = setInterval(function(){
+    if($('fullMap').classList.contains('show')) updateFullMap();
+    else { clearInterval(fullMapTimer); fullMapTimer = 0; }
+  }, 250);
 }
 
 // ===================== HUD =====================
@@ -2635,12 +2923,22 @@ function updateHUD(){
   if(hpFill) hpFill.style.width = Math.max(0, player.hp / player.maxHp) * 100 + '%';
   var wt = $('waveTxt'); if(wt) wt.textContent = 'WAVE ' + wave;
   var kt = $('killTxt'); if(kt) kt.textContent = 'KILLS ' + kills;
+  var zt = $('zombieCountTxt');
+  if(zt){
+    var alive = 0;
+    for(var i = 0; i < zombies.length; i++) if(!zombies[i].dead) alive++;
+    zt.textContent = '🧟 ' + alive + ' / ' + (waveTotal - waveSpawned + alive);
+  }
   var ct = $('coinTxt'); if(ct) ct.textContent = '$' + player.coins;
   var wp = $('weaponTxt');
   if(wp){
-    var w = WEAPONS[player.weapon];
-    wp.textContent = w.name + ' · ' + player.magAmmo[player.weapon]
-                   + '/' + player.reserveAmmo[player.weapon];
+    if(player.inCar){
+      wp.textContent = '🚗 DRIVING · ' + Math.round(Math.abs(player.inCar.speed) * 3.6) + ' km/h';
+    } else {
+      var w = WEAPONS[player.weapon];
+      wp.textContent = w.name + ' · ' + player.magAmmo[player.weapon]
+                     + '/' + player.reserveAmmo[player.weapon];
+    }
   }
   var tod = $('todTxt'); if(tod) tod.textContent = isDay ? '☀️' : '🌙';
 }
@@ -2661,28 +2959,44 @@ function animate(){
 
     updatePlayer(dt);
 
-    // Update interact button state
+    // Update interact button
     var db = $('btnDoor');
     if(db && player){
-      var near = findNearestInteractable(player.x, player.z, 4.0);
-      if(!near){
-        db.textContent = '✋';
-        db.style.background = 'rgba(100,116,139,.35)';
-        db.style.borderColor = 'rgba(100,116,139,.6)';
-        db.style.opacity = '0.45';
-        db.style.boxShadow = 'none';
-      } else if(near.type === 'door'){
-        db.textContent = '🚪';
+      if(player.inCar){
+        db.textContent = '🚶';
         db.style.background = 'rgba(250,204,21,.9)';
         db.style.borderColor = 'rgba(250,204,21,1)';
         db.style.opacity = '1';
         db.style.boxShadow = '0 0 20px rgba(250,204,21,.9), 0 0 40px rgba(250,204,21,.5)';
-      } else if(near.type === 'food'){
-        db.textContent = '🍽️';
-        db.style.background = 'rgba(34,197,94,.9)';
-        db.style.borderColor = 'rgba(34,197,94,1)';
-        db.style.opacity = '1';
-        db.style.boxShadow = '0 0 20px rgba(34,197,94,.9), 0 0 40px rgba(34,197,94,.5)';
+      } else {
+        var nearCar = findNearestCar(player.x, player.z, 5.0);
+        var nearFood = findNearestFood(player.x, player.z, 4.0);
+        var nearDoor = findNearestDoor(player.x, player.z, 4.0);
+        if(nearCar){
+          db.textContent = '🚗';
+          db.style.background = 'rgba(56,189,248,.9)';
+          db.style.borderColor = 'rgba(56,189,248,1)';
+          db.style.opacity = '1';
+          db.style.boxShadow = '0 0 20px rgba(56,189,248,.9), 0 0 40px rgba(56,189,248,.5)';
+        } else if(nearFood){
+          db.textContent = '🍽️';
+          db.style.background = 'rgba(34,197,94,.9)';
+          db.style.borderColor = 'rgba(34,197,94,1)';
+          db.style.opacity = '1';
+          db.style.boxShadow = '0 0 20px rgba(34,197,94,.9), 0 0 40px rgba(34,197,94,.5)';
+        } else if(nearDoor){
+          db.textContent = '🚪';
+          db.style.background = 'rgba(250,204,21,.9)';
+          db.style.borderColor = 'rgba(250,204,21,1)';
+          db.style.opacity = '1';
+          db.style.boxShadow = '0 0 20px rgba(250,204,21,.9), 0 0 40px rgba(250,204,21,.5)';
+        } else {
+          db.textContent = '✋';
+          db.style.background = 'rgba(100,116,139,.35)';
+          db.style.borderColor = 'rgba(100,116,139,.6)';
+          db.style.opacity = '0.45';
+          db.style.boxShadow = 'none';
+        }
       }
     }
 
@@ -2917,7 +3231,7 @@ function startGame(){
   if(!scene || !player) return;
   kills = 0;
   waveClearT = 0;
-  dayTime = 60; // morning bright
+  dayTime = 60;
   dayFactor = 1; isDay = true;
   comboCount = 0; comboT = 0;
   shakeT = 0;
@@ -3037,6 +3351,7 @@ function initInput(){
       if(k === 'r') startReload();
       if(k === 'q') swapWeapon();
       if(k === 'f' || k === 'e') tryInteract();
+      if(k === 'm') openFullMap();
       if(k === ' '){ e.preventDefault(); firing = true; }
       if(k === 'shift' && player.dashCd <= 0){ player.dashT = 0.3; player.dashCd = 2; }
     }
@@ -3129,6 +3444,9 @@ function initInput(){
 function initHUDButtons(){
   var s = $('topShopBtn');  if(s) s.onclick = openShop;
   var p = $('packBtn');     if(p) p.onclick = openInv;
+  var mb = $('mapBtn');     if(mb) mb.onclick = openFullMap;
+  var mm = $('minimapWrap'); if(mm) mm.onclick = openFullMap;
+  var fmc = $('fullMapClose'); if(fmc) fmc.onclick = function(){ $('fullMap').classList.remove('show'); };
   var scb = $('shopCloseBtn'); if(scb) scb.onclick = function(){ $('shopModal').classList.remove('show'); };
   var icb = $('invCloseBtn');  if(icb) icb.onclick = function(){ $('invModal').classList.remove('show'); };
   var acb = $('accCloseBtn');  if(acb) acb.onclick = function(){ $('accountModal').classList.remove('show'); };
@@ -3268,4 +3586,4 @@ document.addEventListener('DOMContentLoaded', function(){
 });
 </script>
 </body>
-  </html>
+    </html>
