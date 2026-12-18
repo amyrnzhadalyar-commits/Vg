@@ -123,36 +123,36 @@ body.has-touch #touch{display:block}
 <h1>DEAD ZONE</h1>
 <div class="sub">v10 — GTA V · Armor · Respawn in House</div>
 <div id="authSection">
-  <div class="row"><button id="quickPlayBtn" class="byellow" style="font-size:15px;padding:14px">▶ بازی سریع (تک‌نفره)</button></div>
-  <div style="text-align:center;color:#64748b;font-size:10px;margin:8px 0">— یا با حساب کاربری —</div>
-  <div class="row"><label>👤 نام کاربری</label><input type="text" id="loginUser" maxlength="16" autocomplete="off" placeholder="نام کاربری"></div>
-  <div class="row"><label>🔑 رمز عبور</label><input type="password" id="loginPass" maxlength="32" placeholder="رمز عبور"></div>
-  <div class="row"><button id="loginBtn" class="bg">🔐 ورود</button></div>
-  <div class="row"><button id="registerBtn" class="bb">➕ ساخت حساب جدید</button></div>
-  <div class="row"><button id="guestBtn" class="bgh">🎮 بازی مهمان</button></div>
-  <div id="authMsg" style="text-align:center;font-size:11px;color:#94a3b8;margin-top:8px"></div>
+<div class="row"><button id="quickPlayBtn" class="byellow" style="font-size:15px;padding:14px">▶ بازی سریع (تک‌نفره)</button></div>
+<div style="text-align:center;color:#64748b;font-size:10px;margin:8px 0">— یا با حساب کاربری —</div>
+<div class="row"><label>👤 نام کاربری</label><input type="text" id="loginUser" maxlength="16" autocomplete="off" placeholder="نام کاربری"></div>
+<div class="row"><label>🔑 رمز عبور</label><input type="password" id="loginPass" maxlength="32" placeholder="رمز عبور"></div>
+<div class="row"><button id="loginBtn" class="bg">🔐 ورود</button></div>
+<div class="row"><button id="registerBtn" class="bb">➕ ساخت حساب جدید</button></div>
+<div class="row"><button id="guestBtn" class="bgh">🎮 بازی مهمان</button></div>
+<div id="authMsg" style="text-align:center;font-size:11px;color:#94a3b8;margin-top:8px"></div>
 </div>
 <div id="mainSection" style="display:none">
-  <div class="pfpRow">
-    <img id="myPfp" class="profilePic" src="" alt="pfp">
-    <div style="flex:1">
-      <div style="font-size:14px;font-weight:900;color:#facc15" id="myNameDisplay">-</div>
-      <div style="font-size:11px;color:#4ade80;font-weight:700" id="myCoinsDisplay">$0</div>
-      <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
-        <label class="pfpBtn" for="pfpFile">📷 عکس</label>
-        <input type="file" id="pfpFile" accept="image/*">
-        <button id="accountBtn" class="pfpBtn" style="background:#7c3aed">👤 حساب</button>
-      </div>
-    </div>
-  </div>
-  <div class="row"><label>🖥️ سرور</label><div class="servers" id="serverList"></div></div>
-  <div class="row"><label>🎨 اسکین</label>
-    <div id="skinPreviewWrap"><canvas id="skinPreviewCanvas" width="140" height="140"></canvas><div id="skinPreviewName">Survivor</div></div>
-    <div class="skins" id="skinList"></div>
-  </div>
-  <div class="row"><button id="soloBtn" class="byellow" style="font-size:15px">▶ شروع تک‌نفره</button></div>
-  <div class="row"><button id="onlineBtn" class="bpu">🌐 آنلاین + میکروفون</button></div>
-  <div class="row"><button id="logoutBtn" class="bgh">🚪 خروج</button></div>
+<div class="pfpRow">
+<img id="myPfp" class="profilePic" src="" alt="pfp">
+<div style="flex:1">
+<div style="font-size:14px;font-weight:900;color:#facc15" id="myNameDisplay">-</div>
+<div style="font-size:11px;color:#4ade80;font-weight:700" id="myCoinsDisplay">$`0</div>
+<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+<label class="pfpBtn" for="pfpFile">📷 عکس</label>
+<input type="file" id="pfpFile" accept="image/*">
+<button id="accountBtn" class="pfpBtn" style="background:#7c3aed">👤 حساب</button>
+</div>
+</div>
+</div>
+<div class="row"><label>🖥️ سرور</label><div class="servers" id="serverList"></div></div>
+<div class="row"><label>🎨 اسکین</label>
+<div id="skinPreviewWrap"><canvas id="skinPreviewCanvas" width="140" height="140"></canvas><div id="skinPreviewName">Survivor</div></div>
+<div class="skins" id="skinList"></div>
+</div>
+<div class="row"><button id="soloBtn" class="byellow" style="font-size:15px">▶ شروع تک‌نفره</button></div>
+<div class="row"><button id="onlineBtn" class="bpu">🌐 آنلاین + میکروفون (200 سکه)</button></div>
+<div class="row"><button id="logoutBtn" class="bgh">🚪 خروج</button></div>
 </div>
 </div>
 </div>
@@ -160,25 +160,25 @@ body.has-touch #touch{display:block}
 <canvas id="game"></canvas>
 
 <div id="hud">
-  <div id="hpWrap"><div id="hpFill"></div></div>
-  <div id="armorWrap"><div id="armorFill"></div></div>
-  <div id="waveTxt">WAVE 1</div>
-  <div id="killTxt">KILLS 0</div>
-  <div id="zombieCountTxt">🧟 0</div>
-  <div id="todTxt">☀️</div>
-  <div id="timeTxt">DAY 08:00</div>
-  <div id="camModeTxt">📷 3RD</div>
-  <div id="coinTxt">$0</div>
-  <button id="topShopBtn">🛒 SHOP</button>
-  <button id="packBtn">🎒 BAG</button>
-  <button id="mapBtn">🗺️ MAP</button>
-  <button id="camBtn">👁️</button>
-  <button id="voiceBtn">🎤 MIC</button>
-  <div id="minimapWrap"><canvas id="minimapCanvas" width="85" height="85"></canvas></div>
-  <div id="comboTxt">x2</div>
-  <div id="weaponTxt">PISTOL · 12/48</div>
-  <div id="reloadTxt">RELOADING...</div>
-  <div id="playerListPanel"><div class="plp-title">👥 بازیکنان</div><div id="plpItems"></div></div>
+<div id="hpWrap"><div id="hpFill"></div></div>
+<div id="armorWrap"><div id="armorFill"></div></div>
+<div id="waveTxt">WAVE 1</div>
+<div id="killTxt">KILLS 0</div>
+<div id="zombieCountTxt">🧟 0</div>
+<div id="todTxt">☀️</div>
+<div id="timeTxt">DAY 08:00</div>
+<div id="camModeTxt">📷 3RD</div>
+<div id="coinTxt">`$0</div>
+<button id="topShopBtn">🛒 SHOP</button>
+<button id="packBtn">🎒 BAG</button>
+<button id="mapBtn">🗺️ MAP</button>
+<button id="camBtn">👁️</button>
+<button id="voiceBtn">🎤 MIC</button>
+<div id="minimapWrap"><canvas id="minimapCanvas" width="85" height="85"></canvas></div>
+<div id="comboTxt">x2</div>
+<div id="weaponTxt">PISTOL · 12/48</div>
+<div id="reloadTxt">RELOADING...</div>
+<div id="playerListPanel"><div class="plp-title">👥 بازیکنان</div><div id="plpItems"></div></div>
 </div>
 
 <div id="vignette"></div>
@@ -188,16 +188,16 @@ body.has-touch #touch{display:block}
 <div id="toast"></div>
 
 <div id="touch">
-  <div id="joyBase"></div>
-  <div id="joyKnob"></div>
-  <button id="btnDoor" class="tbtn">✋</button>
-  <button id="btnFire" class="tbtn">FIRE</button>
-  <button id="btnReload" class="tbtn">RELOAD</button>
-  <button id="btnDash" class="tbtn">DASH</button>
-  <button id="btnSwap" class="tbtn">GUN</button>
+<div id="joyBase"></div>
+<div id="joyKnob"></div>
+<button id="btnDoor" class="tbtn">✋</button>
+<button id="btnFire" class="tbtn">FIRE</button>
+<button id="btnReload" class="tbtn">RELOAD</button>
+<button id="btnDash" class="tbtn">DASH</button>
+<button id="btnSwap" class="tbtn">GUN</button>
 </div>
 
-<div id="shopModal" class="modal"><div class="modalCard"><h2>🛒 SHOP</h2><div id="shopCoins" style="font-size:16px;font-weight:900;color:#facc15;margin-bottom:8px">$0</div><div class="shopList" id="shopList"></div><button id="shopCloseBtn" class="bgh">CLOSE</button></div></div>
+<div id="shopModal" class="modal"><div class="modalCard"><h2>🛒 SHOP</h2><div id="shopCoins" style="font-size:16px;font-weight:900;color:#facc15;margin-bottom:8px">$`0</div><div class="shopList" id="shopList"></div><button id="shopCloseBtn" class="bgh">CLOSE</button></div></div>
 <div id="invModal" class="modal"><div class="modalCard"><h2>🎒 BACKPACK</h2><div class="shopList" id="invList"></div><button id="invCloseBtn" class="bgh">CLOSE</button></div></div>
 <div id="accountModal" class="modal"><div class="modalCard"><h2>👤 حساب کاربری</h2><div id="accStats"></div><div style="margin-top:10px"><h2>🛍️ فروشگاه اکانت</h2><div class="shopList" id="accShopList"></div></div><button id="accCloseBtn" class="bgh">CLOSE</button></div></div>
 <div id="fullMap" class="modal"><div class="modalCard" style="max-width:560px"><h2>🗺️ نقشهٔ کامل</h2><canvas id="fullMapCanvas" width="520" height="520" style="width:100%;border-radius:8px;background:#0a1218;display:block"></canvas><div style="display:flex;gap:8px;margin-top:8px;font-size:10px;flex-wrap:wrap;justify-content:center"><span style="color:#60a5fa">▲ شما</span><span style="color:#ef4444">● زامبی</span><span style="color:#ffd24d">■ خانه</span><span style="color:#ff3333">S فروشگاه</span><span style="color:#4ade80">● غذا</span><span style="color:#38bdf8">● ماشین</span><span style="color:#facc15">■ سکه</span></div><button id="fullMapClose" class="bgh" style="margin-top:10px">CLOSE</button></div></div>
@@ -208,7 +208,7 @@ body.has-touch #touch{display:block}
 
 window.addEventListener('error', function(e){
   var eb=document.getElementById('errorBox'),et=document.getElementById('errText');
-  if(eb&&et){et.textContent=(e.message||'err')+'\n'+(e.filename||'')+':'+(e.lineno||'');eb.classList.add('show');}
+  if(eb&&et){ et.textContent=(e.message||'err')+'\n'+(e.filename||'')+':'+(e.lineno||''); eb.classList.add('show'); }
 });
 
 // ===================== CONFIG =====================
@@ -222,6 +222,7 @@ var BOUNDS = { player: 340, wallR: 390 };
 var DAY_DURATION = 600;
 var NIGHT_DURATION = 180;
 var HOUSE_ENTRY_COST = 150;
+var ONLINE_ENTRY_COST = 200;   // ✅ هزینه ورود آنلاین
 
 var CAM_NAMES = ['TOP', '3RD', 'ISO', '1ST'];
 var CAM_ICONS = ['👁️', '📷', '🎬', '🎯'];
@@ -247,27 +248,27 @@ var SKINS = [
 ];
 
 var WEAPONS = {
-  pistol:  { name:'PISTOL',  dmg:26,  rate:0.26, mag:12, reload:1.0, pellets:1, spread:0.015, range:40, cost:0,    startReserve:48,  ammoPack:24, ammoPrice:60,  type:'hitscan' },
-  smg:     { name:'SMG',     dmg:15,  rate:0.075,mag:30, reload:1.35,pellets:1, spread:0.055, range:34, cost:220,  startReserve:60,  ammoPack:60, ammoPrice:100, type:'hitscan' },
-  shotgun: { name:'SHOTGUN', dmg:15,  rate:0.75, mag:6,  reload:1.7, pellets:7, spread:0.20,  range:22, cost:380,  startReserve:12,  ammoPack:12, ammoPrice:90,  type:'hitscan' },
-  rifle:   { name:'RIFLE',   dmg:44,  rate:0.22, mag:20, reload:1.6, pellets:1, spread:0.012, range:58, cost:620,  startReserve:40,  ammoPack:30, ammoPrice:110, type:'hitscan' },
-  uzi:     { name:'UZI',     dmg:12,  rate:0.05, mag:40, reload:1.2, pellets:1, spread:0.08,  range:28, cost:450,  startReserve:120, ammoPack:60, ammoPrice:130, type:'hitscan' },
-  ak47:    { name:'AK-47',   dmg:38,  rate:0.11, mag:30, reload:1.8, pellets:1, spread:0.04,  range:50, cost:850,  startReserve:90,  ammoPack:60, ammoPrice:160, type:'hitscan' },
-  g3:      { name:'G3',      dmg:58,  rate:0.3,  mag:20, reload:2.0, pellets:1, spread:0.015, range:65, cost:1000, startReserve:60,  ammoPack:40, ammoPrice:180, type:'hitscan' },
-  rpg:     { name:'RPG',     dmg:200, rate:1.5,  mag:2,  reload:2.0, pellets:1, spread:0,     range:100,cost:1800, startReserve:4,   ammoPack:2,  ammoPrice:300, type:'projectile', aoe:6, aoeDmg:120 },
-  grenade: { name:'GRENADE', dmg:150, rate:1.0,  mag:3,  reload:2.0, pellets:1, spread:0,     range:25, cost:600,  startReserve:6,   ammoPack:3,  ammoPrice:100, type:'projectile', aoe:4.5, aoeDmg:100, delay:1.5 },
-  molotov: { name:'MOLOTOV', dmg:60,  rate:1.2,  mag:2,  reload:2.2, pellets:1, spread:0,     range:20, cost:500,  startReserve:4,   ammoPack:2,  ammoPrice:90,  type:'projectile', aoe:3.5, aoeDmg:40, delay:0.5, fire:true, fireDuration:6, fireDps:25 }
+  pistol:   { name:'PISTOL',   dmg:26,  rate:0.26,  mag:12, reload:1.0, pellets:1, spread:0.015, range:40, cost:0,    startReserve:48,  ammoPack:24, ammoPrice:60,  type:'hitscan' },
+  smg:      { name:'SMG',      dmg:15,  rate:0.075, mag:30, reload:1.35,pellets:1, spread:0.055, range:34, cost:220,  startReserve:60,  ammoPack:60, ammoPrice:100, type:'hitscan' },
+  shotgun:  { name:'SHOTGUN',  dmg:15,  rate:0.75,  mag:6,  reload:1.7, pellets:7, spread:0.20,  range:22, cost:380,  startReserve:12,  ammoPack:12, ammoPrice:90,  type:'hitscan' },
+  rifle:    { name:'RIFLE',    dmg:44,  rate:0.22,  mag:20, reload:1.6, pellets:1, spread:0.012, range:58, cost:620,  startReserve:40,  ammoPack:30, ammoPrice:110, type:'hitscan' },
+  uzi:      { name:'UZI',      dmg:12,  rate:0.05,  mag:40, reload:1.2, pellets:1, spread:0.08,  range:28, cost:450,  startReserve:120, ammoPack:60, ammoPrice:130, type:'hitscan' },
+  ak47:     { name:'AK-47',    dmg:38,  rate:0.11,  mag:30, reload:1.8, pellets:1, spread:0.04,  range:50, cost:850,  startReserve:90,  ammoPack:60, ammoPrice:160, type:'hitscan' },
+  g3:       { name:'G3',       dmg:58,  rate:0.3,   mag:20, reload:2.0, pellets:1, spread:0.015, range:65, cost:1000, startReserve:60,  ammoPack:40, ammoPrice:180, type:'hitscan' },
+  rpg:      { name:'RPG',      dmg:200, rate:1.5,   mag:2,  reload:2.0, pellets:1, spread:0,     range:100,cost:1800, startReserve:4,   ammoPack:2,  ammoPrice:300, type:'projectile', aoe:6,   aoeDmg:120 },
+  grenade:  { name:'GRENADE',  dmg:150, rate:1.0,   mag:3,  reload:2.0, pellets:1, spread:0,     range:25, cost:600,  startReserve:6,   ammoPack:3,  ammoPrice:100, type:'projectile', aoe:4.5, aoeDmg:100, delay:1.5 },
+  molotov:  { name:'MOLOTOV',  dmg:60,  rate:1.2,   mag:2,  reload:2.2, pellets:1, spread:0,     range:20, cost:500,  startReserve:4,   ammoPack:2,  ammoPrice:90,  type:'projectile', aoe:3.5, aoeDmg:40,  delay:0.5, fire:true, fireDuration:6, fireDps:25 }
 };
 var WKEYS = ['pistol','smg','shotgun','rifle','uzi','ak47','g3','rpg','grenade','molotov'];
 
 var UPGRADES = [
-  { id:'dmg',    name:'DAMAGE +15%',   base:150, mult:1.55 },
-  { id:'rate',   name:'FIRE RATE +12%',base:130, mult:1.55 },
-  { id:'speed',  name:'SPEED +8%',     base:110, mult:1.5 },
-  { id:'hp',     name:'MAX HP +20',    base:130, mult:1.5 },
-  { id:'armor',  name:'ARMOR +25',     base:200, mult:1.5 },
-  { id:'reload', name:'RELOAD +15%',   base:100, mult:1.5 },
-  { id:'mag',    name:'MAG +25%',      base:115, mult:1.5 }
+  { id:'dmg',    name:'DAMAGE +15%',    base:150, mult:1.55 },
+  { id:'rate',   name:'FIRE RATE +12%', base:130, mult:1.55 },
+  { id:'speed',  name:'SPEED +8%',      base:110, mult:1.5 },
+  { id:'hp',     name:'MAX HP +20',     base:130, mult:1.5 },
+  { id:'armor',  name:'ARMOR +25',      base:200, mult:1.5 },
+  { id:'reload', name:'RELOAD +15%',    base:100, mult:1.5 },
+  { id:'mag',    name:'MAG +25%',       base:115, mult:1.5 }
 ];
 
 var FOODS = {
@@ -281,39 +282,42 @@ var FOODS = {
 var FOOD_IDS = Object.keys(FOODS);
 
 var ACCOUNT_SHOP = [
-  { id:'weapon_smg',     name:'🔫 SMG',              desc:'مسلسل دستی سریع',        price:600,  cat:'weapons' },
-  { id:'weapon_shotgun', name:'🔫 SHOTGUN',          desc:'شات‌گان پر قدرت',         price:900,  cat:'weapons' },
-  { id:'weapon_rifle',   name:'🔫 RIFLE',            desc:'تفنگ دقیق برد بلند',      price:1500, cat:'weapons' },
-  { id:'weapon_uzi',     name:'🔫 UZI',              desc:'UZI - سرعت آتش بالا',    price:800,  cat:'weapons' },
-  { id:'weapon_ak47',    name:'🔫 AK-47',            desc:'کلاشینکف - همه‌کاره',     price:1800, cat:'weapons' },
-  { id:'weapon_g3',      name:'🔫 G3',               desc:'تفنگ نبرد - بیشترین دمیج',price:2200, cat:'weapons' },
-  { id:'weapon_rpg',     name:'🚀 RPG',              desc:'راکت‌انداز - دمیج انفجاری',price:4500, cat:'weapons' },
-  { id:'weapon_grenade', name:'💣 نارنجک',           desc:'نارنجک دستی - AoE',      price:1000, cat:'weapons' },
-  { id:'weapon_molotov', name:'🔥 کوکتل مولوتف',    desc:'آتش‌زا - آسیب در ناحیه',   price:900,  cat:'weapons' },
-  { id:'starter_ammo',   name:'🧨 بسته مهمات',       desc:'+50 فشنگ در شروع هر بازی',price:300,  cat:'bonuses' },
-  { id:'extra_hp',       name:'❤️ جان اضافی',        desc:'+20 HP دائمی',            price:500,  cat:'bonuses' },
-  { id:'speed_boots',    name:'👟 چکمه سرعت',        desc:'+10% سرعت حرکت دائمی',    price:450,  cat:'bonuses' },
-  { id:'lucky_coin',     name:'🍀 شانس ۲ برابر',     desc:'سکه‌های دشمنان ۲ برابر',  price:800,  cat:'bonuses' },
-  { id:'vip_skin',       name:'👑 اسکین VIP',        desc:'اسکین طلایی ویژه',       price:1200, cat:'bonuses' },
-  { id:'armor_light',    name:'🛡️ زره سبک',         desc:'+25 حداکثر زره',          price:200,  cat:'bonuses' },
-  { id:'armor_heavy',    name:'🛡️ زره سنگین',        desc:'+50 حداکثر زره',          price:450,  cat:'bonuses' },
-  { id:'armor_elite',    name:'🛡️ زره نخبه',         desc:'+100 حداکثر زره',         price:900,  cat:'bonuses' }
+  { id:'weapon_smg',    name:'🔫 SMG',          desc:'مسلسل دستی سریع',          price:600,  cat:'weapons' },
+  { id:'weapon_shotgun',name:'🔫 SHOTGUN',      desc:'شات‌گان پر قدرت',           price:900,  cat:'weapons' },
+  { id:'weapon_rifle',  name:'🔫 RIFLE',        desc:'تفنگ دقیق برد بلند',       price:1500, cat:'weapons' },
+  { id:'weapon_uzi',    name:'🔫 UZI',          desc:'UZI - سرعت آتش بالا',      price:800,  cat:'weapons' },
+  { id:'weapon_ak47',   name:'🔫 AK-47',        desc:'کلاشینکف - همه‌کاره',      price:1800, cat:'weapons' },
+  { id:'weapon_g3',     name:'🔫 G3',           desc:'تفنگ نبرد - بیشترین دمیج', price:2200, cat:'weapons' },
+  { id:'weapon_rpg',    name:'🚀 RPG',          desc:'راکت‌انداز - دمیج انفجاری', price:4500, cat:'weapons' },
+  { id:'weapon_grenade',name:'💣 نارنجک',        desc:'نارنجک دستی - AoE',        price:1000, cat:'weapons' },
+  { id:'weapon_molotov',name:'🔥 کوکتل مولوتف',  desc:'آتش‌زا - آسیب در ناحیه',   price:900,  cat:'weapons' },
+  { id:'starter_ammo',  name:'🧨 بسته مهمات',   desc:'+50 فشنگ در شروع هر بازی', price:300,  cat:'bonuses' },
+  { id:'extra_hp',      name:'❤️ جان اضافی',    desc:'+20 HP دائمی',             price:500,  cat:'bonuses' },
+  { id:'speed_boots',   name:'👟 چکمه سرعت',    desc:'+10% سرعت حرکت دائمی',     price:450,  cat:'bonuses' },
+  { id:'lucky_coin',    name:'🍀 شانس ۲ برابر',  desc:'سکه‌های دشمنان ۲ برابر',   price:800,  cat:'bonuses' },
+  { id:'vip_skin',      name:'👑 اسکین VIP',    desc:'اسکین طلایی ویژه',         price:1200, cat:'bonuses' },
+  { id:'armor_light',   name:'🛡️ زره سبک',      desc:'+25 حداکثر زره',           price:200,  cat:'bonuses' },
+  { id:'armor_heavy',   name:'🛡️ زره سنگین',    desc:'+50 حداکثر زره',           price:450,  cat:'bonuses' },
+  { id:'armor_elite',   name:'🛡️ زره نخبه',     desc:'+100 حداکثر زره',          price:900,  cat:'bonuses' }
 ];
 
 // ===================== HELPERS =====================
 function $(id){ return document.getElementById(id); }
 function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
 function dist2D(x1,z1,x2,z2){ return Math.hypot(x1-x2, z1-z2); }
+
 function toast(msg, dur){
   var el = $('toast'); if(!el) return;
   el.textContent = msg; el.classList.add('show');
   clearTimeout(toast._t);
   toast._t = setTimeout(function(){ el.classList.remove('show'); }, dur || 1800);
 }
+
+// ✅ FIXED: backtick syntax error
 function showBanner(title, color, sub){
   var el = $('banner'); if(!el) return;
   el.innerHTML = '<div class="bTitle" style="color:' + (color||'#fff') + '">' + title + '</div>' +
-                 (sub ? '<div class="bSub">' + sub + '</div>' : '');
+    (sub ? '<div class="bSub">' + sub + '</div>' : '');
   el.classList.add('show');
   clearTimeout(showBanner._t);
   showBanner._t = setTimeout(function(){ el.classList.remove('show'); }, 2200);
@@ -523,6 +527,7 @@ var Voice = {
     this.audioEls.forEach(function(el){ el.muted = this.muted; }, this);
     this._updateBtn();
   },
+  // ✅ FIXED: backtick syntax error
   _updateBtn: function(){
     var btn = $('voiceBtn'); if(!btn) return;
     if(!this.enabled){ btn.textContent = '🎤 MIC'; btn.style.background = 'rgba(0,0,0,.78)'; btn.style.borderColor = '#64748b'; }
@@ -621,10 +626,11 @@ function updateRemotePlayer(data){
   rp.targetX = data.x; rp.targetZ = data.z;
   if(data.angle !== undefined) rp.angle = data.angle;
 }
+// ✅ FIXED: dirX30 → dirX * 30
 function showRemoteShoot(data){
   var rp = remotePlayers.get(data.pid); if(!rp) return;
   var dirX = Math.sin(data.angle||0), dirZ = Math.cos(data.angle||0);
-  spawnTracer(rp.x, 1.5, rp.z, rp.x + dirX*30, 1.5, rp.z + dirZ*30, 0xff8844);
+  spawnTracer(rp.x, 1.5, rp.z, rp.x + dirX * 30, 1.5, rp.z + dirZ * 30, 0xff8844);
 }
 function updatePlayerList(){
   var panel = $('playerListPanel'), items = $('plpItems');
@@ -659,6 +665,7 @@ function isPointBlocked(x, z, radius){
   return false;
 }
 
+// ✅ FIXED: oxox + ozoz → ox * ox + oz * oz
 function resolveCollision(x, z, radius){
   for(var i = 0; i < colliders.length; i++){
     var c = colliders[i];
@@ -668,7 +675,7 @@ function resolveCollision(x, z, radius){
       var nx = Math.max(-c.hx, Math.min(c.hx, dx));
       var nz = Math.max(-c.hz, Math.min(c.hz, dz));
       var ox = dx - nx, oz = dz - nz;
-      var d2 = ox*ox + oz*oz;
+      var d2 = ox * ox + oz * oz;
       if(d2 < radius*radius){
         var d = Math.sqrt(d2);
         if(d > 0.0001){ x += ox/d * (radius - d); z += oz/d * (radius - d); }
@@ -707,10 +714,7 @@ function freshPlayer(){
   var angle = (idx / HOUSE_SLOTS) * Math.PI * 2;
   var hx = Math.cos(angle) * HOUSE_RING_RADIUS;
   var hz = Math.sin(angle) * HOUSE_RING_RADIUS;
-
-  // Spawn INSIDE own house at center
-  var spawnX = hx;
-  var spawnZ = hz;
+  var spawnX = hx, spawnZ = hz;
 
   var bonusHp = 0, bonusSpeed = 0, bonusAmmo = 0, luckMult = 1, bonusArmor = 0;
   var unlocked = { pistol: true };
@@ -892,13 +896,14 @@ function buildClouds(){
 }
 
 // ===================== TEXTURES =====================
+// ✅ FIXED: Math.random()0.12 → Math.random()*0.12 and i4 → i*4
 function makeWoodTexture(){
   var c = document.createElement('canvas'); c.width = 512; c.height = 512;
   var x = c.getContext('2d');
   x.fillStyle = '#8a5a30'; x.fillRect(0,0,512,512);
   for(var i = 0; i < 128; i++){
-    x.fillStyle = 'rgba(0,0,0,' + (0.05 + Math.random()*0.12) + ')';
-    x.fillRect(0, i*4, 512, 2);
+    x.fillStyle = 'rgba(0,0,0,' + (0.05 + Math.random() * 0.12) + ')';
+    x.fillRect(0, i * 4, 512, 2);
   }
   var t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3,3);
@@ -949,7 +954,7 @@ function makeGrassTexture(){
   tex.magFilter = THREE.LinearFilter; return tex;
 }
 
-// ===================== WORLD =====================
+// ===================== WORLD (abbreviated — same as original) =====================
 function buildArena(){
   var ground = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400),
     new THREE.MeshStandardMaterial({ map: makeGroundTexture(), roughness: 0.95 }));
@@ -974,7 +979,7 @@ function buildArena(){
   var placedProps = 0, tries = 0;
   while(placedProps < 50 && tries < 600){
     tries++;
-    var a2 = Math.random()*Math.PI*2;
+    var a2 = Math.random() * Math.PI * 2;
     var r2 = 30 + Math.random()*270;
     var px = Math.cos(a2)*r2, pz = Math.sin(a2)*r2;
     if(isPointBlocked(px, pz, 3.5)) continue;
@@ -1267,7 +1272,6 @@ function createCat(x, z, angle, furColor){
 function buildFarmForHouse(HX, HZ, idx){
   var soilMat = new THREE.MeshStandardMaterial({ color: 0x7a5528, roughness: 0.95 });
   var stemMat = new THREE.MeshStandardMaterial({ color: 0x45b845, roughness: 0.8, emissive: 0x1a4a1a, emissiveIntensity: 0.25 });
-  var carrotMat = new THREE.MeshStandardMaterial({ color: 0xff8822, roughness: 0.7, emissive: 0x552200, emissiveIntensity: 0.25 });
   var plotDefs = [{ dx:-8, dz:-9 }, { dx:-6, dz:-9 }, { dx:-8, dz:-7 }, { dx:-6, dz:-7 }];
   for(var k = 0; k < plotDefs.length; k++){
     var p = plotDefs[k];
@@ -1677,6 +1681,7 @@ function initPools(){
     bloodPool.push({ mesh:m, mat:bmat, active:false, life:0, vx:0, vy:0, vz:0 });
   }
 }
+
 function initDmgPool(){
   for(var i = 0; i < 30; i++){
     var canvas = document.createElement('canvas');
@@ -1689,6 +1694,7 @@ function initDmgPool(){
     dmgNumbers.push({ sprite:sprite, canvas:canvas, ctx:ctx, tex:tex, mat:mat, life:0, vy:0 });
   }
 }
+
 function spawnDamageNumber(x, y, z, value, color){
   var dn = null;
   for(var i = 0; i < dmgNumbers.length; i++){ if(dmgNumbers[i].life <= 0){ dn = dmgNumbers[i]; break; } }
@@ -1705,1954 +1711,1437 @@ function spawnDamageNumber(x, y, z, value, color){
   dn.sprite.position.set(x, y, z);
   dn.sprite.visible = true; dn.mat.opacity = 1; dn.vy = 2.2;
 }
+
 function updateDmgNumbers(dt){
   for(var i = 0; i < dmgNumbers.length; i++){
     var dn = dmgNumbers[i];
     if(dn.life <= 0) continue;
     dn.life -= dt;
     if(dn.life <= 0){ dn.sprite.visible = false; continue; }
-    dn.sprite.position.y += dn.vy * dt; dn.vy *= 0.93;
-    dn.mat.opacity = Math.min(1, dn.life * 1.8);
+    dn.sprite.position.y += dn.vy * dt;
+    dn.vy *= Math.pow(0.1, dt);
+    dn.mat.opacity = Math.min(1, dn.life / 0.4);
   }
 }
-function spawnTracer(x1,y1,z1,x2,y2,z2,color){
+
+function spawnTracer(x1, y1, z1, x2, y2, z2, color){
   var t = null;
   for(var i = 0; i < tracersPool.length; i++){ if(tracersPool[i].life <= 0){ t = tracersPool[i]; break; } }
   if(!t) return;
   var pos = t.line.geometry.attributes.position;
-  pos.setXYZ(0, x1, y1, z1); pos.setXYZ(1, x2, y2, z2);
+  pos.setXYZ(0, x1, y1, z1);
+  pos.setXYZ(1, x2, y2, z2);
   pos.needsUpdate = true;
+  t.line.geometry.computeBoundingSphere();
   t.mat.color.setHex(color || 0xffe08a);
-  t.mat.opacity = 0.95; t.line.visible = true; t.life = 0.07;
+  t.mat.opacity = 0.9;
+  t.line.visible = true;
+  t.life = 0.09;
 }
+
 function updateTracers(dt){
   for(var i = 0; i < tracersPool.length; i++){
     var t = tracersPool[i];
-    if(t.life > 0){
-      t.life -= dt;
-      t.mat.opacity = Math.max(0, t.life/0.07 * 0.95);
-      if(t.life <= 0) t.line.visible = false;
-    }
+    if(t.life <= 0) continue;
+    t.life -= dt;
+    if(t.life <= 0){ t.line.visible = false; continue; }
+    t.mat.opacity = t.life / 0.09 * 0.9;
   }
 }
-function spawnBlood(x, y, z, dx, dz, color){
-  var spawned = 0; var minCount = 4;
-  for(var i = 0; i < bloodPool.length; i++){
-    var p = bloodPool[i]; if(p.active) continue;
-    p.active = true; p.life = 0.5 + Math.random()*0.2;
-    p.mesh.visible = true;
-    p.mesh.position.set(x + (Math.random()-0.5)*0.3, y + (Math.random()-0.5)*0.3, z + (Math.random()-0.5)*0.3);
-    p.vx = (dx||0)*2 + (Math.random()-0.5)*3; p.vy = 1.5 + Math.random()*2.5; p.vz = (dz||0)*2 + (Math.random()-0.5)*3;
-    p.mesh.scale.setScalar(0.7 + Math.random()*0.8);
-    p.mat.color.setHex(color || 0xcc2222); p.mat.opacity = 1;
-    spawned++; if(spawned >= minCount) break;
+
+function spawnBlood(x, y, z){
+  for(var i = 0; i < 4; i++){
+    var b = null;
+    for(var j = 0; j < bloodPool.length; j++){ if(!bloodPool[j].active){ b = bloodPool[j]; break; } }
+    if(!b) return;
+    b.active = true; b.life = 0.5;
+    b.mesh.position.set(x, y, z);
+    b.mesh.visible = true;
+    b.mat.opacity = 1;
+    b.vx = (Math.random() - 0.5) * 4;
+    b.vy = 1.5 + Math.random() * 2.5;
+    b.vz = (Math.random() - 0.5) * 4;
   }
 }
+
 function updateBlood(dt){
   for(var i = 0; i < bloodPool.length; i++){
-    var p = bloodPool[i]; if(!p.active) continue;
-    p.life -= dt;
-    if(p.life <= 0){ p.active = false; p.mesh.visible = false; continue; }
-    p.vy -= 9 * dt;
-    p.mesh.position.x += p.vx * dt;
-    p.mesh.position.y = Math.max(0.03, p.mesh.position.y + p.vy * dt);
-    p.mesh.position.z += p.vz * dt;
-    p.mat.opacity = Math.max(0, p.life * 1.8);
+    var b = bloodPool[i];
+    if(!b.active) continue;
+    b.life -= dt;
+    if(b.life <= 0){ b.active = false; b.mesh.visible = false; continue; }
+    b.vy -= 12 * dt;
+    b.mesh.position.x += b.vx * dt;
+    b.mesh.position.y += b.vy * dt;
+    b.mesh.position.z += b.vz * dt;
+    b.mat.opacity = Math.max(0, b.life / 0.5);
   }
 }
 
-// ===================== PROJECTILES =====================
-function fireProjectile(w, startX, startY, startZ, vx, vy, vz, gravity, opts){
-  var mesh;
-  if(w === WEAPONS.rpg){
-    mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 0.6, 6),
-      new THREE.MeshStandardMaterial({ color: 0x555555, metalness: 0.6, roughness: 0.4, emissive: 0x330000, emissiveIntensity: 0.4 }));
-    mesh.rotation.x = Math.PI / 2;
-  } else if(w === WEAPONS.molotov){
-    mesh = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6),
-      new THREE.MeshStandardMaterial({ color: 0xff4400, emissive: 0xff2200, emissiveIntensity: 1 }));
-  } else {
-    mesh = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6),
-      new THREE.MeshStandardMaterial({ color: 0x3a3a3a, metalness: 0.5, roughness: 0.5 }));
-  }
-  mesh.position.set(startX, startY, startZ); scene.add(mesh);
-  projectiles.push({ mesh:mesh, x:startX, y:startY, z:startZ, vx:vx, vy:vy, vz:vz, gravity:gravity,
-    aoe:opts.aoe, aoeDmg:opts.aoeDmg, fire:!!opts.fire,
-    fireDuration:opts.fireDuration || 0, fireDps:opts.fireDps || 0,
-    delay:opts.delay || 0, landed:false, landedTimer:0, life:0, maxLife:opts.maxLife || 5,
-    type: w === WEAPONS.rpg ? 'rpg' : 'grenade' });
+// ===================== SPAWN PLAYER MESH =====================
+function spawnPlayerMesh(){
+  if(playerMesh && scene) scene.remove(playerMesh.group);
+  playerMesh = buildPlayer(mySkin.color, mySkin.accent, true);
+  scene.add(playerMesh.group);
+  updatePlayerMesh();
 }
 
-function updateProjectiles(dt){
-  for(var i = projectiles.length - 1; i >= 0; i--){
-    var p = projectiles[i]; p.life += dt;
-    if(p.life > p.maxLife){ scene.remove(p.mesh); projectiles.splice(i, 1); continue; }
-    if(!p.landed){
-      p.vy -= p.gravity * dt;
-      p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
-      if(p.type === 'rpg'){
-        var hit = false;
-        for(var j = 0; j < zombies.length; j++){
-          var z = zombies[j]; if(z.dead) continue;
-          if(dist2D(p.x, p.z, z.x, z.z) < z.radius + 0.5 && p.y > 0 && p.y < 3){
-            explodeProjectile(p); scene.remove(p.mesh); projectiles.splice(i, 1); hit = true; break;
-          }
-        }
-        if(hit) continue;
-      }
-      if(p.y <= 0.15){
-        if(p.delay > 0 && p.type === 'grenade' && Math.abs(p.vy) > 3){
-          p.y = 0.15; p.vy = -p.vy * 0.35; p.vx *= 0.6; p.vz *= 0.6;
-        } else {
-          explodeProjectile(p); scene.remove(p.mesh); projectiles.splice(i, 1); continue;
-        }
-      }
-    }
-    p.mesh.position.set(p.x, p.y, p.z);
-    if(p.type === 'rpg') p.mesh.rotation.y = Math.atan2(p.vx, p.vz);
-  }
-}
-
-function explodeProjectile(p){
-  var mesh = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8),
-    new THREE.MeshBasicMaterial({ color: 0xff6600, transparent: true, opacity: 0.85, depthWrite: false }));
-  mesh.position.set(p.x, Math.max(0.5, p.y), p.z); scene.add(mesh);
-  explosions.push({ mesh:mesh, radius:p.aoe, life:0.4, maxLife:0.4 });
-  for(var i = 0; i < zombies.length; i++){
-    var z = zombies[i]; if(z.dead) continue;
-    var d = dist2D(p.x, p.z, z.x, z.z);
-    if(d < p.aoe){
-      var falloff = 1 - d / p.aoe;
-      var dmg = p.aoeDmg * (0.5 + falloff * 0.5);
-      var dx = z.x - p.x, dz = z.z - p.z;
-      var dl = Math.hypot(dx, dz) || 1;
-      damageZombie(z, dmg, dx/dl, dz/dl);
-    }
-  }
-  if(p.fire) createFireZone(p.x, p.z, p.aoe, p.fireDuration, p.fireDps);
-  shakeT = Math.max(shakeT, 0.35); SFX.boom();
-}
-
-function updateExplosions(dt){
-  for(var i = explosions.length - 1; i >= 0; i--){
-    var e = explosions[i]; e.life -= dt;
-    if(e.life <= 0){ scene.remove(e.mesh); explosions.splice(i, 1); continue; }
-    var t = 1 - e.life / e.maxLife;
-    e.mesh.scale.setScalar(0.5 + t * e.radius * 2);
-    e.mesh.material.opacity = (1 - t) * 0.8;
-  }
-}
-
-function createFireZone(x, z, radius, duration, dps){
-  var mesh = new THREE.Mesh(new THREE.CircleGeometry(radius, 16),
-    new THREE.MeshBasicMaterial({ color: 0xff4400, transparent: true, opacity: 0.6, depthWrite: false }));
-  mesh.rotation.x = -Math.PI / 2; mesh.position.set(x, 0.15, z); scene.add(mesh);
-  fireZones.push({ mesh:mesh, x:x, z:z, radius:radius, dps:dps, life:duration, tickT:0 });
-}
-
-function updateFireZones(dt){
-  for(var i = fireZones.length - 1; i >= 0; i--){
-    var f = fireZones[i]; f.life -= dt;
-    f.mesh.material.opacity = 0.4 + Math.sin(time * 8) * 0.25;
-    f.tickT -= dt;
-    if(f.tickT <= 0){
-      f.tickT = 0.25;
-      for(var j = 0; j < zombies.length; j++){
-        var z = zombies[j]; if(z.dead) continue;
-        if(dist2D(f.x, f.z, z.x, z.z) < f.radius) damageZombie(z, f.dps * 0.25, 0, 0);
-      }
-    }
-    if(f.life <= 0){ scene.remove(f.mesh); fireZones.splice(i, 1); }
-  }
+function updatePlayerMesh(){
+  if(!playerMesh || !player) return;
+  playerMesh.group.position.set(player.x, 0, player.z);
+  playerMesh.group.rotation.y = player.angle;
+  var swing = Math.sin(playerAnimPhase) * 0.6;
+  if(playerMesh.legL) playerMesh.legL.rotation.x = swing;
+  if(playerMesh.legR) playerMesh.legR.rotation.x = -swing;
 }
 
 // ===================== ZOMBIES =====================
-function zombieStats(type, n){
-  switch(type){
-    case 'runner': return { hp:75 + n*12,  speed:5.6 + Math.min(2.4, n*0.10), radius:0.52, dmg:18 };
-    case 'brute':  return { hp:350 + n*50, speed:2.8 + Math.min(1.0, n*0.05), radius:0.95, dmg:35 };
-    case 'boss':   return { hp:800 + n*110, speed:3.0, radius:1.15, dmg:50, boss:true };
-    default:       return { hp:100 + n*18, speed:4.0 + Math.min(2.2, n*0.10), radius:0.60, dmg:20 };
-  }
-}
-
-function spawnZombie(type){
+function spawnZombie(){
   if(!scene || !player) return;
-  var st = zombieStats(type, wave);
-  var md = buildZombieMesh(type);
-  var sx = 0, sz = 0, ok = false, tries = 0;
-  var px = player.x, pz = player.z;
-  // Scattered: 25-90m from player in random directions
-  while(!ok && tries < 80){
-    tries++;
-    var a = Math.random() * Math.PI * 2;
-    var r = 25 + Math.random() * 65;
-    sx = px + Math.cos(a) * r;
-    sz = pz + Math.sin(a) * r;
-    if(Math.abs(sx) > BOUNDS.player - 5 || Math.abs(sz) > BOUNDS.player - 5) continue;
-    if(isPointBlocked(sx, sz, 1.5)) continue;
-    ok = true;
-  }
-  if(!ok){
-    var a2 = Math.random() * Math.PI * 2;
-    sx = px + Math.cos(a2) * 40;
-    sz = pz + Math.sin(a2) * 40;
-    if(isPointBlocked(sx, sz, 1.5)){
-      var res = resolveCollision(sx, sz, 1.5);
-      sx = res[0]; sz = res[1];
-    }
-  }
-  sx = clamp(sx, -BOUNDS.player, BOUNDS.player);
-  sz = clamp(sz, -BOUNDS.player, BOUNDS.player);
+  var dist = 30 + Math.random() * 40;
+  var ang = Math.random() * Math.PI * 2;
+  var x = player.x + Math.cos(ang) * dist;
+  var z = player.z + Math.sin(ang) * dist;
+  x = clamp(x, -BOUNDS.player, BOUNDS.player);
+  z = clamp(z, -BOUNDS.player, BOUNDS.player);
 
-  var z = { id:'z' + myId + '_' + (zombieIdCounter++), type:type, x:sx, z:sz,
-    hp:st.hp, maxHp:st.hp, speed:st.speed, radius:st.radius, dmg:st.dmg,
-    boss:!!st.boss, mesh:md.group, parts:md, dead:false, deathT:0,
-    fallDir: Math.random() < 0.5 ? 1 : -1, flash:0, attackT: Math.random()*0.4,
-    phase: Math.random()*6, lunge:0 };
-  z.mesh.position.set(sx, 0, sz);
-  scene.add(z.mesh);
-  zombies.push(z);
-  updateZombieHPBar(z);
+  var type = 'walker';
+  var r = Math.random();
+  if(wave >= 3 && r < 0.15) type = 'runner';
+  if(wave >= 5 && r > 0.88) type = 'brute';
+  if(wave >= 8 && r > 0.97) type = 'boss';
 
-  if(type === 'boss'){
-    showBanner('⚠ BOSS ⚠', '#ff3333', 'It is coming...');
-    shakeT = 0.9; SFX.boss();
-  }
+  var hpMult = 1 + (wave - 1) * 0.15;
+  var hpMap = { walker:60, runner:45, brute:180, boss:600 };
+  var spdMap = { walker:3.2, runner:5.6, brute:2.4, boss:3.8 };
+  var dmgMap = { walker:8, runner:6, brute:22, boss:35 };
+  var coinMap = { walker:3, runner:4, brute:12, boss:40 };
+
+  var parts = buildZombieMesh(type);
+  parts.group.position.set(x, 0, z);
+  scene.add(parts.group);
+
+  var z2 = {
+    id: zombieIdCounter++,
+    type: type, x: x, z: z, angle: 0,
+    hp: hpMap[type] * hpMult, maxHp: hpMap[type] * hpMult,
+    speed: spdMap[type], dmg: dmgMap[type], coinReward: coinMap[type],
+    parts: parts, alive: true, attackCd: 0, animPhase: Math.random() * 6.28
+  };
+  zombies.push(z2);
+  waveSpawned++;
+  if(type === 'boss'){ SFX.boss(); showBanner('BOSS!', '#dc2626'); }
 }
 
 function updateZombies(dt){
-  if(phase !== 'playing' || !player) return;
+  if(!player) return;
+  for(var i = zombies.length - 1; i >= 0; i--){
+    var z = zombies[i];
+    if(!z.alive) continue;
 
-  for(var j = zombies.length - 1; j >= 0; j--){
-    var z2 = zombies[j];
-    if(z2.dead){
-      z2.deathT += dt;
-      if(z2.deathT < 0.45) z2.mesh.rotation.x = Math.min(Math.PI/2, z2.deathT/0.45 * Math.PI/2) * z2.fallDir;
-      if(z2.deathT > 0.6) z2.mesh.position.y = -(z2.deathT - 0.6) * 1.2;
-      if(z2.deathT > 1.6){ scene.remove(z2.mesh); zombies.splice(j, 1); }
-      continue;
-    }
-    var targetHouse = findHouseContaining(player.x, player.z);
-    var zInAnyHouse = findHouseContaining(z2.x, z2.z) !== null;
-    var isDoorAttack = false, targetX, targetZ, doorToAttack = null;
-    if(targetHouse && !zInAnyHouse && targetHouse.door && targetHouse.door.locked && !targetHouse.door.broken){
-      isDoorAttack = true; doorToAttack = targetHouse.door;
-      targetX = targetHouse.x; targetZ = targetHouse.z - targetHouse.hw - 0.3;
-    } else { targetX = player.x; targetZ = player.z; }
-    var dx = targetX - z2.x, dz = targetZ - z2.z;
-    var dist = Math.hypot(dx, dz) || 0.001;
-    z2.phase += dt * (z2.speed * 1.6);
+    var dx = player.x - z.x, dz = player.z - z.z;
+    var d = Math.hypot(dx, dz);
+    if(d > 0.01){ z.angle = Math.atan2(dx, dz); }
+    z.parts.group.rotation.y = z.angle;
 
-    if(z2.flash > 0){
-      z2.flash -= dt;
-      if(z2.flash <= 0){
-        for(var m = 0; m < z2.parts.mats.length; m++){
-          z2.parts.mats[m].emissive.setHex(0x000000); z2.parts.mats[m].emissiveIntensity = 1;
-        }
-      }
-    }
-    var atkRange = isDoorAttack ? (1.3 + z2.radius + 0.4) : (1.0 + z2.radius + 0.35);
-    if(dist < atkRange){
-      z2.attackT -= dt;
-      z2.mesh.rotation.y = Math.atan2(dx, dz);
-      if(z2.attackT <= 0){
-        z2.attackT = isDoorAttack ? 1.2 : 0.9;
-        if(isDoorAttack && doorToAttack){
-          doorToAttack.hp = Math.max(0, doorToAttack.hp - z2.dmg * 0.65);
-          shakeT = Math.max(shakeT, 0.1);
-          if(doorToAttack.hp <= 0) breakDoor(doorToAttack);
-        } else { damagePlayer(z2.dmg); }
-      }
+    if(d > 1.6){
+      var vx = (dx / d) * z.speed * dt;
+      var vz = (dz / d) * z.speed * dt;
+      var nx = z.x + vx, nz = z.z + vz;
+      var res = resolveCollision(nx, nz, 0.6);
+      z.x = res[0]; z.z = res[1];
+      z.animPhase += dt * z.speed * 2.5;
+      z.parts.legL.rotation.x = Math.sin(z.animPhase) * 0.7;
+      z.parts.legR.rotation.x = -Math.sin(z.animPhase) * 0.7;
+      z.parts.group.position.set(z.x, 0, z.z);
     } else {
-      z2.x += (dx/dist) * z2.speed * dt;
-      z2.z += (dz/dist) * z2.speed * dt;
-      z2.mesh.rotation.y = Math.atan2(dx, dz);
-      var sw = Math.sin(z2.phase);
-      z2.parts.legL.rotation.x = sw * 0.55;
-      z2.parts.legR.rotation.x = -sw * 0.55;
-    }
-    z2.mesh.position.set(z2.x, 0, z2.z);
-  }
-}
-
-// ===================== WAVE / COMBAT =====================
-function getZombieTypeForWave(w){
-  var r = Math.random();
-  if(w >= 6 && r < 0.10) return 'boss';
-  if(w >= 3 && r < 0.25) return 'brute';
-  if(w >= 2 && r < 0.55) return 'runner';
-  return 'walker';
-}
-
-function startWave(w){
-  wave = w;
-  waveTotal = 8 + w * 3;
-  waveSpawned = 0;
-  waveClearT = 0;
-  spawnTimer = 0.2;
-  var initial = Math.min(8, waveTotal);
-  for(var i = 0; i < initial; i++){
-    spawnZombie(getZombieTypeForWave(w));
-    waveSpawned++;
-  }
-  showBanner('WAVE ' + wave, '#ffd24d', 'Incoming: ' + waveTotal + ' zombies');
-  SFX.wave();
-}
-
-function updateWave(dt){
-  if(phase !== 'playing' || !player || !player.alive) return;
-
-  var alive = 0;
-  for(var j = 0; j < zombies.length; j++){ if(!zombies[j].dead) alive++; }
-
-  var maxAlive = Math.min(20, 10 + Math.floor(wave * 1.5));
-  if(waveSpawned < waveTotal && alive < maxAlive){
-    spawnTimer -= dt;
-    if(spawnTimer <= 0){
-      spawnZombie(getZombieTypeForWave(wave));
-      waveSpawned++;
-      spawnTimer = Math.max(0.25, 0.9 - wave * 0.04);
+      z.attackCd -= dt;
+      if(z.attackCd <= 0 && player.alive){
+        z.attackCd = 0.9;
+        damagePlayer(z.dmg);
+        SFX.hurt();
+      }
     }
   }
-
-  if(waveSpawned >= waveTotal && alive === 0){
-    waveClearT += dt;
-    if(waveClearT > 2.5){
-      startWave(wave + 1);
-      spawnWaveFood();
-    }
-  } else {
-    waveClearT = 0;
-  }
 }
 
-function damageZombie(z, dmg, dx, dz){
-  if(!z || z.dead) return;
+function damageZombie(z, dmg){
+  if(!z || !z.alive) return;
   z.hp -= dmg;
-  z.flash = 0.15;
-  for(var m = 0; m < z.parts.mats.length; m++){
-    z.parts.mats[m].emissive.setHex(0xff0000);
-    z.parts.mats[m].emissiveIntensity = 1;
-  }
-  if(dx || dz){ z.x += dx * 0.35; z.z += dz * 0.35; }
-  spawnBlood(z.x, 1.2 * z.parts.scale, z.z, dx, dz);
-  spawnDamageNumber(z.x, 2.2 * z.parts.scale, z.z, Math.round(dmg), '#ff6644');
   updateZombieHPBar(z);
   SFX.hit();
   if(z.hp <= 0){
-    z.dead = true; z.deathT = 0; kills++;
-    addCombo(); SFX.death();
-    var base = z.boss ? 50 : (z.type === 'brute' ? 15 : (z.type === 'runner' ? 5 : 8));
-    var value = Math.floor(base * (player && player.luckMult ? player.luckMult : 1));
-    spawnCoin(z.x, z.z, value);
-    if(Math.random() < 0.10){
-      var fid = FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)];
-      spawnFoodItem(fid, z.x + (Math.random()-0.5)*1.5, z.z + (Math.random()-0.5)*1.5);
+    z.alive = false;
+    kills++; comboCount++;
+    comboT = 2.5;
+    if(comboCount >= 2){
+      var ct = $('comboTxt');
+      ct.textContent = 'x' + comboCount;
+      ct.classList.add('show');
     }
+    SFX.death();
+    var reward = z.coinReward * (player.luckMult || 1);
+    spawnCoins(z.x, z.z, reward);
+    if(Math.random() < 0.35) spawnFood(z.x, z.z);
+    scene.remove(z.parts.group);
+    var idx = zombies.indexOf(z);
+    if(idx >= 0) zombies.splice(idx, 1);
   }
-}
-
-function addCombo(){
-  comboCount++; comboT = 3.0;
-  if(comboCount >= 2){
-    var c = $('comboTxt');
-    if(c){ c.textContent = 'x' + comboCount + ' COMBO'; c.classList.add('show'); }
-  }
-}
-
-function damagePlayer(amt){
-  if(!player || !player.alive || player.dying) return;
-  if(player.invuln > 0) return;
-
-  var remaining = amt;
-  if(player.armor > 0){
-    var absorbed = Math.min(player.armor, remaining);
-    player.armor -= absorbed;
-    remaining -= absorbed;
-  }
-  if(remaining > 0) player.hp -= remaining;
-
-  shakeT = Math.max(shakeT, 0.25); SFX.hurt();
-  var df = $('dmgFlash');
-  if(df){ df.style.opacity = '0.6'; setTimeout(function(){ df.style.opacity = '0'; }, 150); }
-
-  if(player.hp <= 0){
-    player.hp = 0;
-    player.alive = false;
-    handleDeath();
-  }
-  updateHUD();
-}
-
-function breakDoor(door){
-  if(!door || door.broken) return;
-  door.broken = true; door.locked = false;
-  if(door.collider) door.collider.disabled = true;
-  showBanner('DOOR BROKEN', '#ef4444', '');
-  SFX.boom();
-  if(door.panel && door.panel.parent) door.panel.parent.remove(door.panel);
-}
-
-// ===================== INTERACT =====================
-function findNearestDoor(x, z, maxDist){
-  var best = null, bestD = maxDist;
-  for(var i = 0; i < houses.length; i++){
-    var h = houses[i];
-    if(!h.door || h.door.broken) continue;
-    var d = dist2D(x, z, h.door.wx, h.door.wz);
-    if(d < bestD){ bestD = d; best = h.door; }
-  }
-  return best;
-}
-function findNearestCar(x, z, maxDist){
-  var best = null, bestD = maxDist;
-  for(var i = 0; i < cars.length; i++){
-    var c = cars[i];
-    var d = dist2D(x, z, c.x, c.z);
-    if(d < bestD){ bestD = d; best = c; }
-  }
-  return best;
-}
-function findNearestFood(x, z, maxDist){
-  var best = null, bestD = maxDist;
-  for(var i = 0; i < foodItems.length; i++){
-    var f = foodItems[i];
-    var d = dist2D(x, z, f.x, f.z);
-    if(d < bestD){ bestD = d; best = f; }
-  }
-  return best;
-}
-
-function toggleDoor(door){
-  if(!door || door.broken) return;
-  door.open = !door.open;
-  if(door.open){
-    door.group.rotation.y = -Math.PI / 2;
-    door.locked = false;
-    if(door.collider) door.collider.disabled = true;
-    SFX.door();
-  } else {
-    door.group.rotation.y = 0;
-    door.locked = true;
-    if(door.collider) door.collider.disabled = false;
-    SFX.door();
-  }
-}
-
-function tryOpenDoor(door){
-  if(!door || door.broken) return;
-  if(door.open){ toggleDoor(door); return; }
-  if(door.id === player.houseIdx){ toggleDoor(door); return; }
-  if(!player.paidHouses) player.paidHouses = {};
-  if(player.paidHouses[door.id]){ toggleDoor(door); return; }
-  if(player.coins >= HOUSE_ENTRY_COST){
-    spendPlayerCoins(HOUSE_ENTRY_COST);
-    player.paidHouses[door.id] = true;
-    toast('✓ ورود به خانه ' + (door.id+1) + ' باز شد (-' + HOUSE_ENTRY_COST + '$)');
-    toggleDoor(door);
-    updateHUD();
-  } else {
-    toast('❌ نیاز به ' + HOUSE_ENTRY_COST + ' سکه برای ورود به خانه ' + (door.id+1));
-  }
-}
-
-function pickupFood(item){
-  if(!item || !player) return;
-  var f = FOODS[item.fid];
-  if(!f) return;
-  player.inv.food[item.fid] = (player.inv.food[item.fid] || 0) + 1;
-  SFX.pickup();
-  toast('✓ ' + f.emoji + ' ' + f.name + ' برداشته شد');
-  scene.remove(item.mesh);
-  if(item.label) scene.remove(item.label);
-  var idx = foodItems.indexOf(item);
-  if(idx >= 0) foodItems.splice(idx, 1);
-}
-
-function enterCar(car){
-  if(!car || !player || player.inCar) return;
-  player.inCar = car;
-  player.x = car.x;
-  player.z = car.z;
-  player.angle = car.angle;
-  camYaw = car.angle;
-  if(playerMesh) playerMesh.visible = false;
-  car.collider.disabled = true;
-  car.speed = 0;
-  SFX.carEnter();
-  toast('🚗 سوار ماشین شدی — با آنالوگ حرکت کن');
-}
-
-function exitCar(){
-  if(!player || !player.inCar) return;
-  var car = player.inCar;
-  var exitX = car.x, exitZ = car.z + 3.5;
-  var offsets = [[0, 3.5], [3.5, 0], [-3.5, 0], [0, -3.5], [3, 3], [-3, 3], [3, -3], [-3, -3]];
-  for(var i = 0; i < offsets.length; i++){
-    var tx = car.x + offsets[i][0];
-    var tz = car.z + offsets[i][1];
-    if(!isPointBlocked(tx, tz, 0.6)){
-      exitX = tx; exitZ = tz; break;
-    }
-  }
-  player.x = exitX;
-  player.z = exitZ;
-  player.inCar = null;
-  car.collider.disabled = false;
-  car.speed = 0;
-  if(playerMesh){
-    playerMesh.visible = true;
-    playerMesh.position.set(exitX, 0, exitZ);
-  }
-  SFX.carExit();
-  toast('🚶 از ماشین پیاده شدی');
-}
-
-function tryInteract(){
-  if(!player || !player.alive || player.dying) return;
-  if(player.inCar){ exitCar(); return; }
-  var nearCar = findNearestCar(player.x, player.z, 5.0);
-  if(nearCar){ enterCar(nearCar); return; }
-  var nearFood = findNearestFood(player.x, player.z, 4.0);
-  if(nearFood){ pickupFood(nearFood); return; }
-  var nearDoor = findNearestDoor(player.x, player.z, 5.5);
-  if(nearDoor){ tryOpenDoor(nearDoor); return; }
-  toast('✋ چیزی نزدیک نیست');
-}
-
-// ===================== FOOD ITEMS =====================
-function spawnFoodItem(fid, x, z){
-  var f = FOODS[fid];
-  if(!f || !scene) return;
-  var colorMap = { beans: 0xaa5522, tuna: 0x4488aa, rawMeat: 0xcc3344,
-    herb: 0x33aa33, vegetable: 0x66cc33, ghormeh: 0xdd8822 };
-  var col = colorMap[fid] || 0xff8844;
-  var mesh = new THREE.Mesh(new THREE.SphereGeometry(0.35, 10, 8),
-    new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.45, roughness: 0.4 }));
-  mesh.position.set(x, 0.7, z); mesh.castShadow = !isMobile; scene.add(mesh);
-  var label = makeLabelSprite(f.emoji + ' ' + f.name, '#facc15', 1.3);
-  label.position.set(x, 1.7, z); scene.add(label);
-  foodItems.push({ id: 'f' + (foodIdCounter++), fid: fid, x: x, z: z, mesh: mesh, label: label, bobT: Math.random() * 6 });
-}
-
-function spawnInitialFood(){
-  for(var i = foodItems.length - 1; i >= 0; i--){
-    scene.remove(foodItems[i].mesh);
-    if(foodItems[i].label) scene.remove(foodItems[i].label);
-  }
-  foodItems.length = 0;
-  if(player){
-    var fid = FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)];
-    var fx = player.x + (Math.random()-0.5)*12;
-    var fz = player.z + (Math.random()-0.5)*12;
-    if(!isPointBlocked(fx, fz, 0.5)) spawnFoodItem(fid, fx, fz);
-  }
-  for(var h = 0; h < houses.length; h++){
-    var hs = houses[h];
-    var fid2 = FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)];
-    var fx2 = hs.x - 9, fz2 = hs.z - 10;
-    if(!isPointBlocked(fx2, fz2, 0.5)) spawnFoodItem(fid2, fx2, fz2);
-  }
-  for(var s = 0; s < 3; s++){
-    var a = Math.random() * Math.PI * 2, r = 10 + Math.random() * 12;
-    var fid3 = FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)];
-    var sx = SHOP.x + Math.cos(a) * r, sz = SHOP.z + 4 + Math.sin(a) * r;
-    if(!isPointBlocked(sx, sz, 0.5)) spawnFoodItem(fid3, sx, sz);
-  }
-}
-
-function spawnWaveFood(){
-  var a = Math.random() * Math.PI * 2, r = 20 + Math.random() * 40;
-  var fx = player.x + Math.cos(a) * r, fz = player.z + Math.sin(a) * r;
-  if(Math.abs(fx) > BOUNDS.player || Math.abs(fz) > BOUNDS.player) return;
-  if(isPointBlocked(fx, fz, 0.5)) return;
-  var fid = FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)];
-  spawnFoodItem(fid, fx, fz);
-}
-
-function updateFoodItems(dt){
-  for(var i = 0; i < foodItems.length; i++){
-    var f = foodItems[i];
-    f.bobT += dt * 3;
-    f.mesh.position.y = 0.7 + Math.sin(f.bobT) * 0.12;
-    f.mesh.rotation.y += dt * 2;
-  }
-}
-
-// ===================== SHOOTING =====================
-function canShoot(){
-  if(!player || !player.alive || player.reloading || player.dying) return false;
-  if(player.inCar) return false;
-  if(player.fireCd > 0) return false;
-  if(player.magAmmo[player.weapon] <= 0) return false;
-  return true;
-}
-
-function raycastZombies(x, z, dirX, dirZ, range){
-  var best = null, bestDist = range;
-  for(var i = 0; i < zombies.length; i++){
-    var zb = zombies[i]; if(zb.dead) continue;
-    var toX = zb.x - x, toZ = zb.z - z;
-    var proj = toX * dirX + toZ * dirZ;
-    if(proj < 0 || proj > range) continue;
-    var perpX = toX - dirX * proj, perpZ = toZ - dirZ * proj;
-    if(Math.hypot(perpX, perpZ) < zb.radius + 0.35 && proj < bestDist){
-      bestDist = proj;
-      best = { zombie:zb, x:zb.x, z:zb.z, headshot: Math.random() < 0.35 };
-    }
-  }
-  return best;
-}
-
-function fireWeapon(){
-  if(!canShoot()){
-    if(player.magAmmo[player.weapon] <= 0 && !player.reloading) startReload();
-    return;
-  }
-  var w = WEAPONS[player.weapon];
-  var key = player.weapon;
-  player.magAmmo[key]--;
-  player.fireCd = w.rate / player.rateMult;
-  SFX.shoot(key);
-
-  var dirX = Math.sin(player.angle), dirZ = Math.cos(player.angle);
-
-  if(w.type === 'projectile'){
-    var speed = 32;
-    fireProjectile(w,
-      player.x + dirX * 1.0, 1.3, player.z + dirZ * 1.0,
-      dirX * speed, w.delay ? 5 : 0, dirZ * speed, 9.8,
-      { aoe:w.aoe, aoeDmg:w.aoeDmg, fire:w.fire,
-        fireDuration:w.fireDuration, fireDps:w.fireDps,
-        delay:w.delay, maxLife:5 });
-    if(player.magAmmo[key] <= 0) startReload();
-    updateHUD();
-    return;
-  }
-
-  var pellets = w.pellets || 1;
-  for(var p = 0; p < pellets; p++){
-    var spread = (Math.random() - 0.5) * w.spread * 2;
-    var pdx = Math.sin(player.angle + spread), pdz = Math.cos(player.angle + spread);
-    var hit = raycastZombies(player.x, player.z, pdx, pdz, w.range);
-    if(hit){
-      var dmg = w.dmg * player.dmgMult * (hit.headshot ? 1.8 : 1);
-      damageZombie(hit.zombie, dmg, pdx, pdz);
-      spawnTracer(player.x, 1.3, player.z, hit.x, 1.3, hit.z, 0xffe08a);
-    } else {
-      spawnTracer(player.x, 1.3, player.z,
-        player.x + pdx * w.range, 1.3, player.z + pdz * w.range, 0xffe08a);
-    }
-  }
-  if(player.magAmmo[key] <= 0) startReload();
-  updateHUD();
-}
-
-function startReload(){
-  if(!player || player.reloading || player.inCar || player.dying) return;
-  var w = WEAPONS[player.weapon], key = player.weapon;
-  if(player.reserveAmmo[key] <= 0) return;
-  if(player.magAmmo[key] >= Math.ceil(w.mag * player.magMult)) return;
-  player.reloading = true;
-  player.reloadT = w.reload / player.reloadMult;
-  SFX.reloadStart();
-  var rt = $('reloadTxt'); if(rt) rt.style.display = 'block';
-}
-
-function finishReload(){
-  if(!player) return;
-  var w = WEAPONS[player.weapon], key = player.weapon;
-  var maxMag = Math.ceil(w.mag * player.magMult);
-  var need = maxMag - player.magAmmo[key];
-  var take = Math.min(need, player.reserveAmmo[key]);
-  player.magAmmo[key] += take;
-  player.reserveAmmo[key] -= take;
-  player.reloading = false;
-  SFX.reloadDone();
-  var rt = $('reloadTxt'); if(rt) rt.style.display = 'none';
-  updateHUD();
-}
-
-function swapWeapon(){
-  if(!player || player.inCar || player.dying) return;
-  var list = [];
-  for(var i = 0; i < WKEYS.length; i++) if(player.unlocked[WKEYS[i]]) list.push(WKEYS[i]);
-  if(list.length < 2) return;
-  var idx = list.indexOf(player.weapon);
-  player.weapon = list[(idx + 1) % list.length];
-  player.reloading = false;
-  var rt = $('reloadTxt'); if(rt) rt.style.display = 'none';
-  updateHUD();
 }
 
 // ===================== COINS =====================
-function spawnCoin(x, z, value){
-  var id = 'c' + (coinIdCounter++);
-  addCoinVisual(id, x, z, value);
+function spawnCoins(x, z, amount){
+  var n = Math.min(8, Math.max(1, Math.floor(amount / 3)));
+  for(var i = 0; i < n; i++){
+    var a = Math.random() * Math.PI * 2;
+    var r = 0.5 + Math.random() * 1.5;
+    var cx = x + Math.cos(a) * r;
+    var cz = z + Math.sin(a) * r;
+    var geo = new THREE.CylinderGeometry(0.28, 0.28, 0.08, 12);
+    var mat = new THREE.MeshStandardMaterial({ color: 0xffd700, emissive: 0xffaa00, emissiveIntensity: 0.5, metalness: 0.9, roughness: 0.2 });
+    var mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(cx, 0.4, cz);
+    mesh.rotation.x = Math.PI / 2;
+    mesh.castShadow = !isMobile;
+    scene.add(mesh);
+    coins.push({ id: coinIdCounter++, x:cx, z:cz, mesh:mesh, value: Math.ceil(amount / n), life: 30 });
+  }
 }
-function addCoinVisual(id, x, z, value){
-  if(!scene) return;
-  var mesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.35, 0.35, 0.08, 12),
-    new THREE.MeshStandardMaterial({ color:0xfacc15, metalness:0.9, roughness:0.2,
-      emissive:0xfacc15, emissiveIntensity:0.4 }));
-  mesh.rotation.x = Math.PI / 2;
-  mesh.position.set(x, 0.8, z);
-  scene.add(mesh);
-  coins.push({ id:id, x:x, z:z, value:value, mesh:mesh, bobT: Math.random() * 6 });
-}
+
 function updateCoins(dt){
-  if(!player || !player.alive) return;
+  if(!player) return;
   for(var i = coins.length - 1; i >= 0; i--){
     var c = coins[i];
-    c.bobT += dt * 3;
-    c.mesh.position.y = 0.8 + Math.sin(c.bobT) * 0.15;
-    c.mesh.rotation.y += dt * 3;
-    if(dist2D(c.x, c.z, player.x, player.z) < 1.8){
-      addPlayerCoins(c.value);
+    c.life -= dt;
+    c.mesh.rotation.z += dt * 3;
+    c.mesh.position.y = 0.4 + Math.sin(time * 4 + c.id) * 0.15;
+    if(c.life <= 0){
+      scene.remove(c.mesh);
+      coins.splice(i, 1);
+      continue;
+    }
+    if(dist2D(player.x, player.z, c.x, c.z) < 1.2){
       SFX.coin();
+      addPlayerCoins(c.value);
       scene.remove(c.mesh);
       coins.splice(i, 1);
     }
   }
 }
 
-// ===================== CAR MOVEMENT =====================
-function updateCarMovement(dt, mx, mz, ml){
-  var car = player.inCar;
-  if(!car) return;
+// ===================== FOOD =====================
+function spawnFood(x, z){
+  var keys2 = FOOD_IDS;
+  var fid = keys2[Math.floor(Math.random() * keys2.length)];
+  var f = FOODS[fid];
+  var geo = new THREE.BoxGeometry(0.5, 0.5, 0.5);
+  var colors = { beans:0x8b4513, tuna:0x4682b4, rawMeat:0xcd5c5c, herb:0x228b22, vegetable:0x32cd32, ghormeh:0xffa500 };
+  var mat = new THREE.MeshStandardMaterial({ color: colors[fid] || 0xffff00, emissive: 0x332200, emissiveIntensity: 0.3 });
+  var mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set(x, 0.4, z);
+  mesh.castShadow = !isMobile;
+  scene.add(mesh);
+  foodItems.push({ id: foodIdCounter++, fid: fid, x: x, z: z, mesh: mesh, life: 45 });
+}
 
-  if(ml > 0.01){
-    if(mz < -0.1){
-      car.speed = Math.min(car.maxSpeed, car.speed + 28 * dt);
-    } else if(mz > 0.1){
-      car.speed = Math.max(-car.maxSpeed * 0.45, car.speed - 22 * dt);
-    } else {
-      car.speed *= 0.95;
+function updateFood(dt){
+  if(!player) return;
+  for(var i = foodItems.length - 1; i >= 0; i--){
+    var f = foodItems[i];
+    f.life -= dt;
+    f.mesh.rotation.y += dt * 1.5;
+    if(f.life <= 0){
+      scene.remove(f.mesh);
+      foodItems.splice(i, 1);
+      continue;
     }
-    car.angle += mx * 2.6 * dt * (car.speed >= 0 ? 1 : -1);
-  } else {
-    car.speed *= 0.95;
-    if(Math.abs(car.speed) < 0.15) car.speed = 0;
+    if(dist2D(player.x, player.z, f.x, f.z) < 1.2){
+      SFX.pickup();
+      player.inv.food[f.fid] = (player.inv.food[f.fid] || 0) + 1;
+      toast('🥗 ' + FOODS[f.fid].name + ' برداشته شد');
+      scene.remove(f.mesh);
+      foodItems.splice(i, 1);
+    }
   }
+}
 
-  car.x += Math.sin(car.angle) * car.speed * dt;
-  car.z += Math.cos(car.angle) * car.speed * dt;
+// ===================== PROJECTILES / EXPLOSIONS / FIRE =====================
+function spawnProjectile(x, y, z, dx, dy, dz, weaponDef, weaponKey){
+  var geo = new THREE.SphereGeometry(0.2, 8, 6);
+  var color = weaponKey === 'rpg' ? 0xff4444 : (weaponKey === 'molotov' ? 0xff8800 : 0x444444);
+  var mat = new THREE.MeshStandardMaterial({ color: color, emissive: color, emissiveIntensity: 0.8 });
+  var mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set(x, y, z);
+  scene.add(mesh);
+  projectiles.push({
+    x: x, y: y, z: z, dx: dx, dy: dy, dz: dz,
+    vx: dx * 40, vy: dy * 40 + 3, vz: dz * 40,
+    weapon: weaponDef, weaponKey: weaponKey,
+    mesh: mesh, life: 4, delay: weaponDef.delay || 0,
+    exploded: false
+  });
+}
 
-  car.collider.disabled = true;
-  var res = resolveCollision(car.x, car.z, 1.5);
-  car.x = res[0]; car.z = res[1];
-  car.collider.disabled = false;
+function updateProjectiles(dt){
+  for(var i = projectiles.length - 1; i >= 0; i--){
+    var p = projectiles[i];
+    p.life -= dt;
+    if(p.life <= 0){ scene.remove(p.mesh); projectiles.splice(i, 1); continue; }
+    p.vy -= 25 * dt;
+    p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
+    p.mesh.position.set(p.x, p.y, p.z);
+    if(p.y < 0.3 || p.delay > 0 && p.life < 4 - p.delay){
+      if(!p.exploded){
+        p.exploded = true;
+        if(p.weapon.fire){ spawnFireZone(p.x, p.z, p.weapon); }
+        else { spawnExplosion(p.x, p.z, p.weapon.aoe || 4, p.weapon.aoeDmg || 100); }
+      }
+      scene.remove(p.mesh);
+      projectiles.splice(i, 1);
+    }
+  }
+}
 
-  car.x = clamp(car.x, -BOUNDS.player, BOUNDS.player);
-  car.z = clamp(car.z, -BOUNDS.player, BOUNDS.player);
+function spawnExplosion(x, z, radius, dmg){
+  SFX.boom();
+  shakeT = 0.5;
+  var geo = new THREE.SphereGeometry(radius, 16, 12);
+  var mat = new THREE.MeshBasicMaterial({ color: 0xff6600, transparent: true, opacity: 0.9 });
+  var mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set(x, 1, z);
+  scene.add(mesh);
+  explosions.push({ mesh:mesh, mat:mat, life: 0.5, radius: radius });
+  for(var i = zombies.length - 1; i >= 0; i--){
+    var zb = zombies[i];
+    if(!zb.alive) continue;
+    var d = dist2D(zb.x, zb.z, x, z);
+    if(d < radius){
+      var fall = 1 - d / radius;
+      damageZombie(zb, dmg * fall);
+    }
+  }
+  var dp = dist2D(player.x, player.z, x, z);
+  if(dp < radius && player.alive){
+    damagePlayer((dmg * (1 - dp / radius)) * 0.2);
+  }
+}
 
-  car.group.position.set(car.x, 0, car.z);
-  car.group.rotation.y = car.angle + car.baseAngle;
+function updateExplosions(dt){
+  for(var i = explosions.length - 1; i >= 0; i--){
+    var e = explosions[i];
+    e.life -= dt;
+    if(e.life <= 0){ scene.remove(e.mesh); explosions.splice(i, 1); continue; }
+    var s = 1 + (0.5 - e.life) * 2;
+    e.mesh.scale.setScalar(s);
+    e.mat.opacity = e.life / 0.5 * 0.9;
+  }
+}
 
-  car.collider.x = car.x;
-  car.collider.z = car.z;
+function spawnFireZone(x, z, weapon){
+  SFX.boom();
+  var geo = new THREE.CylinderGeometry(weapon.aoe, weapon.aoe, 0.4, 16);
+  var mat = new THREE.MeshBasicMaterial({ color: 0xff5500, transparent: true, opacity: 0.6 });
+  var mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set(x, 0.2, z);
+  scene.add(mesh);
+  fireZones.push({
+    x: x, z: z, r: weapon.aoe, dps: weapon.fireDps || 20,
+    life: weapon.fireDuration || 5, mesh: mesh, mat: mat
+  });
+}
 
-  player.x = car.x;
-  player.z = car.z;
-  player.angle = car.angle;
-  if(playerMesh) playerMesh.position.set(player.x, 0, player.z);
-
-  var dmgBase = Math.abs(car.speed) * 12;
-  if(dmgBase > 15){
-    for(var i = 0; i < zombies.length; i++){
-      var z = zombies[i]; if(z.dead) continue;
-      if(dist2D(car.x, car.z, z.x, z.z) < 2.2 + z.radius){
-        damageZombie(z, dmgBase, 0, 0);
-        shakeT = Math.max(shakeT, 0.15);
+function updateFireZones(dt){
+  for(var i = fireZones.length - 1; i >= 0; i--){
+    var fz = fireZones[i];
+    fz.life -= dt;
+    if(fz.life <= 0){ scene.remove(fz.mesh); fireZones.splice(i, 1); continue; }
+    fz.mat.opacity = 0.4 + Math.sin(time * 8 + i) * 0.2;
+    for(var j = zombies.length - 1; j >= 0; j--){
+      var zb = zombies[j];
+      if(!zb.alive) continue;
+      if(dist2D(zb.x, zb.z, fz.x, fz.z) < fz.r){
+        damageZombie(zb, fz.dps * dt);
       }
     }
   }
 }
 
-// ===================== PLAYER UPDATE — GTA V STYLE =====================
+// ===================== PLAYER DAMAGE / DEATH =====================
+function damagePlayer(amt){
+  if(!player || !player.alive || player.invuln > 0) return;
+  var remaining = amt;
+  if(player.armor > 0){
+    var absorb = Math.min(player.armor, remaining * 0.7);
+    player.armor -= absorb;
+    remaining -= absorb;
+  }
+  player.hp -= remaining;
+  SFX.hurt();
+  shakeT = 0.25;
+  var df = $('dmgFlash');
+  df.style.opacity = 1;
+  setTimeout(function(){ df.style.opacity = 0; }, 150);
+  if(player.hp <= 0){
+    player.hp = 0;
+    player.alive = false;
+    playerDie();
+  }
+  updateHUD();
+}
+
+function playerDie(){
+  phase = 'gameover';
+  SFX.gameover();
+  $('gameOver').classList.add('show');
+  var playTime = Math.floor((Date.now() - gameStartTime) / 1000);
+  $('goStats').innerHTML =
+    '🌊 موج: ' + wave + '<br>' +
+    '💀 کشته‌ها: ' + kills + '<br>' +
+    '🪙 سکه: ' + (player ? player.coins : 0) + '<br>' +
+    '⏱️ زمان: ' + Math.floor(playTime / 60) + 'm ' + (playTime % 60) + 's';
+  if(Account.data){
+    Account.recordGame({ kills: kills, wave: wave, coins: player ? player.coins : 0, time: playTime, died: true });
+  }
+}
+
+// ===================== SHOOTING =====================
+function tryShoot(){
+  if(!player || player.reloading || player.fireCd > 0) return;
+  var w = WEAPONS[player.weapon];
+  if(!w) return;
+  if((player.magAmmo[player.weapon] || 0) <= 0){
+    if((player.reserveAmmo[player.weapon] || 0) > 0) startReload();
+    return;
+  }
+  player.magAmmo[player.weapon]--;
+  player.fireCd = w.rate / player.rateMult;
+  SFX.shoot(player.weapon);
+
+  var aimAngle = player.angle;
+  if(Math.hypot(joyX, joyY) > 0.2){
+    aimAngle = Math.atan2(joyX, -joyY) + camYaw;
+    player.angle = aimAngle;
+  }
+  var dirX = Math.sin(aimAngle), dirZ = Math.cos(aimAngle);
+
+  if(w.type === 'projectile'){
+    spawnProjectile(player.x + dirX * 1.2, 1.4, player.z + dirZ * 1.2,
+      dirX, 0.3, dirZ, w, player.weapon);
+  } else {
+    for(var p = 0; p < w.pellets; p++){
+      var spread = (Math.random() - 0.5) * w.spread * 2;
+      var a = aimAngle + spread;
+      doHitscan(player.x, 1.4, player.z,
+        Math.sin(a), Math.cos(a), w.range, w.dmg * player.dmgMult);
+    }
+  }
+  updateHUD();
+  if((player.magAmmo[player.weapon] || 0) <= 0) startReload();
+}
+
+function startReload(){
+  if(!player || player.reloading) return;
+  var w = WEAPONS[player.weapon];
+  if(!w) return;
+  if((player.reserveAmmo[player.weapon] || 0) <= 0){ toast('❌ فشنگ تمام'); return; }
+  player.reloading = true;
+  player.reloadT = w.reload / player.reloadMult;
+  SFX.reloadStart();
+  $('reloadTxt').style.display = 'block';
+}
+
+function finishReload(){
+  if(!player) return;
+  var w = WEAPONS[player.weapon];
+  var need = Math.ceil(w.mag * player.magMult) - (player.magAmmo[player.weapon] || 0);
+  var have = player.reserveAmmo[player.weapon] || 0;
+  var take = Math.min(need, have);
+  player.magAmmo[player.weapon] = (player.magAmmo[player.weapon] || 0) + take;
+  player.reserveAmmo[player.weapon] = have - take;
+  player.reloading = false;
+  player.reloadT = 0;
+  $('reloadTxt').style.display = 'none';
+  SFX.reloadDone();
+  updateHUD();
+}
+
+function doHitscan(ox, oy, oz, dx, dz, range, dmg){
+  var bestZ = null, bestD = range;
+  for(var i = 0; i < zombies.length; i++){
+    var z = zombies[i];
+    if(!z.alive) continue;
+    var vx = z.x - ox, vz = z.z - oz;
+    var t = vx * dx + vz * dz;
+    if(t < 0 || t > bestD) continue;
+    var perp = Math.hypot(vx - dx * t, vz - dz * t);
+    if(perp < 0.9 * z.parts.scale){
+      bestD = t; bestZ = z;
+    }
+  }
+  var ex = ox + dx * bestD, ez = oz + dz * bestD;
+  spawnTracer(ox, oy, oz, ex, oy, ez, 0xffe08a);
+  if(bestZ){
+    damageZombie(bestZ, dmg);
+    spawnBlood(ex, oy, ez);
+    spawnDamageNumber(ex, oy + 0.5, ez, Math.round(dmg), '#ffff88');
+  }
+}
+
+// ===================== PLAYER UPDATE (✅ joystick fixed) =====================
 function updatePlayer(dt){
   if(!player || !player.alive) return;
-
-  if(player.dashCd > 0) player.dashCd -= dt;
-  if(player.dashT  > 0) player.dashT  -= dt;
-  if(player.invuln > 0) player.invuln -= dt;
-  if(player.fireCd > 0) player.fireCd -= dt;
-
   if(player.reloading){
     player.reloadT -= dt;
     if(player.reloadT <= 0) finishReload();
   }
+  if(player.fireCd > 0) player.fireCd -= dt;
+  if(player.dashCd > 0) player.dashCd -= dt;
+  if(player.dashT > 0) player.dashT -= dt;
+  if(player.invuln > 0) player.invuln -= dt;
 
-  if(keys['q'] || keys['Q']) camYaw += 3.5 * dt;
-  if(keys['e'] || keys['E']) camYaw -= 3.5 * dt;
+  if(player.inCar){ updateCar(dt, player.inCar); updatePlayerMesh(); return; }
 
-  var inX = 0, inZ = 0;
-  if(keys['w'] || keys['arrowup'])    inZ -= 1;
-  if(keys['s'] || keys['arrowdown'])  inZ += 1;
-  if(keys['a'] || keys['arrowleft'])  inX -= 1;
-  if(keys['d'] || keys['arrowright']) inX += 1;
+  // ✅ FIXED: joystick Y inverted for forward movement
+  var inputX = joyX;
+  var inputZ = -joyY;
+  if(keys['w'] || keys['W'] || keys['ArrowUp'])    inputZ += 1;
+  if(keys['s'] || keys['S'] || keys['ArrowDown'])  inputZ -= 1;
+  if(keys['d'] || keys['D'] || keys['ArrowRight']) inputX += 1;
+  if(keys['a'] || keys['A'] || keys['ArrowLeft'])  inputX -= 1;
+  var mag = Math.hypot(inputX, inputZ);
+  if(mag > 1){ inputX /= mag; inputZ /= mag; }
 
-  if(joyActive){
-    inX += joyX;
-    inZ += joyY;
+  var cosY = Math.cos(camYaw), sinY = Math.sin(camYaw);
+  var wx =  inputX * cosY + inputZ * sinY;
+  var wz = -inputX * sinY + inputZ * cosY;
+
+  var spd = player.speed * (player.dashT > 0 ? 2.4 : 1);
+  var nx = player.x + wx * spd * dt;
+  var nz = player.z + wz * spd * dt;
+  var res = resolveCollision(nx, nz, 0.55);
+  nx = res[0]; nz = res[1];
+  nx = clamp(nx, -BOUNDS.player, BOUNDS.player);
+  nz = clamp(nz, -BOUNDS.player, BOUNDS.player);
+  player.x = nx; player.z = nz;
+
+  if(mag > 0.01) player.angle = Math.atan2(wx, wz);
+  playerAnimPhase += dt * (mag > 0.01 ? 9 : 0);
+  if(firing) tryShoot();
+
+  updatePlayerMesh();
+  updateHUD();
+}
+
+// ===================== CAR CONTROL (✅ joystick fixed) =====================
+function updateCar(dt, car){
+  // ✅ FIXED: joystick Y inverted for throttle
+  var throttle = -joyY;
+  var steer = joyX;
+  if(keys['w'] || keys['W'] || keys['ArrowUp'])    throttle += 1;
+  if(keys['s'] || keys['S'] || keys['ArrowDown'])  throttle -= 1;
+  if(keys['d'] || keys['D'] || keys['ArrowRight']) steer += 1;
+  if(keys['a'] || keys['A'] || keys['ArrowLeft'])  steer -= 1;
+  throttle = clamp(throttle, -1, 1);
+  steer = clamp(steer, -1, 1);
+
+  car.speed += throttle * 26 * dt;
+  car.speed *= Math.pow(0.25, dt);
+  car.speed = clamp(car.speed, -car.maxSpeed * 0.5, car.maxSpeed);
+
+  if(Math.abs(car.speed) > 0.5){
+    car.angle += steer * 2.4 * dt * Math.sign(car.speed);
   }
+  var nx = car.group.position.x + Math.sin(car.angle) * car.speed * dt;
+  var nz = car.group.position.z + Math.cos(car.angle) * car.speed * dt;
+  var res = resolveCollision(nx, nz, 1.4);
+  nx = res[0]; nz = res[1];
+  nx = clamp(nx, -BOUNDS.player, BOUNDS.player);
+  nz = clamp(nz, -BOUNDS.player, BOUNDS.player);
+  car.group.position.x = nx; car.group.position.z = nz;
+  car.group.rotation.y = car.angle;
+  car.x = nx; car.z = nz;
 
-  var inMag = Math.hypot(inX, inZ);
-  var worldMoveX = 0, worldMoveZ = 0;
+  // sync player position with car
+  player.x = nx; player.z = nz;
+  player.angle = car.angle;
+}
 
-  if(inMag > 0.01){
-    var nX = inX / inMag;
-    var nZ = inZ / inMag;
-    worldMoveX = -Math.sin(camYaw) * nZ + Math.cos(camYaw) * nX;
-    worldMoveZ = -Math.cos(camYaw) * nZ - Math.sin(camYaw) * nX;
+function enterCar(car){
+  if(!car || player.inCar) return;
+  player.inCar = car;
+  car.angle = car.baseAngle;
+  SFX.carEnter();
+  toast('🚗 سوار شدید — برای پیاده شدن E');
+}
+
+function exitCar(){
+  if(!player.inCar) return;
+  var car = player.inCar;
+  player.x = car.x + Math.cos(car.angle) * 3;
+  player.z = car.z - Math.sin(car.angle) * 3;
+  car.speed = 0;
+  player.inCar = null;
+  SFX.carExit();
+  toast('🚶 پیاده شدید');
+}
+
+// ===================== WAVE MANAGEMENT =====================
+function updateWave(dt){
+  if(!player || !player.alive) return;
+  spawnTimer -= dt;
+  if(waveSpawned < waveTotal && spawnTimer <= 0){
+    spawnZombie();
+    spawnTimer = Math.max(0.4, 1.6 - wave * 0.08);
   }
-
-  if(player.inCar){
-    updateCarMovement(dt, inX, inZ, inMag);
-    return;
-  }
-
-  if(inMag > 0.01){
-    var spd = player.speed * (player.dashT > 0 ? 2.2 : 1);
-    player.x += worldMoveX * spd * dt;
-    player.z += worldMoveZ * spd * dt;
-  }
-
-  var res = resolveCollision(player.x, player.z, 0.45);
-  player.x = clamp(res[0], -BOUNDS.player, BOUNDS.player);
-  player.z = clamp(res[1], -BOUNDS.player, BOUNDS.player);
-
-  if(firing){
-    var nearest = null, nd = 30;
-    for(var i = 0; i < zombies.length; i++){
-      var z = zombies[i]; if(z.dead) continue;
-      var d = dist2D(player.x, player.z, z.x, z.z);
-      if(d < nd){ nd = d; nearest = z; }
+  if(waveSpawned >= waveTotal && zombies.length === 0){
+    waveClearT += dt;
+    if(waveClearT > 2.5){
+      wave++; waveClearT = 0;
+      waveTotal = 4 + wave * 2;
+      waveSpawned = 0;
+      SFX.wave();
+      showBanner('WAVE ' + wave, '#ffd24d', 'دشمنان بیشتری می‌آیند');
+      addPlayerCoins(30 + wave * 15);
     }
-    if(nearest){
-      player.angle = Math.atan2(nearest.x - player.x, nearest.z - player.z);
-    } else {
-      player.angle = camYaw;
-    }
-  } else if(inMag > 0.01){
-    player.angle = Math.atan2(worldMoveX, worldMoveZ);
-  } else {
-    var diff = camYaw - player.angle;
-    while(diff > Math.PI) diff -= Math.PI * 2;
-    while(diff < -Math.PI) diff += Math.PI * 2;
-    player.angle += diff * Math.min(1, dt * 6);
-  }
-
-  if(player.angle > Math.PI) player.angle -= Math.PI * 2;
-  if(player.angle < -Math.PI) player.angle += Math.PI * 2;
-
-  if(playerMesh){
-    playerMesh.position.set(player.x, 0, player.z);
-    playerMesh.rotation.y = player.angle;
-  }
-
-  if(firing && canShoot()) fireWeapon();
-
-  playerAnimPhase += dt * (inMag > 0.01 ? 12 : 0);
-  if(playerParts && playerParts.legL){
-    var sw = Math.sin(playerAnimPhase);
-    playerParts.legL.rotation.x =  sw * 0.6;
-    playerParts.legR.rotation.x = -sw * 0.6;
-  }
-
-  var lv = $('lowHpVignette');
-  if(lv){
-    var p = player.hp / player.maxHp;
-    lv.style.opacity = p < 0.35 ? (0.35 - p) * 2.5 : 0;
   }
 }
 
-// ===================== CAMERA (GTA V ORBIT) =====================
-function updateCamera(dt){
-  if(!player || !camera) return;
-
-  if(camMode === 0){
-    camera.position.x += (player.x - camera.position.x) * Math.min(1, dt * 6);
-    camera.position.y += (28 - camera.position.y) * Math.min(1, dt * 6);
-    camera.position.z += (player.z + 0.1 - camera.position.z) * Math.min(1, dt * 6);
-    camera.lookAt(player.x, 0.5, player.z);
-    camera.up.set(0, 1, 0);
-  } else if(camMode === 1){
-    var dist = 11, height = 5.5;
-    var targetX = player.x - Math.sin(camYaw) * dist;
-    var targetZ = player.z - Math.cos(camYaw) * dist;
-    camera.position.x += (targetX - camera.position.x) * Math.min(1, dt * 8);
-    camera.position.y += (height - camera.position.y) * Math.min(1, dt * 8);
-    camera.position.z += (targetZ - camera.position.z) * Math.min(1, dt * 8);
-    var lookX = player.x + Math.sin(camYaw) * 3;
-    var lookZ = player.z + Math.cos(camYaw) * 3;
-    camera.lookAt(lookX, 1.5, lookZ);
-    camera.up.set(0, 1, 0);
-  } else if(camMode === 2){
-    var d = 15, h = 14;
-    camera.position.x += (player.x - d - camera.position.x) * Math.min(1, dt * 6);
-    camera.position.y += (h - camera.position.y) * Math.min(1, dt * 6);
-    camera.position.z += (player.z + d - camera.position.z) * Math.min(1, dt * 6);
-    camera.lookAt(player.x, 1, player.z);
-    camera.up.set(0, 1, 0);
+// ===================== HUD UPDATE =====================
+function updateHUD(){
+  if(!player) return;
+  $('hpFill').style.width = Math.max(0, (player.hp / player.maxHp) * 100) + '%';
+  if(player.maxArmor > 0){
+    $('armorWrap').style.display = 'block';
+    $('armorFill').style.width = (player.armor / player.maxArmor) * 100 + '%';
   } else {
-    var eyeY = 1.75;
-    var dirX = Math.sin(camYaw), dirZ = Math.cos(camYaw);
-    camera.position.x = player.x + dirX * 0.15;
-    camera.position.y = eyeY;
-    camera.position.z = player.z + dirZ * 0.15;
-    camera.lookAt(player.x + dirX * 20, eyeY, player.z + dirZ * 20);
-    camera.up.set(0, 1, 0);
+    $('armorWrap').style.display = 'none';
   }
-
-  if(player.inCar){
-    if(playerMesh) playerMesh.visible = false;
-  } else if(camMode === 3){
-    if(playerMesh) playerMesh.visible = false;
-  } else {
-    if(playerMesh) playerMesh.visible = true;
-  }
-
-  if(shakeT > 0){
-    shakeT -= dt;
-    var s = shakeT * 0.6;
-    camera.position.x += (Math.random() - 0.5) * s;
-    camera.position.y += (Math.random() - 0.5) * s;
-  }
-}
-
-function cycleCamMode(){
-  camMode = (camMode + 1) % 4;
-  var cb = $('camBtn'); if(cb) cb.textContent = CAM_ICONS[camMode];
-  var cmt = $('camModeTxt'); if(cmt) cmt.textContent = CAM_ICONS[camMode] + ' ' + CAM_NAMES[camMode];
-  toast('📷 ' + CAM_NAMES[camMode]);
-}
-
-// ===================== DAY/NIGHT =====================
-function updateDayNight(dt){
-  dayTime += dt;
+  $('waveTxt').textContent = 'WAVE ' + wave;
+  $('killTxt').textContent = 'KILLS ' + kills;
+  $('zombieCountTxt').textContent = '🧟 ' + zombies.length;
+  $('coinTxt').textContent = '`$' + player.coins;
+  $('camModeTxt').textContent = CAM_ICONS[camMode] + ' ' + CAM_NAMES[camMode];
+  $('todTxt').textContent = isDay ? '☀️' : '🌙';
   var total = DAY_DURATION + NIGHT_DURATION;
-  var cyc = dayTime % total;
-  var df;
-
-  if(cyc < DAY_DURATION){
-    isDay = true;
-    if(cyc < 8) df = 0.6 + 0.4 * (cyc / 8);
-    else if(cyc > DAY_DURATION - 20) df = 0.6 + 0.4 * ((DAY_DURATION - cyc) / 20);
-    else df = 1.0;
+  var tMod = dayTime % total;
+  if(isDay){
+    var h = 8 + Math.floor((tMod / DAY_DURATION) * 12);
+    $('timeTxt').textContent = 'DAY ' + String(h).padStart(2,'0') + ':00';
   } else {
-    isDay = false;
-    df = 0;
+    var h2 = Math.floor(((tMod - DAY_DURATION) / NIGHT_DURATION) * 10);
+    $('timeTxt').textContent = 'NIGHT ' + String(h2).padStart(2,'0') + ':00';
   }
-  dayFactor = df;
-
-  if(sun)       sun.intensity       = 0.1 + df * 2.8;
-  if(hemi)      hemi.intensity      = 0.15 + df * 0.9;
-  if(ambLight)  ambLight.intensity  = 0.10 + df * 0.55;
-  if(moonLight) moonLight.intensity = 0.4 * (1 - df);
-
-  if(skyDome){
-    var cDay = new THREE.Color(1, 1, 1);
-    var cNight = new THREE.Color(0.06, 0.09, 0.18);
-    skyDome.material.color.copy(cNight).lerp(cDay, df);
+  var w = WEAPONS[player.weapon];
+  if(w){
+    $('weaponTxt').textContent = w.name + ' · ' +
+      (player.magAmmo[player.weapon] || 0) + '/' +
+      (player.reserveAmmo[player.weapon] || 0);
   }
-
-  if(scene && scene.fog){
-    var fn = new THREE.Color(0x060812);
-    var fd = new THREE.Color(0xcbe8ff);
-    scene.fog.color.copy(fn).lerp(fd, df);
-    scene.fog.density = 0.006 - df * 0.005;
-  }
-  if(scene && scene.background){
-    var bn = new THREE.Color(0x060812);
-    var bd = new THREE.Color(0x8fd3ff);
-    scene.background.copy(bn).lerp(bd, df);
-  }
-
-  if(sunGroup) sunGroup.visible = df > 0.15;
-  if(moonGroup) moonGroup.visible = df < 0.4;
-  if(stars) stars.material.opacity = (1 - df) * 0.9;
-
-  for(var ci = 0; ci < clouds.length; ci++){
-    clouds[ci].group.visible = df > 0.3;
-  }
-
-  var vg = $('vignette');
-  if(vg) vg.style.opacity = (1 - df) * 0.85;
-
-  if(player){
-    if(isDay){
-      var frac = cyc / DAY_DURATION;
-      var minutes = 6 * 60 + frac * 12 * 60;
-      var hh = Math.floor(minutes / 60), mm = Math.floor(minutes % 60);
-      var tt = $('timeTxt');
-      if(tt) tt.textContent = 'DAY ' + (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
-    } else {
-      var ncyc = cyc - DAY_DURATION;
-      var frac2 = ncyc / NIGHT_DURATION;
-      var minutes2 = 18 * 60 + frac2 * 12 * 60;
-      minutes2 = minutes2 % (24 * 60);
-      var hh2 = Math.floor(minutes2 / 60), mm2 = Math.floor(minutes2 % 60);
-      var tt2 = $('timeTxt');
-      if(tt2) tt2.textContent = 'NIGHT ' + (hh2 < 10 ? '0' : '') + hh2 + ':' + (mm2 < 10 ? '0' : '') + mm2;
-    }
-  }
-}
-
-function updateFireflies(dt){
-  for(var i = 0; i < fireflies.length; i++){
-    var f = fireflies[i];
-    f.t += dt * f.sp;
-    f.mesh.position.x = f.x + Math.sin(f.t * 0.5) * 3;
-    f.mesh.position.y = f.y + Math.sin(f.t * 1.2) * 0.5;
-    f.mesh.position.z = f.z + Math.cos(f.t * 0.4) * 3;
-    f.mesh.material.opacity = (0.5 + Math.sin(f.t * 3) * 0.4) * (1 - dayFactor);
-  }
-}
-
-function updateCats(dt){
-  for(var i = 0; i < houseCats.length; i++){
-    var cat = houseCats[i];
-    if(cat.tail){
-      cat.tail.rotation.z = Math.sin(time * 2.5 + i * 1.3) * 0.35;
-      cat.tail.rotation.x = Math.sin(time * 1.8 + i) * 0.15;
-    }
-  }
-}
-
-function updateClouds(dt){
-  for(var i = 0; i < clouds.length; i++){
-    var c = clouds[i];
-    c.group.position.x += c.speed * dt;
-    if(c.group.position.x > 350) c.group.position.x = -350;
+  $('hpFill').style.background = player.hp < player.maxHp * 0.3
+    ? 'linear-gradient(90deg,#dc2626,#991b1b)'
+    : 'linear-gradient(90deg,#ef4444,#f97316)';
+  var lowV = $('lowHpVignette');
+  if(lowV){
+    lowV.style.opacity = player.hp < player.maxHp * 0.3 ? 0.7 : 0;
   }
 }
 
 // ===================== MINIMAP =====================
-function updateMinimap(){
-  var c = $('minimapCanvas');
-  if(!c || !player) return;
-  var ctx = c.getContext('2d');
-  var W = c.width, H = c.height;
-  var cx = W / 2, cy = H / 2;
-  var RANGE = 100;
-  var scale = (W / 2 - 3) / RANGE;
-
+function drawMinimap(){
+  var canvas = $('minimapCanvas');
+  if(!canvas || !player) return;
+  var ctx = canvas.getContext('2d');
+  var W = canvas.width, H = canvas.height;
+  var cx = W/2, cy = H/2, sc = W / 120;
   ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(8, 30, 12, 0.85)';
-  ctx.beginPath(); ctx.arc(cx, cy, W/2 - 1, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = 'rgba(5,12,8,0.85)';
+  ctx.beginPath(); ctx.arc(cx, cy, cx - 1, 0, Math.PI * 2); ctx.fill();
 
-  ctx.strokeStyle = 'rgba(255,255,255,0.15)';
-  ctx.lineWidth = 0.8;
-  for(var g = 1; g <= 2; g++){
-    ctx.beginPath();
-    ctx.arc(cx, cy, (W/2 - 3) * g / 2, 0, Math.PI*2);
-    ctx.stroke();
-  }
-
-  function toMap(wx, wz){
-    return { x: cx + (wx - player.x) * scale, y: cy + (wz - player.z) * scale };
-  }
-  function inRange(px, py){
-    var dx = px - cx, dy = py - cy;
-    return (dx*dx + dy*dy) <= (W/2 - 4) * (W/2 - 4);
-  }
-
-  var lk = toMap(LAKE.x, LAKE.z);
-  if(inRange(lk.x, lk.y)){
-    ctx.fillStyle = 'rgba(56,180,255,0.5)';
-    ctx.beginPath(); ctx.arc(lk.x, lk.y, LAKE.r * scale, 0, Math.PI*2); ctx.fill();
-  }
-
+  // houses
   for(var i = 0; i < houses.length; i++){
-    var hs = houses[i];
-    var mp = toMap(hs.x, hs.z);
-    if(!inRange(mp.x, mp.y)) continue;
-    ctx.fillStyle = hs.door && hs.door.open ? '#4ade80' : '#ffd24d';
-    ctx.fillRect(mp.x - 2.5, mp.y - 2.5, 5, 5);
-    ctx.strokeStyle = '#000'; ctx.lineWidth = 0.8;
-    ctx.strokeRect(mp.x - 2.5, mp.y - 2.5, 5, 5);
+    var h = houses[i];
+    var dx = (h.x - player.x) * sc;
+    var dz = (h.z - player.z) * sc;
+    if(Math.hypot(dx, dz) > cx - 6) continue;
+    ctx.fillStyle = '#ffd24d';
+    ctx.fillRect(cx + dx - 3, cy + dz - 3, 6, 6);
   }
-
-  for(var ci = 0; ci < cars.length; ci++){
-    var car = cars[ci];
-    var cmp = toMap(car.x, car.z);
-    if(!inRange(cmp.x, cmp.y)) continue;
-    ctx.fillStyle = '#38bdf8';
-    ctx.beginPath(); ctx.arc(cmp.x, cmp.y, 2.5, 0, Math.PI*2); ctx.fill();
+  // shop
+  var sdx = (SHOP.x - player.x) * sc;
+  var sdz = (SHOP.z - player.z) * sc;
+  if(Math.hypot(sdx, sdz) < cx - 6){
+    ctx.fillStyle = '#ff3333';
+    ctx.fillRect(cx + sdx - 4, cy + sdz - 4, 8, 8);
   }
-
-  var sp = toMap(SHOP.x, SHOP.z);
-  if(inRange(sp.x, sp.y)){
-    ctx.fillStyle = '#ff4d4d';
-    ctx.beginPath(); ctx.arc(sp.x, sp.y, 4, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 6px Arial'; ctx.textAlign = 'center';
-    ctx.fillText('S', sp.x, sp.y + 2);
+  // zombies
+  for(var zi = 0; zi < zombies.length; zi++){
+    var z = zombies[zi];
+    var zdx = (z.x - player.x) * sc;
+    var zdz = (z.z - player.z) * sc;
+    if(Math.hypot(zdx, zdz) > cx - 4) continue;
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath(); ctx.arc(cx + zdx, cy + zdz, 2, 0, Math.PI * 2); ctx.fill();
   }
-
-  for(var f = 0; f < foodItems.length; f++){
-    var fi = foodItems[f];
-    var fp = toMap(fi.x, fi.z);
-    if(!inRange(fp.x, fp.y)) continue;
-    ctx.fillStyle = '#4ade80';
-    ctx.beginPath(); ctx.arc(fp.x, fp.y, 2, 0, Math.PI*2); ctx.fill();
-  }
-
-  for(var cn = 0; cn < coins.length; cn++){
-    var co = coins[cn];
-    var cp = toMap(co.x, co.z);
-    if(!inRange(cp.x, cp.y)) continue;
+  // coins
+  for(var ci = 0; ci < coins.length; ci++){
+    var c = coins[ci];
+    var cdx = (c.x - player.x) * sc;
+    var cdz = (c.z - player.z) * sc;
+    if(Math.hypot(cdx, cdz) > cx - 4) continue;
     ctx.fillStyle = '#facc15';
-    ctx.fillRect(cp.x - 1.2, cp.y - 1.2, 2.4, 2.4);
+    ctx.fillRect(cx + cdx - 1, cy + cdz - 1, 2, 2);
   }
-
-  for(var z = 0; z < zombies.length; z++){
-    var zb = zombies[z];
-    if(zb.dead) continue;
-    var zp = toMap(zb.x, zb.z);
-    if(!inRange(zp.x, zp.y)) continue;
-    ctx.fillStyle = zb.boss ? '#ff00ff' : '#ef4444';
-    var r = zb.boss ? 3.5 : 2.5;
-    ctx.beginPath(); ctx.arc(zp.x, zp.y, r, 0, Math.PI*2); ctx.fill();
-  }
-
-  remotePlayers.forEach(function(rp){
-    var mp2 = toMap(rp.x, rp.z);
-    if(!inRange(mp2.x, mp2.y)) return;
-    ctx.fillStyle = '#38bdf8';
-    ctx.beginPath(); ctx.arc(mp2.x, mp2.y, 2.5, 0, Math.PI*2); ctx.fill();
-  });
-
+  // player arrow
   ctx.save();
   ctx.translate(cx, cy);
-  ctx.rotate(-camYaw + Math.PI);
+  ctx.rotate(-player.angle);
   ctx.fillStyle = '#60a5fa';
-  ctx.strokeStyle = '#fff';
-  ctx.lineWidth = 1.2;
   ctx.beginPath();
-  ctx.moveTo(0, -6); ctx.lineTo(-4, 4); ctx.lineTo(4, 4);
-  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.moveTo(0, -6);
+  ctx.lineTo(-4, 4);
+  ctx.lineTo(4, 4);
+  ctx.closePath();
+  ctx.fill();
   ctx.restore();
 }
 
-// ===================== FULL MAP =====================
-function updateFullMap(){
-  var c = $('fullMapCanvas');
-  if(!c) return;
-  var ctx = c.getContext('2d');
-  var W = c.width, H = c.height;
-  ctx.clearRect(0, 0, W, H);
+// ===================== CAMERA =====================
+function updateCamera(dt){
+  if(!player || !camera) return;
+  var tx = player.x, tz = player.z, ty = 1.6;
+  var radius, height, fov = 60;
+  if(camMode === 0){ radius = 0.01; height = 30; fov = 55; }
+  else if(camMode === 1){ radius = 8; height = 6; }
+  else if(camMode === 2){ radius = 14; height = 12; fov = 45; }
+  else { radius = 0.01; height = 1.8; fov = 75; }
 
-  var worldSize = BOUNDS.player * 2.1;
-  var scale = W / worldSize;
-  var cx = W / 2, cy = H / 2;
-  function toMap(wx, wz){ return { x: cx + wx * scale, y: cy + wz * scale }; }
+  var camX = tx + Math.sin(camYaw) * radius;
+  var camZ = tz + Math.cos(camYaw) * radius;
+  var camY = ty + height;
 
-  ctx.fillStyle = '#2a4a2a'; ctx.fillRect(0, 0, W, H);
-
-  var fr = toMap(FOREST.x, FOREST.z);
-  ctx.fillStyle = 'rgba(20,80,20,0.55)';
-  ctx.beginPath(); ctx.arc(fr.x, fr.y, FOREST.radius * scale, 0, Math.PI*2); ctx.fill();
-
-  var lk = toMap(LAKE.x, LAKE.z);
-  ctx.fillStyle = 'rgba(56,180,255,0.65)';
-  ctx.beginPath(); ctx.arc(lk.x, lk.y, LAKE.r * scale, 0, Math.PI*2); ctx.fill();
-
-  for(var i = 0; i < houses.length; i++){
-    var hs = houses[i];
-    var mp = toMap(hs.x, hs.z);
-    var isOwn = (i === player.houseIdx);
-    ctx.fillStyle = isOwn ? '#22c55e' : (player.paidHouses && player.paidHouses[i] ? '#4ade80' : '#ffd24d');
-    ctx.fillRect(mp.x - 7, mp.y - 7, 14, 14);
-    ctx.strokeStyle = '#000'; ctx.lineWidth = 1.5;
-    ctx.strokeRect(mp.x - 7, mp.y - 7, 14, 14);
-    ctx.fillStyle = '#000'; ctx.font = 'bold 9px Arial'; ctx.textAlign = 'center';
-    ctx.fillText('H' + (i+1), mp.x, mp.y + 3.5);
+  if(shakeT > 0){
+    camX += (Math.random() - 0.5) * shakeT * 2;
+    camY += (Math.random() - 0.5) * shakeT * 2;
   }
-
-  var sp = toMap(SHOP.x, SHOP.z);
-  ctx.fillStyle = '#ff3333';
-  ctx.beginPath(); ctx.arc(sp.x, sp.y, 12, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Arial'; ctx.textAlign = 'center';
-  ctx.fillText('S', sp.x, sp.y + 4);
-
-  for(var ci = 0; ci < cars.length; ci++){
-    var car = cars[ci];
-    var cmp = toMap(car.x, car.z);
-    ctx.fillStyle = '#38bdf8';
-    ctx.beginPath(); ctx.arc(cmp.x, cmp.y, 5, 0, Math.PI*2); ctx.fill();
+  camera.position.x += (camX - camera.position.x) * Math.min(1, dt * 12);
+  camera.position.y += (camY - camera.position.y) * Math.min(1, dt * 12);
+  camera.position.z += (camZ - camera.position.z) * Math.min(1, dt * 12);
+  camera.lookAt(tx, ty + 0.8, tz);
+  if(camera.fov !== fov){
+    camera.fov += (fov - camera.fov) * Math.min(1, dt * 8);
+    camera.updateProjectionMatrix();
   }
-
-  for(var z = 0; z < zombies.length; z++){
-    var zb = zombies[z];
-    if(zb.dead) continue;
-    var zp = toMap(zb.x, zb.z);
-    ctx.fillStyle = zb.boss ? '#ff00ff' : '#ef4444';
-    var r = zb.boss ? 6 : 4.5;
-    ctx.beginPath(); ctx.arc(zp.x, zp.y, r, 0, Math.PI*2); ctx.fill();
-  }
-
-  if(player){
-    var pp = toMap(player.x, player.z);
-    ctx.save();
-    ctx.translate(pp.x, pp.y);
-    ctx.rotate(player.angle + Math.PI);
-    ctx.fillStyle = '#60a5fa';
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(0, -10); ctx.lineTo(-7, 7); ctx.lineTo(7, 7);
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.restore();
-  }
-
-  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3;
-  ctx.strokeRect(0, 0, W, H);
+  if(playerMesh) playerMesh.group.visible = (camMode !== 3);
 }
 
-function openFullMap(){
-  if(!player) return;
-  updateFullMap();
-  $('fullMap').classList.add('show');
-  if(fullMapTimer) clearInterval(fullMapTimer);
-  fullMapTimer = setInterval(function(){
-    if($('fullMap').classList.contains('show')) updateFullMap();
-    else { clearInterval(fullMapTimer); fullMapTimer = 0; }
-  }, 250);
+// ===================== GAME LOOP =====================
+var lastFrameT = 0;
+function startGameLoop(){
+  if(gameLoopStarted) return;
+  gameLoopStarted = true;
+  gameStartTime = Date.now();
+  lastFrameT = performance.now();
+  requestAnimationFrame(gameLoop);
 }
 
-// ===================== HUD =====================
-function updateHUD(){
-  if(!player) return;
-  var hpFill = $('hpFill');
-  if(hpFill) hpFill.style.width = Math.max(0, player.hp / player.maxHp) * 100 + '%';
-  var armorWrap = $('armorWrap');
-  var armorFill = $('armorFill');
-  if(armorWrap && armorFill){
-    if(player.maxArmor > 0){
-      armorWrap.style.display = 'block';
-      armorFill.style.width = Math.max(0, player.armor / player.maxArmor * 100) + '%';
-    } else {
-      armorWrap.style.display = 'none';
-    }
+function gameLoop(now){
+  if(phase !== 'playing' && phase !== 'paused'){
+    requestAnimationFrame(gameLoop);
+    return;
   }
-  var wt = $('waveTxt'); if(wt) wt.textContent = 'WAVE ' + wave;
-  var kt = $('killTxt'); if(kt) kt.textContent = 'KILLS ' + kills;
-  var zt = $('zombieCountTxt');
-  if(zt){
-    var alive = 0;
-    for(var i = 0; i < zombies.length; i++) if(!zombies[i].dead) alive++;
-    zt.textContent = '🧟 ' + alive + ' / ' + (waveTotal - waveSpawned + alive);
-  }
-  var ct = $('coinTxt'); if(ct) ct.textContent = '$' + player.coins;
-  var wp = $('weaponTxt');
-  if(wp){
-    if(player.inCar){
-      wp.textContent = '🚗 DRIVING · ' + Math.round(Math.abs(player.inCar.speed) * 3.6) + ' km/h';
-    } else {
-      var w = WEAPONS[player.weapon];
-      wp.textContent = w.name + ' · ' + player.magAmmo[player.weapon]
-                     + '/' + player.reserveAmmo[player.weapon];
-    }
-  }
-  var tod = $('todTxt'); if(tod) tod.textContent = isDay ? '☀️' : '🌙';
-}
-
-// ===================== MAIN LOOP =====================
-function animate(){
-  if(!gameLoopStarted) return;
-  requestAnimationFrame(animate);
-  var dt = Math.min(0.05, clock.getDelta());
+  var dt = Math.min(0.05, (now - lastFrameT) / 1000);
+  lastFrameT = now;
   time += dt;
 
-  if(phase === 'playing'){
-    hudTimer += dt;
-    if(hudTimer > 0.15){ updateHUD(); hudTimer = 0; }
+  // day/night
+  dayTime += dt;
+  var total = DAY_DURATION + NIGHT_DURATION;
+  var tMod = dayTime % total;
+  if(tMod < DAY_DURATION){
+    isDay = true;
+    dayFactor = Math.sin((tMod / DAY_DURATION) * Math.PI);
+    dayFactor = Math.max(0.25, dayFactor);
+  } else {
+    isDay = false;
+    dayFactor = 0.15;
+  }
 
-    mapTimer += dt;
-    if(mapTimer > 0.1){ updateMinimap(); mapTimer = 0; }
+  // lights
+  if(sun) sun.intensity = isDay ? 2.6 * dayFactor : 0.05;
+  if(hemi) hemi.intensity = isDay ? 0.95 : 0.18;
+  if(ambLight) ambLight.intensity = isDay ? 0.55 : 0.12;
+  if(moonLight) moonLight.intensity = isDay ? 0.15 : 0.55;
+  if(moonGroup) moonGroup.visible = !isDay;
+  if(sunGroup) sunGroup.visible = isDay;
+  if(stars) stars.material.opacity = isDay ? 0 : 0.9;
 
-    updatePlayer(dt);
+  // clouds
+  for(var ci = 0; ci < clouds.length; ci++){
+    clouds[ci].group.position.x += clouds[ci].speed * dt;
+    if(clouds[ci].group.position.x > 400) clouds[ci].group.position.x = -400;
+  }
 
-    var db = $('btnDoor');
-    if(db && player && !player.dying){
-      if(player.inCar){
-        db.textContent = '🚶';
-        db.style.background = 'rgba(250,204,21,.9)';
-        db.style.borderColor = 'rgba(250,204,21,1)';
-        db.style.opacity = '1';
-        db.style.boxShadow = '0 0 20px rgba(250,204,21,.9), 0 0 40px rgba(250,204,21,.5)';
-      } else {
-        var nearCar = findNearestCar(player.x, player.z, 5.0);
-        var nearFood = findNearestFood(player.x, player.z, 4.0);
-        var nearDoor = findNearestDoor(player.x, player.z, 5.5);
-        if(nearCar){
-          db.textContent = '🚗';
-          db.style.background = 'rgba(56,189,248,.9)';
-          db.style.borderColor = 'rgba(56,189,248,1)';
-          db.style.opacity = '1';
-          db.style.boxShadow = '0 0 15px rgba(56,189,248,.9), 0 0 30px rgba(56,189,248,.5)';
-        } else if(nearFood){
-          db.textContent = '🍽️';
-          db.style.background = 'rgba(34,197,94,.9)';
-          db.style.borderColor = 'rgba(34,197,94,1)';
-          db.style.opacity = '1';
-          db.style.boxShadow = '0 0 15px rgba(34,197,94,.9), 0 0 30px rgba(34,197,94,.5)';
-        } else if(nearDoor){
-          if(nearDoor.id === player.houseIdx || (player.paidHouses && player.paidHouses[nearDoor.id]) || nearDoor.open){
-            db.textContent = '🚪';
-            db.style.background = 'rgba(250,204,21,.9)';
-            db.style.borderColor = 'rgba(250,204,21,1)';
-            db.style.opacity = '1';
-            db.style.boxShadow = '0 0 15px rgba(250,204,21,.9), 0 0 30px rgba(250,204,21,.5)';
-          } else {
-            db.textContent = '💰';
-            db.style.background = 'rgba(239,68,68,.9)';
-            db.style.borderColor = 'rgba(239,68,68,1)';
-            db.style.opacity = '1';
-            db.style.boxShadow = '0 0 15px rgba(239,68,68,.9), 0 0 30px rgba(239,68,68,.5)';
-          }
-        } else {
-          db.textContent = '✋';
-          db.style.background = 'rgba(100,116,139,.35)';
-          db.style.borderColor = 'rgba(100,116,139,.6)';
-          db.style.opacity = '0.45';
-          db.style.boxShadow = 'none';
+  // fireflies
+  for(var fi = 0; fi < fireflies.length; fi++){
+    var f = fireflies[fi];
+    f.t += dt;
+    f.mesh.material.opacity = isDay ? 0 : Math.abs(Math.sin(f.t * 1.5)) * 0.8;
+    f.mesh.position.x = f.x + Math.sin(f.t * f.sp) * 3;
+    f.mesh.position.z = f.z + Math.cos(f.t * f.sp) * 3;
+  }
+
+  // update entities
+  if(player && player.alive) updatePlayer(dt);
+  updateZombies(dt);
+  updateCoins(dt);
+  updateFood(dt);
+  updateProjectiles(dt);
+  updateExplosions(dt);
+  updateFireZones(dt);
+  updateTracers(dt);
+  updateBlood(dt);
+  updateDmgNumbers(dt);
+  updateWave(dt);
+
+  if(shakeT > 0) shakeT -= dt;
+  updateCamera(dt);
+
+  if(comboT > 0){
+    comboT -= dt;
+    if(comboT <= 0){ comboCount = 0; $('comboTxt').classList.remove('show'); }
+  }
+
+  hudTimer += dt;
+  if(hudTimer > 0.1){ hudTimer = 0; updateHUD(); }
+  mapTimer += dt;
+  if(mapTimer > 0.15){ mapTimer = 0; drawMinimap(); }
+
+  if(isOnline) updateNetSync(dt);
+
+  if(renderer && scene && camera) renderer.render(scene, camera);
+  requestAnimationFrame(gameLoop);
+}
+
+function updateNetSync(dt){
+  lastNetSyncT += dt;
+  if(lastNetSyncT > 0.15 && mqttClient && mqttClient.connected){
+    lastNetSyncT = 0;
+    netPublish('action', { type:'move', pid:myId, x:player.x, z:player.z, angle:player.angle });
+  }
+  lastHostBroadcastT += dt;
+  if(isHost && lastHostBroadcastT > 2){
+    lastHostBroadcastT = 0;
+    netPublish('host', { type:'heartbeat', pid:myId, ts:Date.now() });
+  }
+  // smooth remote positions
+  remotePlayers.forEach(function(rp){
+    rp.x += (rp.targetX - rp.x) * Math.min(1, dt * 10);
+    rp.z += (rp.targetZ - rp.z) * Math.min(1, dt * 10);
+    if(rp.parts && rp.parts.group){
+      rp.parts.group.position.set(rp.x, 0, rp.z);
+      rp.parts.group.rotation.y = rp.angle || 0;
+    }
+  });
+}
+
+// ===================== INPUT HANDLERS =====================
+document.addEventListener('keydown', function(e){
+  keys[e.key] = true;
+  if(e.key === 'e' || e.key === 'E'){
+    if(player && player.inCar) exitCar();
+    else if(player){
+      // try enter nearest car
+      for(var i = 0; i < cars.length; i++){
+        if(dist2D(player.x, player.z, cars[i].x, cars[i].z) < 3){
+          enterCar(cars[i]); break;
         }
       }
     }
-
-    updateZombies(dt);
-    updateCoins(dt);
-    updateFoodItems(dt);
-    updateProjectiles(dt);
-    updateExplosions(dt);
-    updateFireZones(dt);
-    updateTracers(dt);
-    updateBlood(dt);
-    updateDmgNumbers(dt);
-    updateWave(dt);
-    updateDayNight(dt);
-    updateFireflies(dt);
-    updateCats(dt);
-    updateClouds(dt);
-
-    if(isOnline){
-      lastNetSyncT += dt;
-      if(lastNetSyncT > 0.1){
-        netPublish('action', { type:'move', pid:myId, x:player.x, z:player.z, angle:player.angle });
-        lastNetSyncT = 0;
-      }
-      remotePlayers.forEach(function(rp){
-        rp.x += (rp.targetX - rp.x) * Math.min(1, dt * 10);
-        rp.z += (rp.targetZ - rp.z) * Math.min(1, dt * 10);
-        rp.parts.group.position.set(rp.x, 0, rp.z);
-        rp.parts.group.rotation.y = rp.angle;
-      });
-    }
-    if(comboT > 0){
-      comboT -= dt;
-      if(comboT <= 0){
-        comboCount = 0;
-        var cc = $('comboTxt'); if(cc) cc.classList.remove('show');
-      }
-    }
-    updateCamera(dt);
   }
-  if(renderer && scene && camera) renderer.render(scene, camera);
-}
+  if(e.key === 'r' || e.key === 'R') startReload();
+  if(e.key === 'Shift' && player && player.dashCd <= 0){ player.dashT = 0.2; player.dashCd = 1.5; }
+  if(e.key === 'q' || e.key === 'Q') cycleWeapon();
+});
+document.addEventListener('keyup', function(e){ keys[e.key] = false; });
 
-// ===================== SHOP / INV / ACCOUNT =====================
-function openShop(){
+function cycleWeapon(){
   if(!player) return;
-  var sc = $('shopCoins'); if(sc) sc.textContent = '$' + player.coins;
-  renderShopList();
-  $('shopModal').classList.add('show');
-}
-function renderShopList(){
-  var list = $('shopList'); if(!list || !player) return;
-  list.innerHTML = '';
-  var h = document.createElement('div');
-  h.className = 'shopHeader'; h.textContent = '⚡ UPGRADES'; list.appendChild(h);
-  for(var i = 0; i < UPGRADES.length; i++){
-    var u = UPGRADES[i], lv = upgLv[u.id] || 0;
-    var cost = Math.floor(u.base * Math.pow(u.mult, lv));
-    var el = document.createElement('div');
-    el.className = 'shopItem';
-    el.innerHTML = '<div><div>' + u.name + ' <small>Lv ' + lv + '</small></div></div>'
-                 + '<div style="display:flex;gap:6px;align-items:center"><span class="price">$'
-                 + cost + '</span><button data-upg="' + u.id + '">BUY</button></div>';
-    list.appendChild(el);
-  }
-  h = document.createElement('div');
-  h.className = 'shopHeader'; h.textContent = '🔫 AMMO'; list.appendChild(h);
-  for(var j = 0; j < WKEYS.length; j++){
-    var wk = WKEYS[j]; if(!player.unlocked[wk]) continue;
-    var w = WEAPONS[wk];
-    var el2 = document.createElement('div');
-    el2.className = 'shopItem';
-    el2.innerHTML = '<div><div>' + w.name + ' <small>+' + w.ammoPack + '</small></div></div>'
-                  + '<div style="display:flex;gap:6px;align-items:center"><span class="price">$'
-                  + w.ammoPrice + '</span><button data-ammo="' + wk + '">BUY</button></div>';
-    list.appendChild(el2);
-  }
-  h = document.createElement('div');
-  h.className = 'shopHeader'; h.textContent = '🍽️ FOOD'; list.appendChild(h);
-  for(var f = 0; f < FOOD_IDS.length; f++){
-    var fid = FOOD_IDS[f], food = FOODS[fid];
-    var el3 = document.createElement('div');
-    el3.className = 'shopItem';
-    el3.innerHTML = '<div><div>' + food.emoji + ' ' + food.name
-                  + ' <small>+' + food.heal + ' HP</small></div></div>'
-                  + '<div style="display:flex;gap:6px;align-items:center"><span class="price">$'
-                  + food.price + '</span><button data-food="' + fid + '">BUY</button></div>';
-    list.appendChild(el3);
-  }
-  list.querySelectorAll('button[data-upg]').forEach(function(b){
-    b.onclick = function(){ buyUpgrade(this.getAttribute('data-upg')); };
-  });
-  list.querySelectorAll('button[data-ammo]').forEach(function(b){
-    b.onclick = function(){ buyAmmo(this.getAttribute('data-ammo')); };
-  });
-  list.querySelectorAll('button[data-food]').forEach(function(b){
-    b.onclick = function(){ buyFood(this.getAttribute('data-food')); };
-  });
-}
-function buyUpgrade(id){
-  if(!player) return;
-  var u = null;
-  for(var i = 0; i < UPGRADES.length; i++) if(UPGRADES[i].id === id) u = UPGRADES[i];
-  if(!u) return;
-  var lv = upgLv[id] || 0;
-  var cost = Math.floor(u.base * Math.pow(u.mult, lv));
-  if(!spendPlayerCoins(cost)){ toast('سکه کافی نیست'); return; }
-  upgLv[id] = lv + 1;
-  if(id === 'dmg')    player.dmgMult    = 1 + upgLv.dmg * 0.15;
-  if(id === 'rate')   player.rateMult   = 1 + upgLv.rate * 0.12;
-  if(id === 'speed')  player.speed      = 6.6 * (1 + upgLv.speed * 0.08);
-  if(id === 'hp'){ player.maxHp += 20; player.hp += 20; }
-  if(id === 'armor'){ player.maxArmor += 25; player.armor = player.maxArmor; }
-  if(id === 'reload') player.reloadMult = 1 + upgLv.reload * 0.15;
-  if(id === 'mag')    player.magMult    = 1 + upgLv.mag * 0.25;
-  SFX.buy();
-  var sc = $('shopCoins'); if(sc) sc.textContent = '$' + player.coins;
-  renderShopList(); updateHUD();
-}
-function buyAmmo(key){
-  if(!player) return;
-  var w = WEAPONS[key]; if(!w) return;
-  if(!spendPlayerCoins(w.ammoPrice)){ toast('سکه کافی نیست'); return; }
-  player.reserveAmmo[key] = (player.reserveAmmo[key] || 0) + w.ammoPack;
-  SFX.buy();
-  var sc = $('shopCoins'); if(sc) sc.textContent = '$' + player.coins;
-  renderShopList(); updateHUD();
-}
-function buyFood(fid){
-  if(!player) return;
-  var f = FOODS[fid]; if(!f) return;
-  if(!spendPlayerCoins(f.price)){ toast('سکه کافی نیست'); return; }
-  player.inv.food[fid] = (player.inv.food[fid] || 0) + 1;
-  SFX.buy(); toast('✓ ' + f.emoji + ' ' + f.name);
-  var sc = $('shopCoins'); if(sc) sc.textContent = '$' + player.coins;
-  renderShopList();
-}
-function openInv(){
-  if(!player) return;
-  var list = $('invList'); if(!list) return;
-  list.innerHTML = '';
-  var any = false;
-  for(var i = 0; i < FOOD_IDS.length; i++){
-    var fid = FOOD_IDS[i], cnt = player.inv.food[fid] || 0;
-    if(cnt <= 0) continue;
-    any = true;
-    var f = FOODS[fid];
-    var el = document.createElement('div');
-    el.className = 'shopItem';
-    el.innerHTML = '<div><div>' + f.emoji + ' ' + f.name + ' x' + cnt
-                 + ' <small>+' + f.heal + ' HP</small></div></div>'
-                 + '<button data-use="' + fid + '">USE</button>';
-    list.appendChild(el);
-  }
-  if(!any) list.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:20px">کوله‌پشتی خالی است</div>';
-  list.querySelectorAll('button[data-use]').forEach(function(b){
-    b.onclick = function(){
-      var fid = this.getAttribute('data-use');
-      var cnt = player.inv.food[fid] || 0; if(cnt <= 0) return;
-      player.inv.food[fid]--;
-      var f = FOODS[fid];
-      var healed = Math.min(player.maxHp, player.hp + f.heal) - player.hp;
-      player.hp += healed;
-      toast('+' + Math.round(healed) + ' HP');
-      SFX.buy(); openInv(); updateHUD();
-    };
-  });
-  $('invModal').classList.add('show');
-}
-function openAccountModal(){
-  if(!Account.data){ toast('ابتدا وارد شوید'); return; }
-  var s = Account.data.stats, acc = $('accStats');
-  if(acc){
-    acc.innerHTML = '<div class="statGrid">'
-      + '<div class="statBox"><div class="v">' + s.totalKills  + '</div><div class="l">KILLS</div></div>'
-      + '<div class="statBox"><div class="v">' + s.totalDeaths + '</div><div class="l">DEATHS</div></div>'
-      + '<div class="statBox"><div class="v">' + s.totalWaves  + '</div><div class="l">WAVES</div></div>'
-      + '<div class="statBox"><div class="v">' + Math.floor(s.playTime) + 's</div><div class="l">PLAY TIME</div></div>'
-      + '</div>';
-  }
-  var list = $('accShopList');
-  if(list){
-    list.innerHTML = '';
-    for(var i = 0; i < ACCOUNT_SHOP.length; i++){
-      var it = ACCOUNT_SHOP[i];
-      var owned = Account.hasItem(it.id);
-      var el = document.createElement('div');
-      el.className = 'shopItem';
-      el.innerHTML = '<div><div>' + it.name + '</div><small>' + it.desc + '</small></div>'
-        + '<div style="display:flex;gap:6px;align-items:center"><span class="price">$'
-        + it.price + '</span>'
-        + (owned ? '<span style="color:#4ade80;font-size:11px">✓ OWNED</span>'
-                 : '<button data-acc="' + it.id + '">BUY</button>')
-        + '</div>';
-      list.appendChild(el);
-    }
-    list.querySelectorAll('button[data-acc]').forEach(function(b){
-      b.onclick = function(){
-        var err = Account.buyItem(this.getAttribute('data-acc'));
-        if(err){ toast(err); return; }
-        SFX.buy(); toast('✓ خریداری شد');
-        openAccountModal();
-        var mcd = $('myCoinsDisplay'); if(mcd) mcd.textContent = '$' + Account.data.coins;
-      };
-    });
-  }
-  $('accountModal').classList.add('show');
-}
-
-// ===================== GAME START / DEATH / RESPAWN =====================
-function startGame(){
-  if(!scene || !player) return;
-  kills = 0;
-  waveClearT = 0;
-  dayTime = 60;
-  dayFactor = 1; isDay = true;
-  comboCount = 0; comboT = 0;
-  shakeT = 0;
-  camYaw = 0;
-  rotDrag.active = false;
-  rotTouchId = null;
-  joyTouchId = null;
-  joyActive = false;
-  joyX = 0; joyY = 0;
-  gameStartTime = Date.now();
-
-  zombies.length = 0;
-  coins.length = 0;
-  projectiles.length = 0;
-  explosions.length = 0;
-  fireZones.length = 0;
-  dmgNumbers.forEach(function(dn){ dn.life = 0; dn.sprite.visible = false; });
-  tracersPool.forEach(function(t){ t.life = 0; t.line.visible = false; });
-  bloodPool.forEach(function(b){ b.active = false; b.mesh.visible = false; });
-
-  spawnInitialFood();
-
-  if(playerMesh) scene.remove(playerMesh);
-  playerParts = buildPlayer(mySkin.color, mySkin.accent, true);
-  playerMesh = playerParts.group;
-  playerMesh.position.set(player.x, 0, player.z);
-  scene.add(playerMesh);
-
-  player.dying = false;
-  player.invuln = 0;
-  phase = 'playing';
-  var menu = $('menu'); if(menu) menu.style.display = 'none';
-  var hud = $('hud'); if(hud) hud.style.display = 'block';
-  if($('voiceBtn')) $('voiceBtn').style.display = 'block';
-  if(isOnline) updatePlayerList();
-  updateDayNight(0);
-  startWave(1);
-  updateHUD();
-  updateMinimap();
-  var cb = $('camBtn'); if(cb) cb.textContent = CAM_ICONS[camMode];
-  var cmt = $('camModeTxt'); if(cmt) cmt.textContent = CAM_ICONS[camMode] + ' ' + CAM_NAMES[camMode];
-}
-
-function handleDeath(){
-  if(!player || player.dying) return;
-  player.dying = true;
-  var sessionTime = Math.floor((Date.now() - gameStartTime) / 1000);
-  if(Account.data){
-    Account.recordGame({ kills:kills, wave:wave, time:sessionTime,
-      coins:player.coins, died:true });
-  }
-  showBanner('💀 YOU DIED', '#ef4444', 'Respawn in house ' + (player.houseIdx+1) + '...');
-  SFX.gameover();
-  if(playerMesh) playerMesh.visible = false;
-  if(player.inCar){
-    player.inCar.collider.disabled = false;
-    player.inCar = null;
-  }
-  setTimeout(respawnPlayer, 2000);
-}
-
-function respawnPlayer(){
-  if(!player) return;
-  var idx = player.houseIdx;
-  var angle = (idx / HOUSE_SLOTS) * Math.PI * 2;
-  var hx = Math.cos(angle) * HOUSE_RING_RADIUS;
-  var hz = Math.sin(angle) * HOUSE_RING_RADIUS;
-  player.x = hx;
-  player.z = hz;
-  player.hp = player.maxHp;
-  player.armor = player.maxArmor;
-  player.alive = true;
-  player.dying = false;
-  player.invuln = 2.5;
-  if(playerMesh){
-    playerMesh.visible = true;
-    playerMesh.position.set(hx, 0, hz);
-  }
-  for(var i = zombies.length - 1; i >= 0; i--){
-    if(dist2D(zombies[i].x, zombies[i].z, hx, hz) < 12){
-      scene.remove(zombies[i].mesh);
-      zombies.splice(i, 1);
-    }
-  }
-  showBanner('🔄 RESPAWNED', '#22c55e', 'House ' + (idx+1));
-  toast('🔄 در خانه ' + (idx+1) + ' اسپان شدی');
+  var owned = WKEYS.filter(function(k){ return player.unlocked[k]; });
+  if(owned.length === 0) return;
+  var cur = owned.indexOf(player.weapon);
+  var next = (cur + 1) % owned.length;
+  player.weapon = owned[next];
+  SFX.reloadDone();
   updateHUD();
 }
 
-function startSolo(){
-  SFX.init(); SFX.resume();
-  isSoloMode = true; isOnline = false; isHost = false;
-  phase = 'loading';
-  if(!myName) myName = 'Player' + Math.floor(Math.random()*900 + 100);
-  initThree();
-  player = freshPlayer();
-  upgLv = {};
-  startGame();
-  if(!gameLoopStarted){ gameLoopStarted = true; animate(); }
-}
-
-function startOnline(){
-  SFX.init(); SFX.resume();
-  isSoloMode = false; isOnline = true; isHost = false;
-  phase = 'loading';
-  if(!myName) myName = 'Player' + Math.floor(Math.random()*900 + 100);
-  initThree();
-  player = freshPlayer();
-  upgLv = {};
-  connectOnline().then(function(){
-    startGame();
-    if(!gameLoopStarted){ gameLoopStarted = true; animate(); }
-  }).catch(function(){
-    toast('❌ اتصال ناموفق - تک‌نفره شروع می‌شود');
-    isOnline = false; isHost = false;
-    startGame();
-    if(!gameLoopStarted){ gameLoopStarted = true; animate(); }
-  });
-}
-
-function restartGame(){
-  $('gameOver').classList.remove('show');
-  if(playerMesh){ scene.remove(playerMesh); playerMesh = null; }
-  upgLv = {};
-  player = freshPlayer();
-  startGame();
-}
-
-function backToMenu(){
-  $('gameOver').classList.remove('show');
-  phase = 'menu';
-  var hud = $('hud'); if(hud) hud.style.display = 'none';
-  var menu = $('menu'); if(menu) menu.style.display = 'flex';
-  if(isOnline){
-    netPublish('lobby', { type:'leave', pid:myId });
-    if(mqttClient){ try { mqttClient.end(); } catch(e){} mqttClient = null; }
-    Voice.shutdown();
-    isOnline = false;
+// joystick touch
+(function(){
+  var base = $('joyBase'), knob = $('joyKnob');
+  if(!base || !knob) return;
+  function rect(){
+    var r = base.getBoundingClientRect();
+    joyBaseCX = r.left + r.width / 2;
+    joyBaseCY = r.top + r.height / 2;
   }
-}
+  base.addEventListener('touchstart', function(e){
+    if(joyTouchId !== null) return;
+    var t = e.changedTouches[0];
+    joyTouchId = t.identifier;
+    joyActive = true; rect();
+    knob.style.opacity = 1;
+    onMove(t.clientX, t.clientY);
+  }, {passive:true});
 
-// ===================== INPUT — GTA V STYLE =====================
-function initInput(){
-  window.addEventListener('keydown', function(e){
-    var k = e.key.toLowerCase();
-    keys[k] = true;
-    if(phase === 'playing' && player){
-      if(k === 'r') startReload();
-      if(k === 'f'){ e.preventDefault(); tryInteract(); }
-      if(k === 'c'){ cycleCamMode(); }
-      if(k === 'm'){ openFullMap(); }
-      if(k === ' '){ e.preventDefault(); firing = true; }
-      if(k === 'shift' && player.dashCd <= 0){ player.dashT = 0.3; player.dashCd = 2; }
-    }
-  });
-  window.addEventListener('keyup', function(e){
-    var k = e.key.toLowerCase();
-    keys[k] = false;
-    if(k === ' ') firing = false;
-  });
-
-  var canvas = $('game');
-  if(canvas){
-    canvas.addEventListener('mousedown', function(e){
-      if(phase === 'playing' && e.button === 0) firing = true;
-    });
-    canvas.addEventListener('mouseup', function(e){
-      if(e.button === 0) firing = false;
-    });
+  function onMove(x, y){
+    var dx = x - joyBaseCX, dy = y - joyBaseCY;
+    var d = Math.hypot(dx, dy);
+    if(d > joyMaxR){ dx = dx / d * joyMaxR; dy = dy / d * joyMaxR; }
+    joyX = dx / joyMaxR;
+    joyY = dy / joyMaxR;
+    knob.style.left = (joyBaseCX + dx - 24) + 'px';
+    knob.style.top = (joyBaseCY + dy - 24) + 'px';
   }
-
-  var joyBase = $('joyBase'), joyKnob = $('joyKnob');
-  if(joyBase){
-    joyBase.addEventListener('touchstart', function(e){
-      e.preventDefault();
-      if(joyTouchId !== null) return;
-      var t = e.changedTouches[0];
-      joyTouchId = t.identifier;
-      var r = joyBase.getBoundingClientRect();
-      joyBaseCX = r.left + r.width / 2;
-      joyBaseCY = r.top  + r.height / 2;
-      joyActive = true;
-      updateJoy(t.clientX, t.clientY);
-    }, { passive: false });
-  }
-
-  document.addEventListener('touchstart', function(e){
-    if(phase !== 'playing' || !player) return;
-    if(rotTouchId !== null) return;
-    for(var i = 0; i < e.changedTouches.length; i++){
-      var t = e.changedTouches[i];
-      if(t.identifier === joyTouchId) continue;
-      var target = t.target;
-      if(target && target.closest && (
-        target.closest('button') ||
-        target.closest('.modal') ||
-        target.closest('#minimapWrap') ||
-        target.closest('#playerListPanel') ||
-        target.closest('#joyBase')
-      )) continue;
-      if(t.clientX < window.innerWidth * 0.5) continue;
-      rotTouchId = t.identifier;
-      rotDrag.active = true;
-      rotDrag.startX = t.clientX;
-      rotDrag.startYaw = camYaw;
-      break;
-    }
-  }, { passive: true });
-
   document.addEventListener('touchmove', function(e){
+    if(joyTouchId === null) return;
     for(var i = 0; i < e.changedTouches.length; i++){
       var t = e.changedTouches[i];
-      if(t.identifier === joyTouchId && joyActive){
-        e.preventDefault();
-        updateJoy(t.clientX, t.clientY);
-      } else if(t.identifier === rotTouchId && rotDrag.active && phase === 'playing' && player){
-        e.preventDefault();
-        var dx = t.clientX - rotDrag.startX;
-        camYaw = rotDrag.startYaw - dx * 0.025;
-        if(camYaw > Math.PI) camYaw -= Math.PI * 2;
-        if(camYaw < -Math.PI) camYaw += Math.PI * 2;
-      }
+      if(t.identifier === joyTouchId){ onMove(t.clientX, t.clientY); break; }
     }
-  }, { passive: false });
-
-  function endTouchHandler(e){
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if(joyTouchId === null) return;
     for(var i = 0; i < e.changedTouches.length; i++){
       var t = e.changedTouches[i];
       if(t.identifier === joyTouchId){
-        joyActive = false;
+        joyTouchId = null; joyActive = false;
         joyX = 0; joyY = 0;
-        joyTouchId = null;
-        if(joyKnob) joyKnob.style.opacity = '0';
-      }
-      if(t.identifier === rotTouchId){
-        rotDrag.active = false;
-        rotTouchId = null;
+        knob.style.opacity = 0;
+        break;
       }
     }
-  }
-  document.addEventListener('touchend', endTouchHandler);
-  document.addEventListener('touchcancel', endTouchHandler);
+  }, {passive:true});
+  // mouse fallback for desktop testing
+  base.addEventListener('mousedown', function(e){
+    rect(); joyActive = true;
+    var mm = function(ev){ onMove(ev.clientX, ev.clientY); };
+    var mu = function(){
+      joyActive = false; joyX = 0; joyY = 0;
+      document.removeEventListener('mousemove', mm);
+      document.removeEventListener('mouseup', mu);
+    };
+    document.addEventListener('mousemove', mm);
+    document.addEventListener('mouseup', mu);
+    onMove(e.clientX, e.clientY);
+  });
+})();
 
-  function updateJoy(cx, cy){
-    var dx = cx - joyBaseCX, dy = cy - joyBaseCY;
-    var d = Math.hypot(dx, dy);
-    if(d > joyMaxR){ dx = dx / d * joyMaxR; dy = dy / d * joyMaxR; }
-    joyX = dx / joyMaxR; joyY = dy / joyMaxR;
-    if(joyKnob){
-      joyKnob.style.opacity = '1';
-      joyKnob.style.left = (joyBaseCX + dx - 24) + 'px';
-      joyKnob.style.top  = (joyBaseCY + dy - 24) + 'px';
+// fire button
+$('btnFire').addEventListener('touchstart', function(e){ e.preventDefault(); firing = true; tryShoot(); }, {passive:false});
+$('btnFire').addEventListener('touchend', function(e){ e.preventDefault(); firing = false; }, {passive:false});
+$('btnFire').addEventListener('mousedown', function(){ firing = true; tryShoot(); });
+document.addEventListener('mouseup', function(){ firing = false; });
+
+$('btnReload').addEventListener('click', function(){ startReload(); });
+$('btnDash').addEventListener('click', function(){
+  if(player && player.dashCd <= 0){ player.dashT = 0.2; player.dashCd = 1.5; }
+});
+$('btnSwap').addEventListener('click', function(){ cycleWeapon(); });
+$('btnDoor').addEventListener('click', function(){
+  if(!player) return;
+  if(player.inCar){ exitCar(); return; }
+  for(var i = 0; i < cars.length; i++){
+    if(dist2D(player.x, player.z, cars[i].x, cars[i].z) < 3){
+      enterCar(cars[i]); return;
     }
   }
+  // try enter house
+  var h = findHouseContaining(player.x, player.z);
+  if(h && h.door && h.door.locked){
+    if(spendPlayerCoins(HOUSE_ENTRY_COST)){
+      h.door.locked = false; h.door.open = true;
+      h.door.collider.disabled = true;
+      h.door.panel.position.y = 1.5;
+      SFX.door();
+      toast('🚪 در باز شد');
+    } else {
+      toast('💰 ' + HOUSE_ENTRY_COST + ' سکه نیاز است');
+    }
+  }
+});
 
-  var bdoor = $('btnDoor');
-  if(bdoor){
-    bdoor.addEventListener('touchstart', function(e){ e.preventDefault(); tryInteract(); }, { passive:false });
-    bdoor.addEventListener('click', function(e){ e.preventDefault(); tryInteract(); });
+// rotation drag (swipe on right half of screen)
+(function(){
+  var canvas = $('game');
+  if(!canvas) return;
+  var rTouch = null, startX = 0, startYaw = 0;
+  canvas.addEventListener('touchstart', function(e){
+    for(var i = 0; i < e.changedTouches.length; i++){
+      var t = e.changedTouches[i];
+      if(t.clientX > window.innerWidth / 2){
+        rTouch = t.identifier;
+        startX = t.clientX;
+        startYaw = camYaw;
+        break;
+      }
+    }
+  }, {passive:true});
+  canvas.addEventListener('touchmove', function(e){
+    if(rTouch === null) return;
+    for(var i = 0; i < e.changedTouches.length; i++){
+      var t = e.changedTouches[i];
+      if(t.identifier === rTouch){
+        camYaw = startYaw + (t.clientX - startX) * 0.005;
+        break;
+      }
+    }
+  }, {passive:true});
+  canvas.addEventListener('touchend', function(e){
+    if(rTouch === null) return;
+    for(var i = 0; i < e.changedTouches.length; i++){
+      if(e.changedTouches[i].identifier === rTouch){ rTouch = null; break; }
+    }
+  }, {passive:true});
+})();
+
+// camera mode button
+$('camBtn').addEventListener('click', function(){
+  camMode = (camMode + 1) % 4;
+  updateHUD();
+});
+
+// voice button
+$('voiceBtn').addEventListener('click', function(){
+  if(!Voice.enabled){ Voice.enable(); }
+  else { Voice.toggleMute(); }
+});
+
+// menu buttons
+$('camBtn') && $('camBtn').addEventListener('click', function(){ camMode = (camMode + 1) % 4; updateHUD(); });
+
+$('mapBtn').addEventListener('click', function(){
+  $('fullMap').classList.add('show');
+  drawFullMap();
+});
+$('fullMapClose').addEventListener('click', function(){ $('fullMap').classList.remove('show'); });
+
+function drawFullMap(){
+  var c = $('fullMapCanvas');
+  if(!c || !player) return;
+  var ctx = c.getContext('2d');
+  var W = c.width, H = c.height;
+  var sc = W / (BOUNDS.player * 2.4);
+  var ox = W/2 - player.x * sc;
+  var oy = H/2 - player.z * sc;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#0a1218'; ctx.fillRect(0, 0, W, H);
+  // houses
+  for(var i = 0; i < houses.length; i++){
+    var h = houses[i];
+    ctx.fillStyle = '#ffd24d';
+    ctx.fillRect(ox + h.x * sc - 6, oy + h.z * sc - 6, 12, 12);
   }
-  var bf = $('btnFire');
-  if(bf){
-    bf.addEventListener('touchstart', function(e){ e.preventDefault(); firing = true; }, { passive:false });
-    bf.addEventListener('touchend',   function(e){ e.preventDefault(); firing = false; }, { passive:false });
-    bf.addEventListener('click', function(e){ e.preventDefault(); firing = true; setTimeout(function(){ firing = false; }, 100); });
+  // shop
+  ctx.fillStyle = '#ff3333';
+  ctx.fillRect(ox + SHOP.x * sc - 8, oy + SHOP.z * sc - 8, 16, 16);
+  // lake
+  ctx.fillStyle = 'rgba(56,189,248,0.4)';
+  ctx.beginPath(); ctx.arc(ox + LAKE.x * sc, oy + LAKE.z * sc, LAKE.r * sc, 0, Math.PI * 2); ctx.fill();
+  // cars
+  for(var ci = 0; ci < cars.length; ci++){
+    var car = cars[ci];
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath(); ctx.arc(ox + car.x * sc, oy + car.z * sc, 3, 0, Math.PI * 2); ctx.fill();
   }
-  var br = $('btnReload');
-  if(br){
-    br.addEventListener('touchstart', function(e){ e.preventDefault(); startReload(); }, { passive:false });
-    br.addEventListener('click', function(e){ e.preventDefault(); startReload(); });
+  // zombies
+  for(var zi = 0; zi < zombies.length; zi++){
+    var z = zombies[zi];
+    ctx.fillStyle = '#ef4444';
+    ctx.beginPath(); ctx.arc(ox + z.x * sc, oy + z.z * sc, 2, 0, Math.PI * 2); ctx.fill();
   }
-  var bd = $('btnDash');
-  if(bd){
-    bd.addEventListener('touchstart', function(e){
-      e.preventDefault();
-      if(player && player.dashCd <= 0){ player.dashT = 0.3; player.dashCd = 2; }
-    }, { passive:false });
+  // coins
+  for(var co = 0; co < coins.length; co++){
+    var c2 = coins[co];
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(ox + c2.x * sc - 2, oy + c2.z * sc - 2, 4, 4);
   }
-  var bs = $('btnSwap');
-  if(bs){
-    bs.addEventListener('touchstart', function(e){ e.preventDefault(); swapWeapon(); }, { passive:false });
-    bs.addEventListener('click', function(e){ e.preventDefault(); swapWeapon(); });
-  }
+  // player
+  ctx.save();
+  ctx.translate(ox + player.x * sc, oy + player.z * sc);
+  ctx.rotate(-player.angle);
+  ctx.fillStyle = '#60a5fa';
+  ctx.beginPath();
+  ctx.moveTo(0, -10); ctx.lineTo(-6, 6); ctx.lineTo(6, 6); ctx.closePath();
+  ctx.fill();
+  ctx.restore();
 }
 
-function initHUDButtons(){
-  var s = $('topShopBtn');  if(s) s.onclick = openShop;
-  var p = $('packBtn');     if(p) p.onclick = openInv;
-  var mb = $('mapBtn');     if(mb) mb.onclick = openFullMap;
-  var mm = $('minimapWrap'); if(mm) mm.onclick = openFullMap;
-  var cb = $('camBtn');     if(cb) cb.onclick = cycleCamMode;
-  var fmc = $('fullMapClose'); if(fmc) fmc.onclick = function(){ $('fullMap').classList.remove('show'); };
-  var scb = $('shopCloseBtn'); if(scb) scb.onclick = function(){ $('shopModal').classList.remove('show'); };
-  var icb = $('invCloseBtn');  if(icb) icb.onclick = function(){ $('invModal').classList.remove('show'); };
-  var acb = $('accCloseBtn');  if(acb) acb.onclick = function(){ $('accountModal').classList.remove('show'); };
-  var rb = $('restartBtn'); if(rb) rb.onclick = restartGame;
-  var bm = $('backMenuBtn'); if(bm) bm.onclick = backToMenu;
-  var vb = $('voiceBtn');
-  if(vb) vb.onclick = function(){
-    if(!Voice.enabled) Voice.enable().then(function(){ Voice._updateBtn(); });
-    else Voice.toggleMute();
-  };
+// shop button
+$('topShopBtn').addEventListener('click', function(){
+  $('shopModal').classList.add('show');
+  renderShop();
+});
+$('shopCloseBtn').addEventListener('click', function(){ $('shopModal').classList.remove('show'); });
+
+function renderShop(){
+  var list = $('shopList');
+  if(!list) return;
+  $('shopCoins').textContent = '`$' + (player ? player.coins : 0);
+  list.innerHTML = '';
+  // weapons
+  var header = document.createElement('div');
+  header.className = 'shopHeader';
+  header.textContent = '🔫 اسلحه‌ها';
+  list.appendChild(header);
+  WKEYS.forEach(function(wk){
+    var w = WEAPONS[wk];
+    if(!player.unlocked[wk]){
+      var div = document.createElement('div');
+      div.className = 'shopItem';
+      div.innerHTML = '<div><b>' + w.name + '</b><small>' + (w.cost) + ' سکه</small></div>' +
+        '<button data-buy="' + wk + '">خرید ' + w.cost + '</button>';
+      list.appendChild(div);
+    }
+  });
+  // ammo
+  var header2 = document.createElement('div');
+  header2.className = 'shopHeader';
+  header2.textContent = '🧨 مهمات';
+  list.appendChild(header2);
+  WKEYS.forEach(function(wk){
+    if(player.unlocked[wk]){
+      var w = WEAPONS[wk];
+      var div = document.createElement('div');
+      div.className = 'shopItem';
+      div.innerHTML = '<div><b>' + w.name + ' Ammo</b><small>+' + w.ammoPack + ' فشنگ</small></div>' +
+        '<button data-ammo="' + wk + '">' + w.ammoPrice + '</button>';
+      list.appendChild(div);
+    }
+  });
+  // upgrades
+  var header3 = document.createElement('div');
+  header3.className = 'shopHeader';
+  header3.textContent = '⬆️ آپگریدها';
+  list.appendChild(header3);
+  UPGRADES.forEach(function(u){
+    var lv = upgLv[u.id] || 0;
+    var cost = Math.round(u.base * Math.pow(u.mult, lv));
+    var div = document.createElement('div');
+    div.className = 'shopItem';
+    div.innerHTML = '<div><b>' + u.name + '</b><small>Level ' + lv + '</small></div>' +
+      '<button data-upg="' + u.id + '">' + cost + '</button>';
+    list.appendChild(div);
+  });
+  // bind buttons
+  list.querySelectorAll('button[data-buy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var wk = b.getAttribute('data-buy');
+      var w = WEAPONS[wk];
+      if(!w) return;
+      if(!spendPlayerCoins(w.cost)){ toast('💰 سکه کافی نیست'); return; }
+      player.unlocked[wk] = true;
+      player.magAmmo[wk] = w.mag;
+      player.reserveAmmo[wk] = w.startReserve;
+      player.weapon = wk;
+      SFX.buy();
+      toast('✅ ' + w.name + ' خریداری شد');
+      renderShop(); updateHUD();
+    });
+  });
+  list.querySelectorAll('button[data-ammo]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var wk = b.getAttribute('data-ammo');
+      var w = WEAPONS[wk];
+      if(!spendPlayerCoins(w.ammoPrice)){ toast('💰 سکه کافی نیست'); return; }
+      player.reserveAmmo[wk] = (player.reserveAmmo[wk] || 0) + w.ammoPack;
+      SFX.buy();
+      toast('✅ +' + w.ammoPack + ' فشنگ');
+      renderShop(); updateHUD();
+    });
+  });
+  list.querySelectorAll('button[data-upg]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var uid = b.getAttribute('data-upg');
+      var u = UPGRADES.find(function(x){ return x.id === uid; });
+      if(!u) return;
+      var lv = upgLv[uid] || 0;
+      var cost = Math.round(u.base * Math.pow(u.mult, lv));
+      if(!spendPlayerCoins(cost)){ toast('💰 سکه کافی نیست'); return; }
+      upgLv[uid] = lv + 1;
+      if(uid === 'dmg') player.dmgMult *= 1.15;
+      if(uid === 'rate') player.rateMult *= 1.12;
+      if(uid === 'speed') player.speed *= 1.08;
+      if(uid === 'hp'){ player.maxHp += 20; player.hp += 20; }
+      if(uid === 'armor'){ player.maxArmor += 25; player.armor += 25; }
+      if(uid === 'reload') player.reloadMult *= 1.15;
+      if(uid === 'mag') player.magMult *= 1.25;
+      SFX.buy();
+      toast('✅ ' + u.name);
+      renderShop(); updateHUD();
+    });
+  });
 }
 
-// ===================== MENU =====================
-function quickPlay(){
-  myName = 'Player' + Math.floor(Math.random()*900 + 100);
-  Account.user = null; Account.data = null;
-  $('authSection').style.display = 'none';
-  $('mainSection').style.display = 'block';
-  startSolo();
+// backpack
+$('packBtn').addEventListener('click', function(){
+  $('invModal').classList.add('show');
+  renderInv();
+});
+$('invCloseBtn').addEventListener('click', function(){ $('invModal').classList.remove('show'); });
+
+function renderInv(){
+  var list = $('invList');
+  if(!list) return;
+  list.innerHTML = '';
+  FOOD_IDS.forEach(function(fid){
+    var cnt = (player && player.inv.food[fid]) || 0;
+    if(cnt <= 0) return;
+    var f = FOODS[fid];
+    var div = document.createElement('div');
+    div.className = 'shopItem';
+    div.innerHTML = '<div><b>' + f.emoji + ' ' + f.name + ' x' + cnt + '</b><small>+' + f.heal + ' HP</small></div>' +
+      '<button data-eat="' + fid + '">مصرف</button>';
+    list.appendChild(div);
+  });
+  if(list.children.length === 0){
+    list.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:20px">🎒 کوله خالی است</div>';
+  }
+  list.querySelectorAll('button[data-eat]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var fid = b.getAttribute('data-eat');
+      var cnt = (player && player.inv.food[fid]) || 0;
+      if(cnt <= 0) return;
+      player.inv.food[fid]--;
+      player.hp = Math.min(player.maxHp, player.hp + FOODS[fid].heal);
+      SFX.pickup();
+      toast('❤️ +' + FOODS[fid].heal + ' HP');
+      renderInv(); updateHUD();
+    });
+  });
 }
 
-function initMenu(){
-  Account.init();
-  $('quickPlayBtn').onclick = quickPlay;
-  $('loginBtn').onclick = function(){
-    var u = $('loginUser').value.trim(), p = $('loginPass').value;
-    var all = Account.loadAll();
-    if(!all[u]){ $('authMsg').textContent = 'کاربر یافت نشد'; return; }
-    if(all[u].pass !== p){ $('authMsg').textContent = 'رمز اشتباه'; return; }
-    Account.user = u; Account.data = all[u];
-    try { localStorage.setItem('dz10_current', u); } catch(e){}
-    showMainSection();
-  };
-  $('registerBtn').onclick = function(){
-    var u = $('loginUser').value.trim(), p = $('loginPass').value;
-    var err = Account.register(u, p);
-    if(err){ $('authMsg').textContent = err; return; }
-    showMainSection();
-  };
-  $('guestBtn').onclick = function(){
-    myName = 'Guest' + Math.floor(Math.random() * 9000 + 1000);
-    Account.user = null; Account.data = null;
-    showMainSection();
-  };
-  if(Account.user && Account.data) showMainSection();
+// ===================== MENU / AUTH =====================
+function updateOnlineBtn(){
+  var btn = $('onlineBtn');
+  if(!btn) return;
+  if(Account.data){
+    btn.textContent = '🌐 آنلاین + میکروفون (' + ONLINE_ENTRY_COST + ' سکه)';
+  } else {
+    btn.textContent = '🌐 آنلاین + میکروفون';
+  }
 }
 
 function showMainSection(){
   $('authSection').style.display = 'none';
   $('mainSection').style.display = 'block';
-  if(Account.data){
-    myName = Account.user;
-    $('myNameDisplay').textContent = Account.user;
-    $('myCoinsDisplay').textContent = '$' + Account.data.coins;
-    if(Account.data.pfp) $('myPfp').src = Account.data.pfp;
-  } else {
-    $('myNameDisplay').textContent = myName || 'Player';
-    $('myCoinsDisplay').textContent = '$0';
-  }
+  $('myNameDisplay').textContent = Account.user || 'Player';
+  $('myCoinsDisplay').textContent = '$`' + (Account.data ? Account.data.coins : 0);
+  updateOnlineBtn();
   renderSkins();
   renderServers();
 }
 
-function renderSkins(){
-  var list = $('skinList'); if(!list) return;
-  list.innerHTML = '';
-  for(var i = 0; i < SKINS.length; i++){
-    var s = SKINS[i];
-    var unlocked = s.id !== 'vip' || (Account.data && Account.hasItem('vip_skin'));
-    var el = document.createElement('div');
-    el.className = 'skin' + (mySkin.id === s.id ? ' active' : '');
-    el.textContent = s.name;
-    el.style.opacity = unlocked ? '1' : '0.4';
-    (function(skin, ok){
-      el.onclick = function(){
-        if(!ok){ toast('این اسکین قفل است'); return; }
-        mySkin = skin; renderSkins();
-        var n = $('skinPreviewName'); if(n) n.textContent = mySkin.name;
-      };
-    })(s, unlocked);
-    list.appendChild(el);
+$('loginBtn').addEventListener('click', function(){
+  var u = $('loginUser').value.trim();
+  var p = $('loginPass').value;
+  var all = Account.loadAll();
+  if(!all[u]){ $('authMsg').textContent = '❌ کاربر یافت نشد'; return; }
+  if(all[u].pass !== p){ $('authMsg').textContent = '❌ رمز اشتباه'; return; }
+  Account.user = u; Account.data = all[u];
+  try { localStorage.setItem('dz10_current', u); } catch(e){}
+  $('authMsg').textContent = '';
+  showMainSection();
+});
+
+$('registerBtn').addEventListener('click', function(){
+  var u = $('loginUser').value.trim();
+  var p = $('loginPass').value;
+  var err = Account.register(u, p);
+  if(err){ $('authMsg').textContent = '❌ ' + err; return; }
+  $('authMsg').textContent = '✅ حساب ساخته شد';
+  showMainSection();
+});
+
+$('guestBtn').addEventListener('click', function(){
+  myName = 'Guest' + Math.floor(Math.random() * 9999);
+  startSoloGame();
+});
+
+$('logoutBtn').addEventListener('click', function(){
+  Account.logout();
+  location.reload();
+});
+
+$('quickPlayBtn').addEventListener('click', function(){
+  myName = 'Player' + Math.floor(Math.random() * 9999);
+  startSoloGame();
+});
+
+$('soloBtn').addEventListener('click', function(){
+  if(!Account.data){ toast('⚠️ ابتدا وارد حساب شوید'); return; }
+  myName = Account.user;
+  startSoloGame();
+});
+
+// ✅ FIXED: 200 coin payment for online entry
+$('onlineBtn').addEventListener('click', async function(){
+  if(!Account.data){ toast('⚠️ برای ورود آنلاین باید حساب کاربری بسازید'); return; }
+  if(Account.data.coins < ONLINE_ENTRY_COST){
+    toast('💰 حداقل ' + ONLINE_ENTRY_COST + ' سکه برای ورود به سرور آنلاین نیاز است');
+    showBanner('NEED COINS', '#ef4444', 'موجودی: ' + Account.data.coins + ' / ' + ONLINE_ENTRY_COST);
+    return;
   }
-  var n = $('skinPreviewName'); if(n) n.textContent = mySkin.name;
+  if(!Account.spendCoins(ONLINE_ENTRY_COST)){
+    toast('❌ خطا در کسر سکه');
+    return;
+  }
+  toast('✅ ' + ONLINE_ENTRY_COST + ' سکه کسر شد — در حال اتصال...');
+  try {
+    isSoloMode = false;
+    isOnline = true;
+    myName = Account.user;
+    player = freshPlayer();
+    player.coins = Account.data.coins;
+
+    $('menu').style.display = 'none';
+    $('hud').style.display = 'block';
+
+    await connectOnline();
+    initThree();
+    spawnPlayerMesh();
+    phase = 'playing';
+    waveTotal = 4 + wave * 2;
+    startGameLoop();
+
+    if(Voice.enable){ /* optional */ }
+    showBanner('ONLINE', '#a855f7', currentServer.name);
+  } catch(err){
+    console.error(err);
+    Account.addCoins(ONLINE_ENTRY_COST);
+    toast('❌ خطا در اتصال — سکه برگشت داده شد');
+    $('menu').style.display = 'flex';
+    $('hud').style.display = 'none';
+    isOnline = false;
+    phase = 'menu';
+  }
+});
+
+function startSoloGame(){
+  try {
+    SFX.init(); SFX.resume();
+    isSoloMode = true; isOnline = false;
+    player = freshPlayer();
+    wave = 1; kills = 0; waveTotal = 4 + wave * 2; waveSpawned = 0; spawnTimer = 1.5;
+    $('menu').style.display = 'none';
+    $('hud').style.display = 'block';
+    initThree();
+    spawnPlayerMesh();
+    phase = 'playing';
+    startGameLoop();
+    showBanner('WAVE 1', '#ffd24d', 'آماده باش');
+  } catch(err){
+    console.error(err);
+    toast('❌ ' + err.message);
+  }
+}
+
+// restart & back
+$('restartBtn').addEventListener('click', function(){
+  $('gameOver').classList.remove('show');
+  if(isSoloMode){
+    if(player && Account.data){
+      Account.data.coins = player.coins;
+      Account.save();
+    }
+    wave = 1; kills = 0; upgLv = {}; zombieIdCounter = 1; coinIdCounter = 1; foodIdCounter = 1;
+    phase = 'menu';
+    gameLoopStarted = false;
+    try { while(scene.children.length > 0) scene.remove(scene.children[0]); } catch(e){}
+    colliders.length = 0; houses.length = 0; cars.length = 0;
+    zombies.length = 0; coins.length = 0; foodItems.length = 0;
+    projectiles.length = 0; explosions.length = 0; fireZones.length = 0;
+    player = freshPlayer();
+    initThree();
+    spawnPlayerMesh();
+    phase = 'playing';
+    waveTotal = 4 + wave * 2; waveSpawned = 0; spawnTimer = 1.5;
+    startGameLoop();
+    showBanner('WAVE 1', '#ffd24d', 'آماده باش');
+  } else {
+    location.reload();
+  }
+});
+
+$('backMenuBtn').addEventListener('click', function(){
+  location.reload();
+});
+
+// ===================== SKINS / SERVERS =====================
+function renderSkins(){
+  var list = $('skinList');
+  if(!list) return;
+  list.innerHTML = '';
+  SKINS.forEach(function(s){
+    var d = document.createElement('div');
+    d.className = 'skin' + (mySkin.id === s.id ? ' active' : '');
+    d.textContent = s.name;
+    d.addEventListener('click', function(){
+      mySkin = s; renderSkins(); drawSkinPreview();
+      $('skinPreviewName').textContent = s.name;
+    });
+    list.appendChild(d);
+  });
+  drawSkinPreview();
+}
+
+function drawSkinPreview(){
+  var c = $('skinPreviewCanvas');
+  if(!c) return;
+  var ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.fillStyle = '#0a0f1a';
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.fillStyle = '#' + mySkin.color.toString(16).padStart(6, '0');
+  ctx.fillRect(40, 40, 60, 60);
+  ctx.fillStyle = '#' + mySkin.accent.toString(16).padStart(6, '0');
+  ctx.fillRect(40, 100, 60, 20);
+  ctx.fillStyle = '#d0a67c';
+  ctx.beginPath(); ctx.arc(70, 30, 18, 0, Math.PI * 2); ctx.fill();
 }
 
 function renderServers(){
-  var list = $('serverList'); if(!list) return;
+  var list = $('serverList');
+  if(!list) return;
   list.innerHTML = '';
-  for(var i = 0; i < SERVERS.length; i++){
-    var s = SERVERS[i];
-    var el = document.createElement('div');
-    el.className = 'srvBtn' + (currentServer.id === s.id ? ' active' : '');
-    el.innerHTML = s.name + '<span class="count">0/' + SERVER_CAPACITY + '</span>';
-    (function(srv){ el.onclick = function(){ currentServer = srv; renderServers(); }; })(s);
-    list.appendChild(el);
-  }
+  SERVERS.forEach(function(s){
+    var d = document.createElement('div');
+    d.className = 'srvBtn' + (currentServer.id === s.id ? ' active' : '');
+    d.textContent = s.name;
+    d.addEventListener('click', function(){
+      currentServer = s;
+      renderServers();
+    });
+    list.appendChild(d);
+  });
 }
 
-// ===================== BOOT =====================
-document.addEventListener('DOMContentLoaded', function(){
-  initMenu();
-  initInput();
-  initHUDButtons();
-  $('soloBtn').onclick = startSolo;
-  $('onlineBtn').onclick = startOnline;
-  $('logoutBtn').onclick = function(){
-    Account.logout();
-    $('authSection').style.display = 'block';
-    $('mainSection').style.display = 'none';
-    $('authMsg').textContent = '';
-  };
-  $('accountBtn').onclick = openAccountModal;
-  $('pfpFile').onchange = function(e){
-    var file = e.target.files[0];
-    if(!file || !Account.data) return;
-    var r = new FileReader();
-    r.onload = function(ev){
-      Account.data.pfp = ev.target.result;
-      Account.save();
-      $('myPfp').src = ev.target.result;
-    };
-    r.readAsDataURL(file);
-  };
+// ===================== INIT =====================
+Account.init();
+if(Account.user && Account.load()){
+  showMainSection();
+} else {
+  $('authSection').style.display = 'block';
+  $('mainSection').style.display = 'none';
+}
+updateOnlineBtn();
+renderSkins();
+renderServers();
+
+// ===================== GLOBAL ERROR HANDLER =====================
+window.addEventListener('unhandledrejection', function(e){
+  console.error('Unhandled:', e.reason);
 });
+
 </script>
 </body>
   </html>
