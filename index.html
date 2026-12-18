@@ -46,6 +46,8 @@ button:disabled{opacity:.35;cursor:not-allowed}
 #todTxt{position:absolute;left:10px;top:70px;font-size:11px;font-weight:800;color:#fbbf24;text-shadow:0 2px 4px #000}
 #timeTxt{position:absolute;left:10px;top:86px;font-size:8px;color:#e2e8f0;font-weight:700;text-shadow:0 2px 4px #000}
 #camModeTxt{position:absolute;left:10px;top:100px;font-size:9px;font-weight:900;color:#38bdf8;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:5px;text-shadow:0 2px 4px #000}
+#rotHint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:40px;color:rgba(56,189,248,.7);font-weight:900;pointer-events:none;opacity:0;transition:opacity .2s;z-index:11}
+#rotHint.show{opacity:1}
 #coinTxt{position:absolute;right:10px;top:10px;font-size:13px;font-weight:900;color:#facc15;text-shadow:0 2px 4px #000}
 #topShopBtn{position:absolute;right:10px;top:32px;pointer-events:auto;background:rgba(0,0,0,.78);border:1px solid rgba(255,210,77,.55);color:#ffd24d;padding:4px 8px;border-radius:6px;font-size:9px;font-weight:900;cursor:pointer;width:auto;line-height:1}
 #packBtn{position:absolute;right:10px;top:58px;pointer-events:auto;background:rgba(0,0,0,.78);border:1px solid rgba(168,85,247,.55);color:#c084fc;padding:4px 8px;border-radius:6px;font-size:9px;font-weight:900;cursor:pointer;width:auto;line-height:1}
@@ -119,7 +121,7 @@ body.has-touch #touch{display:block}
 <div id="menu">
 <div class="card">
 <h1>DEAD ZONE</h1>
-<div class="sub">v10 — ۴ حالت دید · چرخش ۳۶۰° · ماشین · اجاق · گربه</div>
+<div class="sub">v10 — چرخش ۳۶۰° · ۴ حالت دید · ماشین · اجاق · گربه</div>
 <div id="authSection">
   <div class="row"><button id="quickPlayBtn" class="byellow" style="font-size:15px;padding:14px">▶ بازی سریع (تک‌نفره)</button></div>
   <div style="text-align:center;color:#64748b;font-size:10px;margin:8px 0">— یا با حساب کاربری —</div>
@@ -165,6 +167,7 @@ body.has-touch #touch{display:block}
   <div id="todTxt">☀️</div>
   <div id="timeTxt">DAY 08:00</div>
   <div id="camModeTxt">📷 3RD</div>
+  <div id="rotHint">↻</div>
   <div id="coinTxt">$0</div>
   <button id="topShopBtn">🛒 SHOP</button>
   <button id="packBtn">🎒 BAG</button>
@@ -345,6 +348,9 @@ var joyActive=false, joyX=0, joyY=0, joyBaseCX=0, joyBaseCY=0, joyMaxR=45;
 var camMode = 1; // 0=top, 1=3rd, 2=iso, 3=1st
 var manualRotateUntil = 0;
 var rotDrag = { active:false, startX:0, startAngle:0 };
+var joyTouchId = null;
+var rotTouchId = null;
+var rotHintT = 0;
 
 // ===================== ACCOUNT =====================
 var Account = {
@@ -1098,7 +1104,7 @@ function createTree(tx, tz, scale){
   return tree;
 }
 
-// ===================== CAR (NICE VERSION) =====================
+// ===================== CAR =====================
 function buildParkingForHouse(HX, HZ, idx){
   var px = HX + 14, pz = HZ;
   var asphaltMat = new THREE.MeshStandardMaterial({ color: 0x555a62, roughness: 0.92 });
@@ -1150,132 +1156,79 @@ function buildNiceCarMesh(color){
   var redLightMat = new THREE.MeshStandardMaterial({ color: 0xff2222, emissive: 0xff2222, emissiveIntensity: 0.7, roughness: 0.3 });
   var blackMat = new THREE.MeshStandardMaterial({ color: 0x111114, roughness: 0.6 });
 
-  // Chassis
   var chassis = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.55, 2.0), bodyMat);
-  chassis.position.y = 0.65;
-  g.add(chassis);
+  chassis.position.y = 0.65; g.add(chassis);
 
-  // Cabin
   var cabin = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.7, 1.85), bodyMat);
-  cabin.position.set(-0.2, 1.35, 0);
-  g.add(cabin);
+  cabin.position.set(-0.2, 1.35, 0); g.add(cabin);
 
-  // Roof (slightly rounded)
   var roof = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.12, 1.78), bodyMat);
-  roof.position.set(-0.3, 1.7, 0);
-  g.add(roof);
+  roof.position.set(-0.3, 1.7, 0); g.add(roof);
 
-  // Windshields
   var windshield = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.58, 1.75), glassMat);
-  windshield.position.set(1.05, 1.36, 0);
-  windshield.rotation.z = -0.35;
-  g.add(windshield);
+  windshield.position.set(1.05, 1.36, 0); windshield.rotation.z = -0.35; g.add(windshield);
   var rearGlass = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.58, 1.75), glassMat);
-  rearGlass.position.set(-1.15, 1.36, 0);
-  rearGlass.rotation.z = 0.35;
-  g.add(rearGlass);
+  rearGlass.position.set(-1.15, 1.36, 0); rearGlass.rotation.z = 0.35; g.add(rearGlass);
 
-  // Side windows
   var sideGlassL = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.5, 0.05), glassMat);
-  sideGlassL.position.set(-0.3, 1.42, 0.94);
-  g.add(sideGlassL);
+  sideGlassL.position.set(-0.3, 1.42, 0.94); g.add(sideGlassL);
   var sideGlassR = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.5, 0.05), glassMat);
-  sideGlassR.position.set(-0.3, 1.42, -0.94);
-  g.add(sideGlassR);
+  sideGlassR.position.set(-0.3, 1.42, -0.94); g.add(sideGlassR);
 
-  // Hood
   var hood = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.12, 1.95), bodyMat);
-  hood.position.set(1.5, 1.02, 0);
-  g.add(hood);
-
-  // Trunk
+  hood.position.set(1.5, 1.02, 0); g.add(hood);
   var trunk = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.12, 1.95), bodyMat);
-  trunk.position.set(-1.6, 1.02, 0);
-  g.add(trunk);
+  trunk.position.set(-1.6, 1.02, 0); g.add(trunk);
 
-  // Front bumper with chrome
   var bumperF = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.35, 2.05), chromeMat);
-  bumperF.position.set(2.15, 0.62, 0);
-  g.add(bumperF);
-
-  // Rear bumper
+  bumperF.position.set(2.15, 0.62, 0); g.add(bumperF);
   var bumperR = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.35, 2.05), chromeMat);
-  bumperR.position.set(-2.15, 0.62, 0);
-  g.add(bumperR);
+  bumperR.position.set(-2.15, 0.62, 0); g.add(bumperR);
 
-  // Grille
   var grille = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.42, 1.3), chromeMat);
-  grille.position.set(2.18, 0.78, 0);
-  g.add(grille);
-  // grille slats
+  grille.position.set(2.18, 0.78, 0); g.add(grille);
   for(var sl = 0; sl < 4; sl++){
     var slat = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.03, 1.25), blackMat);
-    slat.position.set(2.21, 0.6 + sl * 0.1, 0);
-    g.add(slat);
+    slat.position.set(2.21, 0.6 + sl * 0.1, 0); g.add(slat);
   }
 
-  // Front lights
   for(var fl = -1; fl <= 1; fl += 2){
     var light = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.28, 0.55), lightMat);
-    light.position.set(2.12, 0.92, fl * 0.65);
-    g.add(light);
-    // light housing
+    light.position.set(2.14, 0.92, fl * 0.65); g.add(light);
     var lh = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.35, 0.62), blackMat);
-    lh.position.set(2.10, 0.92, fl * 0.65);
-    g.add(lh);
-    light.position.x = 2.14;
+    lh.position.set(2.10, 0.92, fl * 0.65); g.add(lh);
   }
-
-  // Rear lights
   for(var rl = -1; rl <= 1; rl += 2){
     var rlight = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.28, 0.55), redLightMat);
-    rlight.position.set(-2.12, 0.92, rl * 0.65);
-    g.add(rlight);
+    rlight.position.set(-2.14, 0.92, rl * 0.65); g.add(rlight);
     var rlh = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.35, 0.62), blackMat);
-    rlh.position.set(-2.10, 0.92, rl * 0.65);
-    g.add(rlh);
-    rlight.position.x = -2.14;
+    rlh.position.set(-2.10, 0.92, rl * 0.65); g.add(rlh);
   }
 
-  // Wheels with detailed rim
   function addWheel(px, pz){
     var wg = new THREE.Group();
-    // Outer tire
     var tire = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.30, 24), tireMat);
-    tire.rotation.z = Math.PI / 2;
-    wg.add(tire);
-    // Inner tire ring
+    tire.rotation.z = Math.PI / 2; wg.add(tire);
     var tireInner = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 0.40, 0.32, 24), tireMat);
-    tireInner.rotation.z = Math.PI / 2;
-    wg.add(tireInner);
-    // Rim outer ring
+    tireInner.rotation.z = Math.PI / 2; wg.add(tireInner);
     var rimOuter = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.30, 0.32, 20), rimMat);
-    rimOuter.rotation.z = Math.PI / 2;
-    wg.add(rimOuter);
-    // Rim inner
+    rimOuter.rotation.z = Math.PI / 2; wg.add(rimOuter);
     var rimInner = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.34, 16), chromeMat);
-    rimInner.rotation.z = Math.PI / 2;
-    wg.add(rimInner);
-    // Hub cap
+    rimInner.rotation.z = Math.PI / 2; wg.add(rimInner);
     var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.36, 12), chromeMat);
-    hub.rotation.z = Math.PI / 2;
-    wg.add(hub);
-    // 5 spokes
+    hub.rotation.z = Math.PI / 2; wg.add(hub);
     for(var s = 0; s < 5; s++){
       var ang = (s / 5) * Math.PI * 2;
       var spoke = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.34, 0.09), rimMat);
-      spoke.rotation.x = ang;
-      wg.add(spoke);
+      spoke.rotation.x = ang; wg.add(spoke);
     }
-    wg.position.set(px, 0.45, pz);
-    g.add(wg);
+    wg.position.set(px, 0.45, pz); g.add(wg);
   }
   addWheel(1.35, 0.98);
   addWheel(1.35, -0.98);
   addWheel(-1.35, 0.98);
   addWheel(-1.35, -0.98);
 
-  // Exhaust pipes
   for(var ex = -1; ex <= 1; ex += 2){
     var exhaust = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.2, 10), chromeMat);
     exhaust.rotation.z = Math.PI / 2;
@@ -1283,32 +1236,22 @@ function buildNiceCarMesh(color){
     g.add(exhaust);
   }
 
-  // Spoiler (sporty)
   var spoilerPost1 = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.28, 0.09), bodyDarkMat);
-  spoilerPost1.position.set(-1.9, 1.18, 0.72);
-  g.add(spoilerPost1);
+  spoilerPost1.position.set(-1.9, 1.18, 0.72); g.add(spoilerPost1);
   var spoilerPost2 = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.28, 0.09), bodyDarkMat);
-  spoilerPost2.position.set(-1.9, 1.18, -0.72);
-  g.add(spoilerPost2);
+  spoilerPost2.position.set(-1.9, 1.18, -0.72); g.add(spoilerPost2);
   var spoilerWing = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.06, 1.85), bodyMat);
-  spoilerWing.position.set(-1.9, 1.34, 0);
-  g.add(spoilerWing);
+  spoilerWing.position.set(-1.9, 1.34, 0); g.add(spoilerWing);
 
-  // Side mirrors
   var mirrorL = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.1, 0.12), bodyMat);
-  mirrorL.position.set(0.85, 1.18, 1.02);
-  g.add(mirrorL);
+  mirrorL.position.set(0.85, 1.18, 1.02); g.add(mirrorL);
   var mirrorR = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.1, 0.12), bodyMat);
-  mirrorR.position.set(0.85, 1.18, -1.02);
-  g.add(mirrorR);
+  mirrorR.position.set(0.85, 1.18, -1.02); g.add(mirrorR);
 
-  // Side trim strip
   var trimL = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.06, 0.06), chromeMat);
-  trimL.position.set(0, 0.85, 1.02);
-  g.add(trimL);
+  trimL.position.set(0, 0.85, 1.02); g.add(trimL);
   var trimR = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.06, 0.06), chromeMat);
-  trimR.position.set(0, 0.85, -1.02);
-  g.add(trimR);
+  trimR.position.set(0, 0.85, -1.02); g.add(trimR);
 
   g.traverse(function(o){ if(o.isMesh){ o.castShadow = !isMobile; o.receiveShadow = !isMobile; } });
   return g;
@@ -1324,84 +1267,50 @@ function createStove(x, z, angle){
   var glowMat = new THREE.MeshBasicMaterial({ color: 0xff5522, transparent: true, opacity: 0.8 });
   var chromeMat = new THREE.MeshStandardMaterial({ color: 0xd8d8e0, metalness: 0.95, roughness: 0.15 });
 
-  // Body
   var body = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.5, 0.9), bodyMat);
-  body.position.y = 0.75;
-  g.add(body);
-
-  // Top surface
+  body.position.y = 0.75; g.add(body);
   var top = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.06, 0.9), topMat);
-  top.position.y = 1.53;
-  g.add(top);
+  top.position.y = 1.53; g.add(top);
 
-  // 4 burners
   var burnerPos = [[-0.32, 0.22], [0.32, 0.22], [-0.32, -0.22], [0.32, -0.22]];
   var burnerGeo = new THREE.CylinderGeometry(0.15, 0.15, 0.04, 16);
   var glowGeo = new THREE.CylinderGeometry(0.12, 0.12, 0.02, 16);
   for(var i = 0; i < burnerPos.length; i++){
     var bx = burnerPos[i][0], bz = burnerPos[i][1];
-    // burner ring
     var burner = new THREE.Mesh(burnerGeo, burnerMat);
-    burner.position.set(bx, 1.57, bz);
-    g.add(burner);
-    // glow
+    burner.position.set(bx, 1.57, bz); g.add(burner);
     var glow = new THREE.Mesh(glowGeo, glowMat);
-    glow.position.set(bx, 1.585, bz);
-    g.add(glow);
-    // grate cross
+    glow.position.set(bx, 1.585, bz); g.add(glow);
     var grate1 = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.02, 0.03), topMat);
-    grate1.position.set(bx, 1.60, bz);
-    g.add(grate1);
+    grate1.position.set(bx, 1.60, bz); g.add(grate1);
     var grate2 = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.02, 0.30), topMat);
-    grate2.position.set(bx, 1.60, bz);
-    g.add(grate2);
+    grate2.position.set(bx, 1.60, bz); g.add(grate2);
   }
 
-  // Front knobs
   var knobGeo = new THREE.CylinderGeometry(0.06, 0.06, 0.08, 10);
   for(var k = 0; k < 4; k++){
     var knob = new THREE.Mesh(knobGeo, knobMat);
     knob.rotation.x = Math.PI / 2;
-    knob.position.set(-0.42 + k * 0.28, 1.05, 0.48);
-    g.add(knob);
-    // knob indicator line
+    knob.position.set(-0.42 + k * 0.28, 1.05, 0.48); g.add(knob);
     var ind = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.06, 0.01), new THREE.MeshBasicMaterial({ color: 0xff3333 }));
-    ind.position.set(-0.42 + k * 0.28, 1.05, 0.53);
-    g.add(ind);
+    ind.position.set(-0.42 + k * 0.28, 1.05, 0.53); g.add(ind);
   }
 
-  // Oven door (front)
   var ovenDoor = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.7, 0.05), topMat);
-  ovenDoor.position.set(0, 0.65, 0.48);
-  g.add(ovenDoor);
-
-  // Oven window (dark glass)
+  ovenDoor.position.set(0, 0.65, 0.48); g.add(ovenDoor);
   var ovenWin = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.35, 0.02),
     new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.3, metalness: 0.7 }));
-  ovenWin.position.set(0, 0.65, 0.51);
-  g.add(ovenWin);
-
-  // Handle
+  ovenWin.position.set(0, 0.65, 0.51); g.add(ovenWin);
   var handle = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.9, 8), chromeMat);
   handle.rotation.z = Math.PI / 2;
-  handle.position.set(0, 0.98, 0.55);
-  g.add(handle);
+  handle.position.set(0, 0.98, 0.55); g.add(handle);
 
-  // Back panel (with clock)
   var backPanel = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.25, 0.1), bodyMat);
-  backPanel.position.set(0, 1.75, -0.4);
-  g.add(backPanel);
-  // clock
-  var clock = new THREE.Mesh(new THREE.CircleGeometry(0.08, 12),
-    new THREE.MeshBasicMaterial({ color: 0x000000 }));
-  clock.rotation.x = -Math.PI / 2;
-  clock.position.set(0, 1.88, -0.35);
-  g.add(clock);
-  var clockFace = new THREE.Mesh(new THREE.CircleGeometry(0.06, 12),
-    new THREE.MeshBasicMaterial({ color: 0x00ff88 }));
-  clockFace.rotation.x = -Math.PI / 2;
-  clockFace.position.set(0, 1.885, -0.35);
-  g.add(clockFace);
+  backPanel.position.set(0, 1.75, -0.4); g.add(backPanel);
+  var clock = new THREE.Mesh(new THREE.CircleGeometry(0.08, 12), new THREE.MeshBasicMaterial({ color: 0x000000 }));
+  clock.rotation.x = -Math.PI / 2; clock.position.set(0, 1.88, -0.35); g.add(clock);
+  var clockFace = new THREE.Mesh(new THREE.CircleGeometry(0.06, 12), new THREE.MeshBasicMaterial({ color: 0x00ff88 }));
+  clockFace.rotation.x = -Math.PI / 2; clockFace.position.set(0, 1.885, -0.35); g.add(clockFace);
 
   g.position.set(x, 0, z);
   g.rotation.y = angle || 0;
@@ -1414,120 +1323,67 @@ function createCat(x, z, angle, furColor){
   var g = new THREE.Group();
   var furMat = new THREE.MeshStandardMaterial({ color: furColor || 0xd48844, roughness: 0.9 });
   var furLightMat = new THREE.MeshStandardMaterial({ color: 0xf5e5c5, roughness: 0.9 });
-  var darkMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.7 });
   var eyeMat = new THREE.MeshBasicMaterial({ color: 0x22ff22 });
   var pupilMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
   var noseMat = new THREE.MeshStandardMaterial({ color: 0xff88aa, roughness: 0.5 });
   var whiskMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
 
-  // Body
   var body = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 12), furMat);
-  body.scale.set(1.0, 0.9, 1.45);
-  body.position.y = 0.35;
-  body.castShadow = !isMobile;
-  g.add(body);
+  body.scale.set(1.0, 0.9, 1.45); body.position.y = 0.35;
+  body.castShadow = !isMobile; g.add(body);
 
-  // Belly patch
   var belly = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), furLightMat);
-  belly.scale.set(0.9, 0.7, 1.2);
-  belly.position.set(0, 0.22, 0.05);
-  g.add(belly);
+  belly.scale.set(0.9, 0.7, 1.2); belly.position.set(0, 0.22, 0.05); g.add(belly);
 
-  // Head
   var head = new THREE.Mesh(new THREE.SphereGeometry(0.20, 14, 12), furMat);
-  head.position.set(0, 0.58, 0.32);
-  head.castShadow = !isMobile;
-  g.add(head);
+  head.position.set(0, 0.58, 0.32); head.castShadow = !isMobile; g.add(head);
 
-  // Muzzle (lighter)
   var muzzle = new THREE.Mesh(new THREE.SphereGeometry(0.10, 10, 8), furLightMat);
-  muzzle.position.set(0, 0.52, 0.48);
-  muzzle.scale.z = 0.7;
-  g.add(muzzle);
+  muzzle.position.set(0, 0.52, 0.48); muzzle.scale.z = 0.7; g.add(muzzle);
 
-  // Ears
   var earGeo = new THREE.ConeGeometry(0.09, 0.18, 4);
-  var earL = new THREE.Mesh(earGeo, furMat);
-  earL.position.set(0.12, 0.75, 0.28);
-  earL.rotation.x = -0.25;
-  g.add(earL);
-  var earR = new THREE.Mesh(earGeo, furMat);
-  earR.position.set(-0.12, 0.75, 0.28);
-  earR.rotation.x = -0.25;
-  g.add(earR);
-  // Inner ear
+  var earL = new THREE.Mesh(earGeo, furMat); earL.position.set(0.12, 0.75, 0.28); earL.rotation.x = -0.25; g.add(earL);
+  var earR = new THREE.Mesh(earGeo, furMat); earR.position.set(-0.12, 0.75, 0.28); earR.rotation.x = -0.25; g.add(earR);
   var earInnerL = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.10, 4), new THREE.MeshStandardMaterial({ color: 0xffaaaa, roughness: 0.8 }));
-  earInnerL.position.set(0.12, 0.76, 0.30);
-  earInnerL.rotation.x = -0.25;
-  g.add(earInnerL);
+  earInnerL.position.set(0.12, 0.76, 0.30); earInnerL.rotation.x = -0.25; g.add(earInnerL);
   var earInnerR = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.10, 4), new THREE.MeshStandardMaterial({ color: 0xffaaaa, roughness: 0.8 }));
-  earInnerR.position.set(-0.12, 0.76, 0.30);
-  earInnerR.rotation.x = -0.25;
-  g.add(earInnerR);
+  earInnerR.position.set(-0.12, 0.76, 0.30); earInnerR.rotation.x = -0.25; g.add(earInnerR);
 
-  // Eyes
   var eyeGeo = new THREE.SphereGeometry(0.045, 8, 6);
-  var eyeL = new THREE.Mesh(eyeGeo, eyeMat);
-  eyeL.position.set(0.075, 0.62, 0.48);
-  g.add(eyeL);
-  var eyeR = new THREE.Mesh(eyeGeo, eyeMat);
-  eyeR.position.set(-0.075, 0.62, 0.48);
-  g.add(eyeR);
-  // pupils
+  var eyeL = new THREE.Mesh(eyeGeo, eyeMat); eyeL.position.set(0.075, 0.62, 0.48); g.add(eyeL);
+  var eyeR = new THREE.Mesh(eyeGeo, eyeMat); eyeR.position.set(-0.075, 0.62, 0.48); g.add(eyeR);
   var pupilGeo = new THREE.SphereGeometry(0.022, 6, 5);
-  var pupilL = new THREE.Mesh(pupilGeo, pupilMat);
-  pupilL.position.set(0.075, 0.62, 0.51);
-  g.add(pupilL);
-  var pupilR = new THREE.Mesh(pupilGeo, pupilMat);
-  pupilR.position.set(-0.075, 0.62, 0.51);
-  g.add(pupilR);
+  var pupilL = new THREE.Mesh(pupilGeo, pupilMat); pupilL.position.set(0.075, 0.62, 0.51); g.add(pupilL);
+  var pupilR = new THREE.Mesh(pupilGeo, pupilMat); pupilR.position.set(-0.075, 0.62, 0.51); g.add(pupilR);
 
-  // Nose
   var nose = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), noseMat);
-  nose.position.set(0, 0.53, 0.55);
-  nose.scale.y = 0.7;
-  g.add(nose);
+  nose.position.set(0, 0.53, 0.55); nose.scale.y = 0.7; g.add(nose);
 
-  // Legs
   var legGeo = new THREE.CylinderGeometry(0.055, 0.048, 0.28, 8);
   var legFL = new THREE.Mesh(legGeo, furMat); legFL.position.set(0.13, 0.14, 0.22); g.add(legFL);
   var legFR = new THREE.Mesh(legGeo, furMat); legFR.position.set(-0.13, 0.14, 0.22); g.add(legFR);
   var legBL = new THREE.Mesh(legGeo, furMat); legBL.position.set(0.13, 0.14, -0.20); g.add(legBL);
   var legBR = new THREE.Mesh(legGeo, furMat); legBR.position.set(-0.13, 0.14, -0.20); g.add(legBR);
-  // Paws
   var pawGeo = new THREE.SphereGeometry(0.06, 8, 6);
   var pawFL = new THREE.Mesh(pawGeo, furLightMat); pawFL.position.set(0.13, 0.03, 0.22); g.add(pawFL);
   var pawFR = new THREE.Mesh(pawGeo, furLightMat); pawFR.position.set(-0.13, 0.03, 0.22); g.add(pawFR);
   var pawBL = new THREE.Mesh(pawGeo, furLightMat); pawBL.position.set(0.13, 0.03, -0.20); g.add(pawBL);
   var pawBR = new THREE.Mesh(pawGeo, furLightMat); pawBR.position.set(-0.13, 0.03, -0.20); g.add(pawBR);
 
-  // Tail (animated)
   var tailGroup = new THREE.Group();
   var tail1 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.045, 0.28, 8), furMat);
-  tail1.position.y = 0.14;
-  tail1.rotation.x = -0.5;
-  tailGroup.add(tail1);
+  tail1.position.y = 0.14; tail1.rotation.x = -0.5; tailGroup.add(tail1);
   var tail2 = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.035, 0.24, 8), furMat);
-  tail2.position.set(0, 0.40, -0.16);
-  tail2.rotation.x = -1.2;
-  tailGroup.add(tail2);
+  tail2.position.set(0, 0.40, -0.16); tail2.rotation.x = -1.2; tailGroup.add(tail2);
   var tail3 = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.02, 0.18, 8), furMat);
-  tail3.position.set(0, 0.62, -0.28);
-  tail3.rotation.x = -1.5;
-  tailGroup.add(tail3);
-  tailGroup.position.set(0, 0.42, -0.30);
-  g.add(tailGroup);
+  tail3.position.set(0, 0.62, -0.28); tail3.rotation.x = -1.5; tailGroup.add(tail3);
+  tailGroup.position.set(0, 0.42, -0.30); g.add(tailGroup);
 
-  // Whiskers
   for(var w = 0; w < 3; w++){
     var wl = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.004, 0.004), whiskMat);
-    wl.position.set(0.13, 0.55 + (w - 1) * 0.025, 0.50);
-    wl.rotation.z = (w - 1) * 0.25;
-    g.add(wl);
+    wl.position.set(0.13, 0.55 + (w - 1) * 0.025, 0.50); wl.rotation.z = (w - 1) * 0.25; g.add(wl);
     var wr = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.004, 0.004), whiskMat);
-    wr.position.set(-0.13, 0.55 + (w - 1) * 0.025, 0.50);
-    wr.rotation.z = -(w - 1) * 0.25;
-    g.add(wr);
+    wr.position.set(-0.13, 0.55 + (w - 1) * 0.025, 0.50); wr.rotation.z = -(w - 1) * 0.25; g.add(wr);
   }
 
   g.position.set(x, 0, z);
@@ -1582,7 +1438,6 @@ function buildHouseAt(HX, HZ, idx){
   var wWall = new THREE.Mesh(new THREE.BoxGeometry(wallT, wallH, 9), wallMat); wWall.position.set(-half, wallH/2, 0); g.add(wWall);
   var roof = new THREE.Mesh(new THREE.BoxGeometry(9.7, 0.35, 9.7), roofMat); roof.position.set(0, wallH + 0.175, 0); g.add(roof);
 
-  // Bed
   var bed = new THREE.Group();
   var bedBase = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.4, 3.2), new THREE.MeshStandardMaterial({ color: 0x5a4030, roughness: 0.85 }));
   bedBase.position.y = 0.4; bed.add(bedBase);
@@ -1592,17 +1447,15 @@ function buildHouseAt(HX, HZ, idx){
   pillow.position.set(0, 0.98, -1.1); bed.add(pillow);
   bed.position.set(-3.15, 0, 0); g.add(bed);
 
-  // Fridge (NE corner)
   var fridge = new THREE.Group();
   var fBody = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.9, 0.8), new THREE.MeshStandardMaterial({ color: 0xf0f4f5, roughness: 0.35, metalness: 0.5 }));
   fBody.position.y = 0.95; fridge.add(fBody);
   fridge.position.set(3.4, 0, -3.6); g.add(fridge);
 
-  // STOVE (SE corner)
-  var stove = createStove(HX + 3.4, HZ + 3.4, Math.PI);
-  // Note: stove added to scene, not to house group - but position is correct
+  // STOVE (SE corner of house)
+  createStove(HX + 3.4, HZ + 3.4, Math.PI);
 
-  // CAT (SW corner, inside house)
+  // CAT (SW corner of house)
   var catFurColors = [0xd48844, 0x808080, 0x1a1a1a, 0xffffff, 0xc06a30];
   var catColor = catFurColors[idx % catFurColors.length];
   var cat = createCat(HX - 2.2, HZ + 2.2, Math.random() * Math.PI * 2, catColor);
@@ -1621,7 +1474,7 @@ function buildHouseAt(HX, HZ, idx){
   colliders.push({ x:HX - half, z:HZ, hx:wallT/2, hz:4.5 });
   colliders.push({ x:HX - 3.15, z:HZ, hx:1.15, hz:1.65 });
   colliders.push({ x:HX + 3.4, z:HZ - 3.6, hx:0.48, hz:0.42 });
-  colliders.push({ x:HX + 3.4, z:HZ + 3.4, hx:0.68, hz:0.48 }); // stove collider
+  colliders.push({ x:HX + 3.4, z:HZ + 3.4, hx:0.68, hz:0.48 });
 
   var doorGroup = new THREE.Group();
   doorGroup.position.set(HX - 1.5, 0, HZ - half);
@@ -1678,7 +1531,6 @@ function buildShop(){
     new THREE.MeshStandardMaterial({ color: 0xc89050, roughness: 0.7 }));
   counterTop.position.set(0, 1.05, -halfD + 1.6); g.add(counterTop);
 
-  // Seller
   var keeper = new THREE.Group();
   var kBody = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.45, 1.25, 10),
     new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.8 }));
@@ -1729,7 +1581,6 @@ function buildShop(){
   buildShelfWall(-1);
   buildShelfWall(1);
 
-  // Fridge with bottles
   var fridgeGroup = new THREE.Group();
   var fw = 1.6, fh = 2.4, fd = 0.85;
   var frameMat = new THREE.MeshStandardMaterial({ color: 0x222436, metalness: 0.7, roughness: 0.35 });
@@ -2910,10 +2761,19 @@ function updatePlayer(dt){
     if(player.reloadT <= 0) finishReload();
   }
 
-  // Manual rotation with Q/E
-  var manualRotate = false;
-  if(keys['q']){ player.angle -= 2.5 * dt; manualRotateUntil = time + 2.0; manualRotate = true; }
-  if(keys['e']){ player.angle += 2.5 * dt; manualRotateUntil = time + 2.0; manualRotate = true; }
+  // Manual rotation with Q/E (works always, even in car or moving)
+  if(keys['q'] || keys['Q']){
+    player.angle -= 3.5 * dt;
+    manualRotateUntil = time + 10.0;
+  }
+  if(keys['e'] || keys['E']){
+    player.angle += 3.5 * dt;
+    manualRotateUntil = time + 10.0;
+  }
+
+  // Normalize angle to [-PI, PI] for cleanliness
+  if(player.angle > Math.PI) player.angle -= Math.PI * 2;
+  if(player.angle < -Math.PI) player.angle += Math.PI * 2;
 
   var mx = 0, mz = 0;
   if(keys['w'] || keys['arrowup'])    mz -= 1;
@@ -2942,10 +2802,10 @@ function updatePlayer(dt){
   player.x = clamp(res[0], -BOUNDS.player, BOUNDS.player);
   player.z = clamp(res[1], -BOUNDS.player, BOUNDS.player);
 
-  // Rotation (auto-aim or movement) - only if NOT manual
+  // Rotation: manual has priority, then auto-aim
   var isManualActive = time < manualRotateUntil || rotDrag.active;
   if(!isManualActive){
-    var nearest = null, nd = 42;
+    var nearest = null, nd = 25;
     for(var i = 0; i < zombies.length; i++){
       var z = zombies[i]; if(z.dead) continue;
       var d = dist2D(player.x, player.z, z.x, z.z);
@@ -2981,40 +2841,44 @@ function updateCamera(dt){
   if(!player || !camera) return;
 
   if(camMode === 0){
-    // TOP-DOWN: bird's eye
+    // TOP-DOWN
     camera.position.x += (player.x - camera.position.x) * Math.min(1, dt * 6);
     camera.position.y += (28 - camera.position.y) * Math.min(1, dt * 6);
     camera.position.z += (player.z + 0.1 - camera.position.z) * Math.min(1, dt * 6);
     camera.lookAt(player.x, 0.5, player.z);
+    camera.up.set(0, 1, 0);
   } else if(camMode === 1){
-    // 3RD PERSON: behind player, orbits with angle
+    // 3RD PERSON behind player
     var dist = 11, height = 5.5;
     var targetX = player.x - Math.sin(player.angle) * dist;
     var targetZ = player.z - Math.cos(player.angle) * dist;
-    camera.position.x += (targetX - camera.position.x) * Math.min(1, dt * 5);
-    camera.position.y += (height - camera.position.y) * Math.min(1, dt * 5);
-    camera.position.z += (targetZ - camera.position.z) * Math.min(1, dt * 5);
+    camera.position.x += (targetX - camera.position.x) * Math.min(1, dt * 6);
+    camera.position.y += (height - camera.position.y) * Math.min(1, dt * 6);
+    camera.position.z += (targetZ - camera.position.z) * Math.min(1, dt * 6);
     camera.lookAt(player.x + Math.sin(player.angle) * 4, 1.5, player.z + Math.cos(player.angle) * 4);
+    camera.up.set(0, 1, 0);
   } else if(camMode === 2){
-    // ISOMETRIC: angled 3/4 view from corner
+    // ISOMETRIC
     var d = 15, h = 14;
-    camera.position.x += (player.x - d - camera.position.x) * Math.min(1, dt * 5);
-    camera.position.y += (h - camera.position.y) * Math.min(1, dt * 5);
-    camera.position.z += (player.z + d - camera.position.z) * Math.min(1, dt * 5);
+    camera.position.x += (player.x - d - camera.position.x) * Math.min(1, dt * 6);
+    camera.position.y += (h - camera.position.y) * Math.min(1, dt * 6);
+    camera.position.z += (player.z + d - camera.position.z) * Math.min(1, dt * 6);
     camera.lookAt(player.x, 1, player.z);
+    camera.up.set(0, 1, 0);
   } else {
-    // FIRST PERSON: from player's eyes
+    // FIRST PERSON
     var eyeY = 1.75;
     var dirX = Math.sin(player.angle), dirZ = Math.cos(player.angle);
     camera.position.x = player.x + dirX * 0.15;
     camera.position.y = eyeY;
     camera.position.z = player.z + dirZ * 0.15;
     camera.lookAt(player.x + dirX * 20, eyeY, player.z + dirZ * 20);
-    // hide player mesh in FP
+    camera.up.set(0, 1, 0);
     if(playerMesh) playerMesh.visible = false;
   }
-  // Show player mesh back for other modes
+
   if(camMode !== 3 && playerMesh && !player.inCar) playerMesh.visible = true;
+  if(player.inCar && playerMesh) playerMesh.visible = false;
 
   if(shakeT > 0){
     shakeT -= dt;
@@ -3441,6 +3305,19 @@ function animate(){
     mapTimer += dt;
     if(mapTimer > 0.1){ updateMinimap(); mapTimer = 0; }
 
+    // Rotation hint indicator
+    if(rotDrag.active || time < manualRotateUntil){
+      var rh = $('rotHint');
+      if(rh) rh.classList.add('show');
+      rotHintT = 0.6;
+    } else if(rotHintT > 0){
+      rotHintT -= dt;
+      if(rotHintT <= 0){
+        var rh2 = $('rotHint');
+        if(rh2) rh2.classList.remove('show');
+      }
+    }
+
     updatePlayer(dt);
 
     var db = $('btnDoor');
@@ -3720,6 +3597,12 @@ function startGame(){
   dayFactor = 1; isDay = true;
   comboCount = 0; comboT = 0;
   shakeT = 0;
+  manualRotateUntil = 0;
+  rotDrag.active = false;
+  rotTouchId = null;
+  joyTouchId = null;
+  joyActive = false;
+  joyX = 0; joyY = 0;
   gameStartTime = Date.now();
 
   zombies.length = 0;
@@ -3828,15 +3711,13 @@ function backToMenu(){
   }
 }
 
-// ===================== INPUT =====================
+// ===================== INPUT (FIXED MULTI-TOUCH) =====================
 function initInput(){
   window.addEventListener('keydown', function(e){
     var k = e.key.toLowerCase();
     keys[k] = true;
     if(phase === 'playing' && player){
       if(k === 'r') startReload();
-      if(k === 'q' || k === 'e'){ /* handled in updatePlayer */ }
-      if(k === 'f' || k === ' '){ /* space also interacts */ }
       if(k === 'f'){ e.preventDefault(); tryInteract(); }
       if(k === 'c'){ cycleCamMode(); }
       if(k === 'm'){ openFullMap(); }
@@ -3861,10 +3742,14 @@ function initInput(){
   }
 
   var joyBase = $('joyBase'), joyKnob = $('joyKnob');
+
+  // ---- Joystick (left side) ----
   if(joyBase && joyKnob){
     joyBase.addEventListener('touchstart', function(e){
       e.preventDefault();
-      var t = e.touches[0], r = joyBase.getBoundingClientRect();
+      var t = e.changedTouches[0];
+      joyTouchId = t.identifier;
+      var r = joyBase.getBoundingClientRect();
       joyBaseCX = r.left + r.width / 2;
       joyBaseCY = r.top  + r.height / 2;
       joyActive = true;
@@ -3872,50 +3757,61 @@ function initInput(){
     }, { passive:false });
   }
 
-  // Touch drag on right half = rotation
+  // ---- Rotation drag (right half of screen) ----
   document.addEventListener('touchstart', function(e){
     if(phase !== 'playing' || !player) return;
-    var t = e.touches[0];
-    var target = t.target;
-    // Skip if target is a button or UI element
-    if(target.closest && (
-      target.closest('button') ||
-      target.closest('.modal') ||
-      target.closest('#joyBase') ||
-      target.closest('#minimapWrap') ||
-      target.closest('#playerListPanel')
-    )) return;
-    // Only right half of screen
-    if(t.clientX < window.innerWidth * 0.55) return;
-    rotDrag.active = true;
-    rotDrag.startX = t.clientX;
-    rotDrag.startAngle = player.angle;
+    if(rotTouchId !== null) return;
+    for(var i = 0; i < e.changedTouches.length; i++){
+      var t = e.changedTouches[i];
+      if(t.identifier === joyTouchId) continue;
+      var target = t.target;
+      if(target.closest && (
+        target.closest('button') ||
+        target.closest('.modal') ||
+        target.closest('#minimapWrap') ||
+        target.closest('#playerListPanel')
+      )) continue;
+      if(t.clientX < window.innerWidth * 0.5) continue;
+      rotTouchId = t.identifier;
+      rotDrag.active = true;
+      rotDrag.startX = t.clientX;
+      rotDrag.startAngle = player.angle;
+      break;
+    }
   }, { passive: true });
 
+  // ---- Touch move: BOTH joystick and rotation simultaneously ----
   document.addEventListener('touchmove', function(e){
-    if(joyActive){
-      e.preventDefault();
-      updateJoy(e.touches[0].clientX, e.touches[0].clientY);
-      return;
-    }
-    if(rotDrag.active && phase === 'playing' && player){
-      e.preventDefault();
-      var t = e.touches[0];
-      var dx = t.clientX - rotDrag.startX;
-      player.angle = rotDrag.startAngle + dx * 0.015;
-      manualRotateUntil = time + 2.0;
+    for(var i = 0; i < e.changedTouches.length; i++){
+      var t = e.changedTouches[i];
+      if(t.identifier === joyTouchId && joyActive){
+        e.preventDefault();
+        updateJoy(t.clientX, t.clientY);
+      } else if(t.identifier === rotTouchId && rotDrag.active && phase === 'playing' && player){
+        e.preventDefault();
+        var dx = t.clientX - rotDrag.startX;
+        player.angle = rotDrag.startAngle + dx * 0.025;
+        manualRotateUntil = time + 10.0;
+      }
     }
   }, { passive: false });
 
-  document.addEventListener('touchend', function(e){
-    if(joyActive && e.touches.length === 0){
-      joyActive = false; joyX = 0; joyY = 0;
-      if(joyKnob) joyKnob.style.opacity = '0';
+  function endTouchHandler(e){
+    for(var i = 0; i < e.changedTouches.length; i++){
+      var t = e.changedTouches[i];
+      if(t.identifier === joyTouchId){
+        joyActive = false; joyX = 0; joyY = 0;
+        joyTouchId = null;
+        if(joyKnob) joyKnob.style.opacity = '0';
+      }
+      if(t.identifier === rotTouchId){
+        rotDrag.active = false;
+        rotTouchId = null;
+      }
     }
-    if(rotDrag.active && e.touches.length === 0){
-      rotDrag.active = false;
-    }
-  });
+  }
+  document.addEventListener('touchend', endTouchHandler);
+  document.addEventListener('touchcancel', endTouchHandler);
 
   function updateJoy(cx, cy){
     var dx = cx - joyBaseCX, dy = cy - joyBaseCY;
