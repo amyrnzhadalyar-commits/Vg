@@ -59,7 +59,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 #reloadTxt{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);font-size:11px;font-weight:900;color:#ffb020;display:none}
 #comboTxt{position:absolute;left:50%;top:140px;transform:translateX(-50%);font-size:18px;font-weight:900;color:#facc15;opacity:0;transition:opacity .2s}
 #comboTxt.show{opacity:1}
-#vignette{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at center,transparent 22%,rgba(0,0,0,.95) 100%)}
+#vignette{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.28) 100%)}
 #lowHpVignette{position:fixed;inset:0;z-index:6;pointer-events:none;background:radial-gradient(ellipse at center,transparent 15%,rgba(180,0,0,.85) 100%);opacity:0}
 #dmgFlash{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(255,0,0,0) 30%,rgba(255,0,0,.7) 100%);transition:opacity .15s}
 #banner{position:fixed;top:26%;left:50%;transform:translate(-50%,-10px) scale(.9);z-index:30;pointer-events:none;text-align:center;opacity:0;transition:all .35s;background:rgba(0,0,0,.78);padding:12px 24px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
@@ -75,9 +75,8 @@ body.has-touch #touch{display:block}
 #btnReload{right:118px;bottom:40px;width:56px;height:56px;background:rgba(37,99,235,.75)}
 #btnDash{right:30px;bottom:132px;width:56px;height:56px;background:rgba(6,182,212,.75)}
 #btnSwap{right:122px;bottom:120px;width:56px;height:56px;background:rgba(168,85,247,.75)}
-#btnAction{left:34px;bottom:166px;width:66px;height:58px;border-radius:16px;background:rgba(22,163,74,.88);border-color:#86efac;font-size:10px;z-index:14}
-#btnSleep{left:34px;bottom:232px;width:66px;height:58px;border-radius:16px;background:rgba(124,58,237,.88);border-color:#c4b5fd;font-size:10px;z-index:14}
-#btnAction:disabled,#btnSleep:disabled{opacity:.35}
+#btnAction{left:34px;bottom:166px;width:66px;height:58px;border-radius:16px;background:rgba(22,163,74,.92);border-color:#86efac;font-size:10px;z-index:14}
+#btnSleep{left:34px;bottom:232px;width:66px;height:58px;border-radius:16px;background:rgba(124,58,237,.92);border-color:#c4b5fd;font-size:10px;z-index:14}
 .modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(3,4,8,.92);padding:12px}
 .modal.show{display:flex}
 .modalCard{background:#0d1118;border:1px solid rgba(255,255,255,.16);border-radius:16px;max-width:520px;width:100%;padding:18px;max-height:90vh;overflow:auto}
@@ -182,8 +181,8 @@ body.has-touch #touch{display:block}
 <button id="btnReload" class="tbtn">RELOAD</button>
 <button id="btnDash" class="tbtn">DASH</button>
 <button id="btnSwap" class="tbtn">GUN</button>
-<button id="btnAction" class="tbtn" type="button" disabled>کار</button>
-<button id="btnSleep" class="tbtn" type="button" disabled>خواب</button>
+<button id="btnAction" class="tbtn" type="button">کار</button>
+<button id="btnSleep" class="tbtn" type="button">خواب</button>
 </div>
 
 <div id="shopModal" class="modal"><div class="modalCard"><h2>🛒 SHOP</h2><div id="shopCoins" style="font-size:16px;font-weight:900;color:#facc15;margin-bottom:8px">$`0</div><div class="shopList" id="shopList"></div><button id="shopCloseBtn" class="bgh">CLOSE</button></div></div>
@@ -298,6 +297,7 @@ showBanner._t = setTimeout(function(){ el.classList.remove('show'); }, 2200);
 // ===================== GLOBALS =====================
 var isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 var isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+var joyTouchId = null;
 if(isTouch) document.body.classList.add('has-touch');
 
 var scene, camera, renderer, clock;
@@ -652,7 +652,7 @@ for(var k in reserveAmmo){ if(reserveAmmo.hasOwnProperty(k)) reserveAmmo[k] += b
 var startCoins = Account.data ? Account.data.coins : 0;
 
 return {
-x:hx, z:hz, angle:0,
+x:hx, z:hz + 13, angle:Math.PI,
 hp:100 + bonusHp, maxHp:100 + bonusHp,
 speed:6.6 * (1 + bonusSpeed),
 dmgMult:1, rateMult:1, reloadMult:1, magMult:1,
@@ -735,19 +735,20 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.28;
 renderer.shadowMap.enabled = !isMobile;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 
 scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0a1224);
-scene.fog = new THREE.FogExp2(0x04050a, 0.008);
+scene.background = new THREE.Color(0x83bce8);
+scene.fog = new THREE.FogExp2(0x9bc9e8, 0.0024);
 
 camera = new THREE.PerspectiveCamera(55, window.innerWidth/window.innerHeight, 0.3, 1200);
 camera.position.set(0, 20, 22);
 camera.lookAt(0, 0.6, 5);
 
-hemi = new THREE.HemisphereLight(0x22284a, 0x08080f, 0.35); scene.add(hemi);
-sun = new THREE.DirectionalLight(0xffffee, 1.2);
+hemi = new THREE.HemisphereLight(0xd8efff, 0x557044, 0.85); scene.add(hemi);
+sun = new THREE.DirectionalLight(0xfff4dc, 1.65);
 sun.position.set(80, 120, 60); sun.castShadow = !isMobile;
 if(sun.castShadow){
 var shSize = 1024;
@@ -805,11 +806,11 @@ t.encoding = THREE.sRGBEncoding; return t;
 function makeGroundTexture(){
 var c = document.createElement('canvas'); c.width = 512; c.height = 512;
 var x = c.getContext('2d');
-x.fillStyle = '#1a3a14'; x.fillRect(0,0,512,512);
+x.fillStyle = '#477a32'; x.fillRect(0,0,512,512);
 for(var i = 0; i < 20000; i++){
-var g = 40 + (Math.random()*80|0);
-var r = 20 + (Math.random()*30|0);
-var b = 20 + (Math.random()*40|0);
+var g = 85 + (Math.random()*75|0);
+var r = 35 + (Math.random()*45|0);
+var b = 18 + (Math.random()*28|0);
 x.fillStyle = 'rgb('+r+','+g+','+b+')';
 x.fillRect(Math.random()*512, Math.random()*512, 1+Math.random()*2, 1+Math.random()*2);
 }
@@ -894,9 +895,8 @@ colliders.push({ x:d.x, z:d.z, r:sr*0.9 });
 }
 
 function buildAllHouses(){
-var idxs;
-if(isSoloMode){ idxs = [assignHouseForName(myName)]; }
-else { idxs = []; for(var i = 0; i < HOUSE_SLOTS; i++) idxs.push(i); }
+var idxs = [];
+for(var i = 0; i < HOUSE_SLOTS; i++) idxs.push(i);
 for(var k = 0; k < idxs.length; k++){
 var idx = idxs[k];
 var angle = (idx / HOUSE_SLOTS) * Math.PI * 2;
@@ -1552,18 +1552,24 @@ function spawnZombie(type){
 if(!scene || !player) return;
 var st = zombieStats(type, wave);
 var md = buildZombieMesh(type);
-var sx = 0, sz = 0, ok = false, tries = 0;
-while(!ok && tries < 30){
+var sx = player.x + 30, sz = player.z, ok = false, tries = 0;
+while(!ok && tries < 60){
 var a = Math.random() * Math.PI * 2;
-var r = BOUNDS.zSpawnMin + Math.random()*(BOUNDS.zSpawnMax - BOUNDS.zSpawnMin);
-sx = Math.cos(a)*r; sz = Math.sin(a)*r;
-ok = true;
-for(var i = 0; i < colliders.length; i++){
-var c = colliders[i]; if(c.hx !== undefined) continue;
-if(dist2D(sx, sz, c.x, c.z) < c.r + 2){ ok = false; break; }
+var r = 26 + Math.random() * 18;
+sx = clamp(player.x + Math.cos(a)*r, -BOUNDS.player + 8, BOUNDS.player - 8);
+sz = clamp(player.z + Math.sin(a)*r, -BOUNDS.player + 8, BOUNDS.player - 8);
+ok = dist2D(sx, sz, player.x, player.z) > 22;
+for(var i = 0; i < colliders.length && ok; i++){
+var c = colliders[i];
+if(c.hx !== undefined){
+var qx = Math.max(-c.hx, Math.min(c.hx, sx-c.x));
+var qz = Math.max(-c.hz, Math.min(c.hz, sz-c.z));
+if(qx*qx + qz*qz < 2.4*2.4) ok = false;
+} else if(dist2D(sx, sz, c.x, c.z) < (c.r || 1) + 2.4) ok = false;
 }
 tries++;
 }
+if(!ok){ sx=clamp(player.x+30,-BOUNDS.player+8,BOUNDS.player-8); sz=clamp(player.z+5,-BOUNDS.player+8,BOUNDS.player-8); }
 var z = { id:'z' + myId + '_' + (zombieIdCounter++), type:type, x:sx, z:sz,
 hp:st.hp, maxHp:st.hp, speed:st.speed, radius:st.radius, dmg:st.dmg,
 boss:!!st.boss, mesh:md.group, parts:md, dead:false, deathT:0,
@@ -1704,103 +1710,63 @@ updateHUD();
 function openHouseDoor(door){
 if(!door || door.broken || !door.group) return;
 if(door.open){
- door.open = false; door.locked = true;
- door.group.rotation.y = 0;
- if(door.collider) door.collider.disabled = false;
+ door.open=false; door.locked=true; door.group.rotation.y=0;
+ if(door.collider) door.collider.disabled=false;
  toast('در بسته شد');
-} else {
- door.open = true; door.locked = false;
- door.group.rotation.y = Math.PI / 2;
- if(door.collider) door.collider.disabled = true;
+}else{
+ door.open=true; door.locked=false; door.group.rotation.y=Math.PI/2;
+ if(door.collider) door.collider.disabled=true;
  toast('در باز شد');
 }
 }
-
 function getNearbyInteraction(){
 if(!player) return null;
-var best = null, bestD = 999;
-function consider(type, label, x, z, maxD, ref){
- var d = dist2D(player.x, player.z, x, z);
- if(d <= maxD && d < bestD){ bestD = d; best = { type:type, label:label, ref:ref, distance:d }; }
-}
+var best=null, bestD=999;
+function take(type,label,x,z,maxD,ref){var d=dist2D(player.x,player.z,x,z);if(d<=maxD&&d<bestD){bestD=d;best={type:type,label:label,ref:ref};}}
 for(var i=0;i<houses.length;i++){
- var h=houses[i];
- if(h.door && !h.door.broken) consider('door', h.door.open ? 'بستن در' : 'بازکردن در', h.door.wx, h.door.wz, 3.2, h);
- consider('fridge','یخچال',h.fridgeX,h.fridgeZ,2.8,h);
+var h=houses[i];
+if(h.door&&!h.door.broken) take('door',h.door.open?'بستن در':'بازکردن در',h.door.wx,h.door.wz,3.8,h);
+take('fridge','یخچال',h.fridgeX,h.fridgeZ,3.0,h);
 }
-for(var j=0;j<farmPlots.length;j++){
- var plot=farmPlots[j];
- if(plot.readyAt <= Date.now()) consider('farm','برداشت محصول',plot.x,plot.z,2.4,plot);
-}
+for(var j=0;j<farmPlots.length;j++){var f=farmPlots[j];if(f.readyAt<=Date.now())take('farm','برداشت',f.x,f.z,2.8,f);}
 return best;
 }
-
 function refreshInteractionButtons(){
-var actionBtn=$('btnAction'), sleepBtn=$('btnSleep');
-if(!player || phase !== 'playing'){
- if(actionBtn){actionBtn.disabled=true;actionBtn.textContent='کار';}
- if(sleepBtn) sleepBtn.disabled=true;
- return;
-}
-var action=getNearbyInteraction();
-if(actionBtn){
- actionBtn.disabled=!action;
- actionBtn.textContent=action ? action.label : 'کار';
- actionBtn.setAttribute('aria-label',action ? action.label : 'نزدیک یک وسیله برو');
-}
-var nearBed=false;
-for(var i=0;i<houses.length;i++){
- var h=houses[i];
- if(dist2D(player.x,player.z,h.bedX,h.bedZ)<=3.0){nearBed=true;break;}
-}
-if(sleepBtn) sleepBtn.disabled=!nearBed;
-}
-
-function performContextAction(){
-if(!player || phase!=='playing') return;
+var aBtn=$('btnAction'), sBtn=$('btnSleep');
+if(!player||phase!=='playing') return;
 var a=getNearbyInteraction();
-if(!a){toast('به در، یخچال یا مزرعه نزدیک شو');return;}
+if(aBtn){aBtn.textContent=a?a.label:'کار';aBtn.title=a?a.label:'برای انجام کار نزدیک وسیله برو';}
+var nearBed=false;
+for(var i=0;i<houses.length;i++){var h=houses[i];if(dist2D(player.x,player.z,h.bedX,h.bedZ)<=3.4){nearBed=true;break;}}
+if(sBtn){sBtn.textContent=nearBed?'خوابیدن':'خواب';sBtn.title=nearBed?'خوابیدن و رفتن به صبح':'برای خوابیدن کنار تخت برو';}
+}
+function performContextAction(){
+if(!player||phase!=='playing')return;
+var a=getNearbyInteraction();
+if(!a){toast('برای انجام کار به در، یخچال یا مزرعه نزدیک شو');return;}
 if(a.type==='door'){openHouseDoor(a.ref.door);return;}
 if(a.type==='fridge'){
- var h=a.ref;
- if(Date.now() < h.fridgeCooldown){toast('یخچال خالی است؛ کمی صبر کن');return;}
- var foods=['beans','tuna','vegetable','herb'];
- var fid=foods[Math.floor(Math.random()*foods.length)];
- player.inv.food[fid]=(player.inv.food[fid]||0)+1;
- h.fridgeCooldown=Date.now()+45000;
- toast('پیدا شد: '+FOODS[fid].emoji+' '+FOODS[fid].name);
- SFX.buy(); return;
+var h=a.ref;if(Date.now()<h.fridgeCooldown){toast('یخچال فعلاً خالی است');return;}
+var foods=['beans','tuna','vegetable','herb'];var fid=foods[Math.floor(Math.random()*foods.length)];
+player.inv.food[fid]=(player.inv.food[fid]||0)+1;h.fridgeCooldown=Date.now()+45000;
+toast('پیدا شد: '+FOODS[fid].emoji+' '+FOODS[fid].name);SFX.buy();return;
 }
-if(a.type==='farm'){
- var plot=a.ref;
- if(plot.readyAt>Date.now()){toast('محصول هنوز آماده نیست');return;}
- plot.readyAt=Date.now()+60000;
- player.inv.food.vegetable=(player.inv.food.vegetable||0)+1;
- toast('🥬 یک سبزی برداشت کردی');
- SFX.buy(); return;
+if(a.type==='farm'){var f=a.ref;f.readyAt=Date.now()+60000;player.inv.food.vegetable=(player.inv.food.vegetable||0)+1;toast('🥬 یک سبزی برداشت کردی');SFX.buy();}
 }
-}
-
 function sleepAtBed(){
-if(!player || phase!=='playing') return;
-var near=null, nd=3.0;
-for(var i=0;i<houses.length;i++){
- var h=houses[i], d=dist2D(player.x,player.z,h.bedX,h.bedZ);
- if(d<=nd){nd=d;near=h;}
-}
+if(!player||phase!=='playing')return;
+var near=null, nd=3.4;
+for(var i=0;i<houses.length;i++){var h=houses[i],d=dist2D(player.x,player.z,h.bedX,h.bedZ);if(d<=nd){nd=d;near=h;}}
 if(!near){toast('برای خوابیدن کنار تخت برو');return;}
-for(var j=0;j<zombies.length;j++){
- if(!zombies[j].dead && dist2D(player.x,player.z,zombies[j].x,zombies[j].z)<12){toast('خطر نزدیک است؛ الان نمی‌توانی بخوابی');return;}
-}
-dayTime=0; isDay=true; updateDayNight(0);
-var healed=Math.min(player.maxHp,player.hp+35)-player.hp; player.hp+=healed;
-toast('صبح شد! +'+Math.round(healed)+' سلامتی');
-SFX.buy(); updateHUD();
+for(var j=0;j<zombies.length;j++){if(!zombies[j].dead&&dist2D(player.x,player.z,zombies[j].x,zombies[j].z)<14){toast('زامبی نزدیک است؛ نمی‌توانی بخوابی');return;}}
+dayTime=DAY_DURATION*0.25;isDay=true;updateDayNight(0);
+var healed=Math.min(player.maxHp,player.hp+35)-player.hp;player.hp+=healed;
+toast('صبح شد! +'+Math.round(healed)+' سلامتی');SFX.buy();updateHUD();
 }
 
 function breakDoor(door){
 if(!door || door.broken) return;
-door.broken = true; door.open = true; door.locked = false;
+door.broken = true; door.locked = false;
 if(door.collider) door.collider.disabled = true;
 showBanner('DOOR BROKEN', '#ef4444', '');
 SFX.boom();
@@ -1982,7 +1948,6 @@ var z = zombies[i]; if(z.dead) continue;
 var d = dist2D(player.x, player.z, z.x, z.z);
 if(d < nd){ nd = d; nearest = z; }
 }
-// Face the direction of travel while moving; keep auto-aim only while standing still or firing.
 if(ml > 0.01 && !firing) player.angle = Math.atan2(mx, mz);
 else if(nearest) player.angle = Math.atan2(nearest.x - player.x, nearest.z - player.z);
 
@@ -2035,11 +2000,11 @@ df = t < 0.25 ? t * 4 : (t > 0.75 ? (1 - t) * 4 : 1);
 isDay = false; df = 0;
 }
 dayFactor = df;
-if(sun) sun.intensity = 0.15 + df * 1.2;
-if(hemi) hemi.intensity = 0.10 + df * 0.30;
+if(sun) sun.intensity = 0.12 + df * 1.55;
+if(hemi) hemi.intensity = 0.22 + df * 0.72;
 if(moonLight) moonLight.intensity = 0.35 * (1 - df * 0.7);
-if(scene && scene.fog) scene.fog.color.setHex(df > 0.5 ? 0x223344 : 0x04050a);
-if(scene && scene.background) scene.background.setHex(df > 0.5 ? 0x1a2a44 : 0x0a0a14);
+if(scene && scene.fog) scene.fog.color.setHex(df > 0.5 ? 0x9bc9e8 : 0x17243a);
+if(scene && scene.background) scene.background.setHex(df > 0.5 ? 0x83bce8 : 0x101a2b);
 if(stars) stars.material.opacity = (1 - df) * 0.9;
 if(moonGroup) moonGroup.visible = df < 0.5;
 if(playerParts && playerParts.beam){
@@ -2184,7 +2149,7 @@ el.innerHTML = '<div><div>' + it.name + '</div><small>' + it.desc + '</small></d
 function startGame(){
 if(!scene || !player) return;
 wave = 1; kills = 0; spawnTimer = 2; waveClearT = 0;
-dayTime = 0; dayFactor = 1; isDay = true;
+dayTime = DAY_DURATION * 0.25; dayFactor = 1; isDay = true;
 comboCount = 0; comboT = 0;
 shakeT = 0;
 gameStartTime = Date.now();
@@ -2279,6 +2244,8 @@ keys[k] = true;
 if(phase === 'playing' && player){
 if(k === 'r') startReload();
 if(k === 'q') swapWeapon();
+if(k === 'e') performContextAction();
+if(k === 'f') sleepAtBed();
 if(k === ' '){ e.preventDefault(); firing = true; }
 if(k === 'shift' && player.dashCd <= 0){ player.dashT = 0.3; player.dashCd = 2; }
 }
@@ -2304,24 +2271,34 @@ var joyKnob = $('joyKnob');
 if(joyBase && joyKnob){
 joyBase.addEventListener('touchstart', function(e){
 e.preventDefault();
-var t = e.touches[0], r = joyBase.getBoundingClientRect();
+var t = e.changedTouches[0], r = joyBase.getBoundingClientRect();
 joyBaseCX = r.left + r.width / 2;
 joyBaseCY = r.top + r.height / 2;
+joyTouchId = t.identifier;
 joyActive = true;
 updateJoy(t.clientX, t.clientY);
 }, { passive:false });
 }
 document.addEventListener('touchmove', function(e){
 if(!joyActive) return;
+var t = null;
+for(var i=0;i<e.touches.length;i++){ if(e.touches[i].identifier === joyTouchId){ t=e.touches[i]; break; } }
+if(!t) return;
 e.preventDefault();
-updateJoy(e.touches[0].clientX, e.touches[0].clientY);
+updateJoy(t.clientX, t.clientY);
 }, { passive:false });
-document.addEventListener('touchend', function(e){
-if(joyActive && e.touches.length === 0){
-joyActive = false; joyX = 0; joyY = 0;
-if(joyKnob) joyKnob.style.opacity = '0';
+function releaseJoyTouch(e){
+if(joyTouchId === null) return;
+for(var i=0;i<e.changedTouches.length;i++){
+if(e.changedTouches[i].identifier === joyTouchId){
+joyActive=false; joyTouchId=null; joyX=0; joyY=0;
+if(joyKnob) joyKnob.style.opacity='0';
+break;
 }
-});
+}
+}
+document.addEventListener('touchend', releaseJoyTouch);
+document.addEventListener('touchcancel', releaseJoyTouch);
 
 function updateJoy(cx, cy){
 var dx = cx - joyBaseCX, dy = cy - joyBaseCY;
@@ -2347,10 +2324,8 @@ fireBtn.addEventListener('touchcancel', function(){ firing = false; });
 }
 var dashBtn = $('btnDash');
 if(dashBtn) dashBtn.addEventListener('touchstart', function(e){ e.preventDefault(); if(player && player.dashCd <= 0){ player.dashT = 0.3; player.dashCd = 2; } }, { passive:false });
-var actionBtn = $('btnAction');
-if(actionBtn) actionBtn.addEventListener('click', function(e){ e.preventDefault(); performContextAction(); });
-var sleepBtn = $('btnSleep');
-if(sleepBtn) sleepBtn.addEventListener('click', function(e){ e.preventDefault(); sleepAtBed(); });
+var actionBtn=$('btnAction'); if(actionBtn) actionBtn.addEventListener('click',function(e){e.preventDefault();performContextAction();});
+var sleepBtn=$('btnSleep'); if(sleepBtn) sleepBtn.addEventListener('click',function(e){e.preventDefault();sleepAtBed();});
 var shopBtn = $('topShopBtn');
 if(shopBtn) shopBtn.addEventListener('click', openShop);
 }
@@ -2481,4 +2456,4 @@ r.readAsDataURL(file);
 });
 </script>
 </body>
- </html>
+                                                                                                                                         </html>
