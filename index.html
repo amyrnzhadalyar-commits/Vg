@@ -46,8 +46,6 @@ button:disabled{opacity:.35;cursor:not-allowed}
 #todTxt{position:absolute;left:10px;top:70px;font-size:11px;font-weight:800;color:#fbbf24;text-shadow:0 2px 4px #000}
 #timeTxt{position:absolute;left:10px;top:86px;font-size:8px;color:#e2e8f0;font-weight:700;text-shadow:0 2px 4px #000}
 #camModeTxt{position:absolute;left:10px;top:100px;font-size:9px;font-weight:900;color:#38bdf8;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:5px;text-shadow:0 2px 4px #000}
-#rotHint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:40px;color:rgba(56,189,248,.7);font-weight:900;pointer-events:none;opacity:0;transition:opacity .2s;z-index:11}
-#rotHint.show{opacity:1}
 #coinTxt{position:absolute;right:10px;top:10px;font-size:13px;font-weight:900;color:#facc15;text-shadow:0 2px 4px #000}
 #topShopBtn{position:absolute;right:10px;top:32px;pointer-events:auto;background:rgba(0,0,0,.78);border:1px solid rgba(255,210,77,.55);color:#ffd24d;padding:4px 8px;border-radius:6px;font-size:9px;font-weight:900;cursor:pointer;width:auto;line-height:1}
 #packBtn{position:absolute;right:10px;top:58px;pointer-events:auto;background:rgba(0,0,0,.78);border:1px solid rgba(168,85,247,.55);color:#c084fc;padding:4px 8px;border-radius:6px;font-size:9px;font-weight:900;cursor:pointer;width:auto;line-height:1}
@@ -74,10 +72,10 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .bSub{font-size:11px;color:#cbd5e1;margin-top:3px}
 #touch{display:none;position:fixed;inset:0;z-index:12;pointer-events:none}
 body.has-touch #touch{display:block}
-#joyBase{position:fixed;left:18px;bottom:22px;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);pointer-events:auto}
-#joyKnob{position:fixed;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.65);pointer-events:none;opacity:0}
-.tbtn{position:fixed;pointer-events:auto;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(0,0,0,.55);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:10px;width:auto;font-family:inherit;padding:0;line-height:1}
-#btnDoor{left:34px;bottom:124px;width:60px;height:60px;font-size:24px;opacity:.45;transition:all .15s;background:rgba(100,116,139,.35);border:2px solid rgba(100,116,139,.6)}
+#joyBase{position:fixed;left:18px;bottom:22px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);pointer-events:auto;touch-action:none}
+#joyKnob{position:fixed;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.65);pointer-events:none;opacity:0;touch-action:none}
+.tbtn{position:fixed;pointer-events:auto;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(0,0,0,.55);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:10px;width:auto;font-family:inherit;padding:0;line-height:1;touch-action:none}
+#btnDoor{left:34px;bottom:138px;width:60px;height:60px;font-size:24px;opacity:.45;transition:all .15s;background:rgba(100,116,139,.35);border:2px solid rgba(100,116,139,.6)}
 #btnDoor:active{transform:scale(.92)}
 #btnFire{right:16px;bottom:22px;width:68px;height:68px;font-size:11px;background:rgba(220,38,38,.85)}
 #btnReload{right:90px;bottom:26px;width:44px;height:44px;background:rgba(37,99,235,.85);font-size:8px}
@@ -121,7 +119,7 @@ body.has-touch #touch{display:block}
 <div id="menu">
 <div class="card">
 <h1>DEAD ZONE</h1>
-<div class="sub">v10 — چرخش ۳۶۰° · ۴ حالت دید · ماشین · اجاق · گربه</div>
+<div class="sub">v10 — GTA V controls</div>
 <div id="authSection">
   <div class="row"><button id="quickPlayBtn" class="byellow" style="font-size:15px;padding:14px">▶ بازی سریع (تک‌نفره)</button></div>
   <div style="text-align:center;color:#64748b;font-size:10px;margin:8px 0">— یا با حساب کاربری —</div>
@@ -167,7 +165,6 @@ body.has-touch #touch{display:block}
   <div id="todTxt">☀️</div>
   <div id="timeTxt">DAY 08:00</div>
   <div id="camModeTxt">📷 3RD</div>
-  <div id="rotHint">↻</div>
   <div id="coinTxt">$0</div>
   <button id="topShopBtn">🛒 SHOP</button>
   <button id="packBtn">🎒 BAG</button>
@@ -344,13 +341,12 @@ var zombies=[], coins=[], foodItems=[], dmgNumbers=[], fireflies=[];
 var tracersPool=[], bloodPool=[];
 var projectiles=[], explosions=[], fireZones=[];
 var keys={};
-var joyActive=false, joyX=0, joyY=0, joyBaseCX=0, joyBaseCY=0, joyMaxR=45;
-var camMode = 1; // 0=top, 1=3rd, 2=iso, 3=1st
-var manualRotateUntil = 0;
-var rotDrag = { active:false, startX:0, startAngle:0 };
+var joyActive=false, joyX=0, joyY=0, joyBaseCX=0, joyBaseCY=0, joyMaxR=42;
+var camMode = 1;
+var camYaw = 0;
+var rotDrag = { active:false, startX:0, startYaw:0 };
 var joyTouchId = null;
 var rotTouchId = null;
-var rotHintT = 0;
 
 // ===================== ACCOUNT =====================
 var Account = {
@@ -452,11 +448,7 @@ var SFX = {
   door: function(){ this.tone('sine',380,620,0.18,0.11); },
   pickup: function(){ this.tone('sine',600,900,0.1,0.09); },
   carEnter: function(){ this.tone('sine',300,500,0.15,0.12); },
-  carExit: function(){ this.tone('sine',500,300,0.15,0.12); },
-  meow: function(){
-    this.tone('sine',700,900,0.15,0.08);
-    setTimeout(function(){ SFX.tone('sine',900,700,0.15,0.08); }, 150);
-  }
+  carExit: function(){ this.tone('sine',500,300,0.15,0.12); }
 };
 
 // ===================== VOICE =====================
@@ -773,13 +765,9 @@ function addPlayerCoins(amount){
 // ===================== THREE INIT =====================
 function initThree(){
   if(!window.THREE) throw new Error('THREE not loaded');
-
   if(renderer){
-    try {
-      while(scene.children.length > 0) scene.remove(scene.children[0]);
-    } catch(e){}
+    try { while(scene.children.length > 0) scene.remove(scene.children[0]); } catch(e){}
   }
-
   colliders.length = 0; houses.length = 0; cars.length = 0; houseCats.length = 0;
   zombies.length = 0; coins.length = 0; foodItems.length = 0; fireflies.length = 0;
   tracersPool.length = 0; bloodPool.length = 0; dmgNumbers.length = 0;
@@ -824,18 +812,9 @@ function initThree(){
   moonLight = new THREE.DirectionalLight(0x9ab4ff, 0.35);
   moonLight.position.set(-200, 200, -260); scene.add(moonLight);
 
-  buildSkyDome();
-  buildSunAndMoon();
-  buildClouds();
-  buildArena();
-  buildAllHouses();
-  buildShop();
-  buildNature();
-  buildLake();
-  buildStars();
-  buildFireflies();
-  initPools();
-  initDmgPool();
+  buildSkyDome(); buildSunAndMoon(); buildClouds();
+  buildArena(); buildAllHouses(); buildShop(); buildNature(); buildLake();
+  buildStars(); buildFireflies(); initPools(); initDmgPool();
 
   setTimeout(onResize, 100);
 }
@@ -852,8 +831,7 @@ window.addEventListener('resize', onResize);
 
 // ===================== SKY / SUN / CLOUDS =====================
 function buildSkyDome(){
-  var c = document.createElement('canvas');
-  c.width = 32; c.height = 256;
+  var c = document.createElement('canvas'); c.width = 32; c.height = 256;
   var ctx = c.getContext('2d');
   var grad = ctx.createLinearGradient(0, 0, 0, 256);
   grad.addColorStop(0.0, '#1c6fd4');
@@ -861,48 +839,31 @@ function buildSkyDome(){
   grad.addColorStop(0.7, '#a8dbff');
   grad.addColorStop(0.88, '#e5f5ff');
   grad.addColorStop(1.0, '#fff8e8');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 32, 256);
-  var tex = new THREE.CanvasTexture(c);
-  tex.encoding = THREE.sRGBEncoding;
-
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, 32, 256);
+  var tex = new THREE.CanvasTexture(c); tex.encoding = THREE.sRGBEncoding;
   var geo = new THREE.SphereGeometry(1000, 24, 16);
   var mat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false, depthWrite: false });
-  skyDome = new THREE.Mesh(geo, mat);
-  scene.add(skyDome);
+  skyDome = new THREE.Mesh(geo, mat); scene.add(skyDome);
 }
 
 function buildSunAndMoon(){
   sunGroup = new THREE.Group();
-  var sunBall = new THREE.Mesh(
-    new THREE.SphereGeometry(40, 20, 14),
-    new THREE.MeshBasicMaterial({ color: 0xfff3a0, fog: false })
-  );
-  sunBall.position.set(150, 120, -300);
-  sunGroup.add(sunBall);
-  var glow = new THREE.Mesh(
-    new THREE.SphereGeometry(65, 20, 14),
-    new THREE.MeshBasicMaterial({ color: 0xffe066, transparent: true, opacity: 0.35, fog: false })
-  );
-  glow.position.copy(sunBall.position);
-  sunGroup.add(glow);
-  var glow2 = new THREE.Mesh(
-    new THREE.SphereGeometry(100, 20, 14),
-    new THREE.MeshBasicMaterial({ color: 0xffcc33, transparent: true, opacity: 0.15, fog: false })
-  );
-  glow2.position.copy(sunBall.position);
-  sunGroup.add(glow2);
+  var sunBall = new THREE.Mesh(new THREE.SphereGeometry(40, 20, 14),
+    new THREE.MeshBasicMaterial({ color: 0xfff3a0, fog: false }));
+  sunBall.position.set(150, 120, -300); sunGroup.add(sunBall);
+  var glow = new THREE.Mesh(new THREE.SphereGeometry(65, 20, 14),
+    new THREE.MeshBasicMaterial({ color: 0xffe066, transparent: true, opacity: 0.35, fog: false }));
+  glow.position.copy(sunBall.position); sunGroup.add(glow);
+  var glow2 = new THREE.Mesh(new THREE.SphereGeometry(100, 20, 14),
+    new THREE.MeshBasicMaterial({ color: 0xffcc33, transparent: true, opacity: 0.15, fog: false }));
+  glow2.position.copy(sunBall.position); sunGroup.add(glow2);
   scene.add(sunGroup);
 
   moonGroup = new THREE.Group();
-  var moon = new THREE.Mesh(
-    new THREE.SphereGeometry(28, 16, 12),
-    new THREE.MeshBasicMaterial({ color: 0xe8e4cc, fog: false })
-  );
-  moon.position.set(-200, 180, -300);
-  moonGroup.add(moon);
-  moonGroup.visible = false;
-  scene.add(moonGroup);
+  var moon = new THREE.Mesh(new THREE.SphereGeometry(28, 16, 12),
+    new THREE.MeshBasicMaterial({ color: 0xe8e4cc, fog: false }));
+  moon.position.set(-200, 180, -300); moonGroup.add(moon);
+  moonGroup.visible = false; scene.add(moonGroup);
 }
 
 function buildClouds(){
@@ -913,16 +874,11 @@ function buildClouds(){
       var s = 4 + Math.random() * 5;
       var puff = new THREE.Mesh(new THREE.SphereGeometry(s, 8, 6), cloudMat);
       puff.position.set((j - 1.5) * 5 + Math.random() * 3, Math.random() * 2, Math.random() * 3 - 1.5);
-      puff.scale.y = 0.6;
-      cg.add(puff);
+      puff.scale.y = 0.6; cg.add(puff);
     }
-    cg.position.set(
-      (Math.random() - 0.5) * 600,
-      90 + Math.random() * 60,
-      (Math.random() - 0.5) * 600 - 100
-    );
+    cg.position.set((Math.random() - 0.5) * 600, 90 + Math.random() * 60, (Math.random() - 0.5) * 600 - 100);
     scene.add(cg);
-    clouds.push({ group: cg, speed: 0.5 + Math.random() * 0.8, baseX: cg.position.x });
+    clouds.push({ group: cg, speed: 0.5 + Math.random() * 0.8 });
   }
 }
 
@@ -934,12 +890,6 @@ function makeWoodTexture(){
   for(var i = 0; i < 128; i++){
     x.fillStyle = 'rgba(0,0,0,' + (0.05 + Math.random()*0.12) + ')';
     x.fillRect(0, i*4, 512, 2);
-  }
-  for(var g = 0; g < 30; g++){
-    x.fillStyle = 'rgba(160,110,50,0.15)';
-    x.beginPath();
-    x.arc(Math.random()*512, Math.random()*512, 5 + Math.random()*20, 0, Math.PI*2);
-    x.fill();
   }
   var t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3,3);
@@ -955,12 +905,6 @@ function makeGroundTexture(){
     var b = 35 + (Math.random()*45|0);
     x.fillStyle = 'rgb('+r+','+g+','+b+')';
     x.fillRect(Math.random()*1024, Math.random()*1024, 1+Math.random()*3, 1+Math.random()*3);
-  }
-  for(var p = 0; p < 80; p++){
-    x.fillStyle = 'rgba(140,210,90,0.08)';
-    x.beginPath();
-    x.arc(Math.random()*1024, Math.random()*1024, 30+Math.random()*80, 0, Math.PI*2);
-    x.fill();
   }
   var t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(45,45);
@@ -1011,8 +955,7 @@ function buildArena(){
     var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat);
     m.position.set(Math.cos(a)*r, h/2, Math.sin(a)*r);
     m.rotation.y = Math.random()*Math.PI;
-    m.castShadow = !isMobile; m.receiveShadow = !isMobile;
-    scene.add(m);
+    m.castShadow = !isMobile; m.receiveShadow = !isMobile; scene.add(m);
   }
 
   var crateMat = new THREE.MeshStandardMaterial({ color: 0x8a6030, roughness: 0.9 });
@@ -1033,21 +976,18 @@ function buildArena(){
       var s = 2.2 + Math.random()*1.2;
       var m = new THREE.Mesh(new THREE.BoxGeometry(s, s, s), crateMat);
       m.position.set(px, s/2, pz); m.rotation.y = Math.random()*Math.PI;
-      m.castShadow = !isMobile; m.receiveShadow = !isMobile;
-      scene.add(m);
+      m.castShadow = !isMobile; m.receiveShadow = !isMobile; scene.add(m);
       colliders.push({ x:px, z:pz, r:s*0.65 });
     } else if(kind < 0.65){
       var mb = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 2.2, 12), barrelMat);
-      mb.position.set(px, 1.1, pz);
-      mb.castShadow = !isMobile; scene.add(mb);
+      mb.position.set(px, 1.1, pz); mb.castShadow = !isMobile; scene.add(mb);
       colliders.push({ x:px, z:pz, r:1.1 });
     } else {
       var sr = 2 + Math.random()*2.5;
       var mr = new THREE.Mesh(new THREE.DodecahedronGeometry(sr, 0), rockMat);
       mr.position.set(px, sr*0.55, pz);
       mr.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, 0);
-      mr.castShadow = !isMobile; mr.receiveShadow = !isMobile;
-      scene.add(mr);
+      mr.castShadow = !isMobile; mr.receiveShadow = !isMobile; scene.add(mr);
       colliders.push({ x:px, z:pz, r:sr*0.85 });
     }
     placedProps++;
@@ -1067,12 +1007,7 @@ function buildAllHouses(){
 }
 
 function buildYardTreesForHouse(HX, HZ, idx){
-  var offsets = [
-    { dx: -14, dz: 6 },
-    { dx: 5, dz: -12 },
-    { dx: -4, dz: 14 },
-    { dx: 15, dz: -11 }
-  ];
+  var offsets = [{ dx: -14, dz: 6 }, { dx: 5, dz: -12 }, { dx: -4, dz: 14 }, { dx: 15, dz: -11 }];
   for(var i = 0; i < offsets.length; i++){
     var tx = HX + offsets[i].dx + (Math.random()-0.5)*2;
     var tz = HZ + offsets[i].dz + (Math.random()-0.5)*2;
@@ -1089,22 +1024,19 @@ function createTree(tx, tz, scale){
   var leafMat1 = new THREE.MeshStandardMaterial({ color: 0x2f8f2f, roughness: 0.9 });
   var leafMat2 = new THREE.MeshStandardMaterial({ color: 0x3ea83e, roughness: 0.9 });
   var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.75, 4.2, 7), trunkMat);
-  trunk.position.y = 2.1; trunk.castShadow = !isMobile; trunk.receiveShadow = !isMobile;
-  tree.add(trunk);
+  trunk.position.y = 2.1; trunk.castShadow = !isMobile; trunk.receiveShadow = !isMobile; tree.add(trunk);
   var f1 = new THREE.Mesh(new THREE.ConeGeometry(3.2, 4.5, 8), leafMat1);
   f1.position.y = 5.4; f1.castShadow = !isMobile; tree.add(f1);
   var f2 = new THREE.Mesh(new THREE.ConeGeometry(2.6, 3.8, 8), leafMat2);
   f2.position.y = 7.6; f2.castShadow = !isMobile; tree.add(f2);
   var f3 = new THREE.Mesh(new THREE.ConeGeometry(1.9, 3.0, 8), leafMat1);
   f3.position.y = 9.5; f3.castShadow = !isMobile; tree.add(f3);
-  tree.scale.setScalar(scale);
-  tree.position.set(tx, 0, tz);
+  tree.scale.setScalar(scale); tree.position.set(tx, 0, tz);
   scene.add(tree);
   colliders.push({ x:tx, z:tz, r: 1.7 * scale });
   return tree;
 }
 
-// ===================== CAR =====================
 function buildParkingForHouse(HX, HZ, idx){
   var px = HX + 14, pz = HZ;
   var asphaltMat = new THREE.MeshStandardMaterial({ color: 0x555a62, roughness: 0.92 });
@@ -1113,31 +1045,18 @@ function buildParkingForHouse(HX, HZ, idx){
   var lineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
   for(var l = -3; l <= 3; l += 2){
     var ln = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.02, 6.5), lineMat);
-    ln.position.set(px + l, 0.09, pz);
-    scene.add(ln);
+    ln.position.set(px + l, 0.09, pz); scene.add(ln);
   }
-
   var colors = [0xcc3333, 0x3366dd, 0x33aa55, 0x8844cc, 0x2e3440, 0xf59e0b, 0x0891b2, 0xdb2777, 0xf97316, 0x16a34a];
   var carColor = colors[idx % colors.length];
-
   var carGroup = buildNiceCarMesh(carColor);
-  carGroup.position.set(px, 0, pz);
-  carGroup.rotation.y = Math.PI / 2;
-  scene.add(carGroup);
+  carGroup.position.set(px, 0, pz); carGroup.rotation.y = Math.PI / 2; scene.add(carGroup);
 
   var carCollider = { x:px, z:pz, hx:1.15, hz:2.15, car:true };
   colliders.push(carCollider);
 
-  var car = {
-    group: carGroup,
-    x: px, z: pz,
-    angle: 0,
-    baseAngle: Math.PI / 2,
-    speed: 0,
-    maxSpeed: 20,
-    collider: carCollider,
-    id: 'car' + idx
-  };
+  var car = { group: carGroup, x: px, z: pz, angle: 0, baseAngle: Math.PI / 2,
+    speed: 0, maxSpeed: 20, collider: carCollider, id: 'car' + idx };
   cars.push(car);
 
   var label = makeLabelSprite('PARKING', '#fbbf24', 1.7);
@@ -1158,10 +1077,8 @@ function buildNiceCarMesh(color){
 
   var chassis = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.55, 2.0), bodyMat);
   chassis.position.y = 0.65; g.add(chassis);
-
   var cabin = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.7, 1.85), bodyMat);
   cabin.position.set(-0.2, 1.35, 0); g.add(cabin);
-
   var roof = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.12, 1.78), bodyMat);
   roof.position.set(-0.3, 1.7, 0); g.add(roof);
 
@@ -1169,7 +1086,6 @@ function buildNiceCarMesh(color){
   windshield.position.set(1.05, 1.36, 0); windshield.rotation.z = -0.35; g.add(windshield);
   var rearGlass = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.58, 1.75), glassMat);
   rearGlass.position.set(-1.15, 1.36, 0); rearGlass.rotation.z = 0.35; g.add(rearGlass);
-
   var sideGlassL = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.5, 0.05), glassMat);
   sideGlassL.position.set(-0.3, 1.42, 0.94); g.add(sideGlassL);
   var sideGlassR = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.5, 0.05), glassMat);
@@ -1209,8 +1125,6 @@ function buildNiceCarMesh(color){
     var wg = new THREE.Group();
     var tire = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.30, 24), tireMat);
     tire.rotation.z = Math.PI / 2; wg.add(tire);
-    var tireInner = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 0.40, 0.32, 24), tireMat);
-    tireInner.rotation.z = Math.PI / 2; wg.add(tireInner);
     var rimOuter = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.30, 0.32, 20), rimMat);
     rimOuter.rotation.z = Math.PI / 2; wg.add(rimOuter);
     var rimInner = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.34, 16), chromeMat);
@@ -1224,16 +1138,13 @@ function buildNiceCarMesh(color){
     }
     wg.position.set(px, 0.45, pz); g.add(wg);
   }
-  addWheel(1.35, 0.98);
-  addWheel(1.35, -0.98);
-  addWheel(-1.35, 0.98);
-  addWheel(-1.35, -0.98);
+  addWheel(1.35, 0.98); addWheel(1.35, -0.98);
+  addWheel(-1.35, 0.98); addWheel(-1.35, -0.98);
 
   for(var ex = -1; ex <= 1; ex += 2){
     var exhaust = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.2, 10), chromeMat);
     exhaust.rotation.z = Math.PI / 2;
-    exhaust.position.set(-2.25, 0.32, ex * 0.55);
-    g.add(exhaust);
+    exhaust.position.set(-2.25, 0.32, ex * 0.55); g.add(exhaust);
   }
 
   var spoilerPost1 = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.28, 0.09), bodyDarkMat);
@@ -1248,43 +1159,30 @@ function buildNiceCarMesh(color){
   var mirrorR = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.1, 0.12), bodyMat);
   mirrorR.position.set(0.85, 1.18, -1.02); g.add(mirrorR);
 
-  var trimL = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.06, 0.06), chromeMat);
-  trimL.position.set(0, 0.85, 1.02); g.add(trimL);
-  var trimR = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.06, 0.06), chromeMat);
-  trimR.position.set(0, 0.85, -1.02); g.add(trimR);
-
   g.traverse(function(o){ if(o.isMesh){ o.castShadow = !isMobile; o.receiveShadow = !isMobile; } });
   return g;
 }
 
-// ===================== STOVE + CAT =====================
 function createStove(x, z, angle){
   var g = new THREE.Group();
   var bodyMat = new THREE.MeshStandardMaterial({ color: 0x2a2a30, metalness: 0.7, roughness: 0.4 });
   var topMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, metalness: 0.85, roughness: 0.25 });
   var burnerMat = new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.9, roughness: 0.2 });
-  var knobMat = new THREE.MeshStandardMaterial({ color: 0xcccccc, metalness: 0.85, roughness: 0.3 });
   var glowMat = new THREE.MeshBasicMaterial({ color: 0xff5522, transparent: true, opacity: 0.8 });
   var chromeMat = new THREE.MeshStandardMaterial({ color: 0xd8d8e0, metalness: 0.95, roughness: 0.15 });
+  var knobMat = new THREE.MeshStandardMaterial({ color: 0xcccccc, metalness: 0.85, roughness: 0.3 });
 
   var body = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.5, 0.9), bodyMat);
   body.position.y = 0.75; g.add(body);
   var top = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.06, 0.9), topMat);
   top.position.y = 1.53; g.add(top);
 
-  var burnerPos = [[-0.32, 0.22], [0.32, 0.22], [-0.32, -0.22], [0.32, -0.22]];
-  var burnerGeo = new THREE.CylinderGeometry(0.15, 0.15, 0.04, 16);
-  var glowGeo = new THREE.CylinderGeometry(0.12, 0.12, 0.02, 16);
-  for(var i = 0; i < burnerPos.length; i++){
-    var bx = burnerPos[i][0], bz = burnerPos[i][1];
-    var burner = new THREE.Mesh(burnerGeo, burnerMat);
-    burner.position.set(bx, 1.57, bz); g.add(burner);
-    var glow = new THREE.Mesh(glowGeo, glowMat);
-    glow.position.set(bx, 1.585, bz); g.add(glow);
-    var grate1 = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.02, 0.03), topMat);
-    grate1.position.set(bx, 1.60, bz); g.add(grate1);
-    var grate2 = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.02, 0.30), topMat);
-    grate2.position.set(bx, 1.60, bz); g.add(grate2);
+  var bp = [[-0.32, 0.22], [0.32, 0.22], [-0.32, -0.22], [0.32, -0.22]];
+  var bGeo = new THREE.CylinderGeometry(0.15, 0.15, 0.04, 16);
+  var gGeo = new THREE.CylinderGeometry(0.12, 0.12, 0.02, 16);
+  for(var i = 0; i < bp.length; i++){
+    var burner = new THREE.Mesh(bGeo, burnerMat); burner.position.set(bp[i][0], 1.57, bp[i][1]); g.add(burner);
+    var glow = new THREE.Mesh(gGeo, glowMat); glow.position.set(bp[i][0], 1.585, bp[i][1]); g.add(glow);
   }
 
   var knobGeo = new THREE.CylinderGeometry(0.06, 0.06, 0.08, 10);
@@ -1292,8 +1190,6 @@ function createStove(x, z, angle){
     var knob = new THREE.Mesh(knobGeo, knobMat);
     knob.rotation.x = Math.PI / 2;
     knob.position.set(-0.42 + k * 0.28, 1.05, 0.48); g.add(knob);
-    var ind = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.06, 0.01), new THREE.MeshBasicMaterial({ color: 0xff3333 }));
-    ind.position.set(-0.42 + k * 0.28, 1.05, 0.53); g.add(ind);
   }
 
   var ovenDoor = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.7, 0.05), topMat);
@@ -1305,15 +1201,7 @@ function createStove(x, z, angle){
   handle.rotation.z = Math.PI / 2;
   handle.position.set(0, 0.98, 0.55); g.add(handle);
 
-  var backPanel = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.25, 0.1), bodyMat);
-  backPanel.position.set(0, 1.75, -0.4); g.add(backPanel);
-  var clock = new THREE.Mesh(new THREE.CircleGeometry(0.08, 12), new THREE.MeshBasicMaterial({ color: 0x000000 }));
-  clock.rotation.x = -Math.PI / 2; clock.position.set(0, 1.88, -0.35); g.add(clock);
-  var clockFace = new THREE.Mesh(new THREE.CircleGeometry(0.06, 12), new THREE.MeshBasicMaterial({ color: 0x00ff88 }));
-  clockFace.rotation.x = -Math.PI / 2; clockFace.position.set(0, 1.885, -0.35); g.add(clockFace);
-
-  g.position.set(x, 0, z);
-  g.rotation.y = angle || 0;
+  g.position.set(x, 0, z); g.rotation.y = angle || 0;
   g.traverse(function(o){ if(o.isMesh){ o.castShadow = !isMobile; o.receiveShadow = !isMobile; } });
   scene.add(g);
   return g;
@@ -1326,28 +1214,17 @@ function createCat(x, z, angle, furColor){
   var eyeMat = new THREE.MeshBasicMaterial({ color: 0x22ff22 });
   var pupilMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
   var noseMat = new THREE.MeshStandardMaterial({ color: 0xff88aa, roughness: 0.5 });
-  var whiskMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
 
   var body = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 12), furMat);
-  body.scale.set(1.0, 0.9, 1.45); body.position.y = 0.35;
-  body.castShadow = !isMobile; g.add(body);
-
-  var belly = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), furLightMat);
-  belly.scale.set(0.9, 0.7, 1.2); belly.position.set(0, 0.22, 0.05); g.add(belly);
-
+  body.scale.set(1.0, 0.9, 1.45); body.position.y = 0.35; body.castShadow = !isMobile; g.add(body);
   var head = new THREE.Mesh(new THREE.SphereGeometry(0.20, 14, 12), furMat);
   head.position.set(0, 0.58, 0.32); head.castShadow = !isMobile; g.add(head);
-
   var muzzle = new THREE.Mesh(new THREE.SphereGeometry(0.10, 10, 8), furLightMat);
   muzzle.position.set(0, 0.52, 0.48); muzzle.scale.z = 0.7; g.add(muzzle);
 
   var earGeo = new THREE.ConeGeometry(0.09, 0.18, 4);
   var earL = new THREE.Mesh(earGeo, furMat); earL.position.set(0.12, 0.75, 0.28); earL.rotation.x = -0.25; g.add(earL);
   var earR = new THREE.Mesh(earGeo, furMat); earR.position.set(-0.12, 0.75, 0.28); earR.rotation.x = -0.25; g.add(earR);
-  var earInnerL = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.10, 4), new THREE.MeshStandardMaterial({ color: 0xffaaaa, roughness: 0.8 }));
-  earInnerL.position.set(0.12, 0.76, 0.30); earInnerL.rotation.x = -0.25; g.add(earInnerL);
-  var earInnerR = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.10, 4), new THREE.MeshStandardMaterial({ color: 0xffaaaa, roughness: 0.8 }));
-  earInnerR.position.set(-0.12, 0.76, 0.30); earInnerR.rotation.x = -0.25; g.add(earInnerR);
 
   var eyeGeo = new THREE.SphereGeometry(0.045, 8, 6);
   var eyeL = new THREE.Mesh(eyeGeo, eyeMat); eyeL.position.set(0.075, 0.62, 0.48); g.add(eyeL);
@@ -1364,33 +1241,17 @@ function createCat(x, z, angle, furColor){
   var legFR = new THREE.Mesh(legGeo, furMat); legFR.position.set(-0.13, 0.14, 0.22); g.add(legFR);
   var legBL = new THREE.Mesh(legGeo, furMat); legBL.position.set(0.13, 0.14, -0.20); g.add(legBL);
   var legBR = new THREE.Mesh(legGeo, furMat); legBR.position.set(-0.13, 0.14, -0.20); g.add(legBR);
-  var pawGeo = new THREE.SphereGeometry(0.06, 8, 6);
-  var pawFL = new THREE.Mesh(pawGeo, furLightMat); pawFL.position.set(0.13, 0.03, 0.22); g.add(pawFL);
-  var pawFR = new THREE.Mesh(pawGeo, furLightMat); pawFR.position.set(-0.13, 0.03, 0.22); g.add(pawFR);
-  var pawBL = new THREE.Mesh(pawGeo, furLightMat); pawBL.position.set(0.13, 0.03, -0.20); g.add(pawBL);
-  var pawBR = new THREE.Mesh(pawGeo, furLightMat); pawBR.position.set(-0.13, 0.03, -0.20); g.add(pawBR);
 
   var tailGroup = new THREE.Group();
   var tail1 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.045, 0.28, 8), furMat);
   tail1.position.y = 0.14; tail1.rotation.x = -0.5; tailGroup.add(tail1);
   var tail2 = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.035, 0.24, 8), furMat);
   tail2.position.set(0, 0.40, -0.16); tail2.rotation.x = -1.2; tailGroup.add(tail2);
-  var tail3 = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.02, 0.18, 8), furMat);
-  tail3.position.set(0, 0.62, -0.28); tail3.rotation.x = -1.5; tailGroup.add(tail3);
   tailGroup.position.set(0, 0.42, -0.30); g.add(tailGroup);
 
-  for(var w = 0; w < 3; w++){
-    var wl = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.004, 0.004), whiskMat);
-    wl.position.set(0.13, 0.55 + (w - 1) * 0.025, 0.50); wl.rotation.z = (w - 1) * 0.25; g.add(wl);
-    var wr = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.004, 0.004), whiskMat);
-    wr.position.set(-0.13, 0.55 + (w - 1) * 0.025, 0.50); wr.rotation.z = -(w - 1) * 0.25; g.add(wr);
-  }
-
-  g.position.set(x, 0, z);
-  g.rotation.y = angle || 0;
+  g.position.set(x, 0, z); g.rotation.y = angle || 0;
   g.traverse(function(o){ if(o.isMesh){ o.castShadow = !isMobile; o.receiveShadow = !isMobile; } });
   scene.add(g);
-
   return { group: g, tail: tailGroup };
 }
 
@@ -1410,9 +1271,7 @@ function buildFarmForHouse(HX, HZ, idx){
       s.position.set((Math.random()-0.5)*0.6, 0.42, (Math.random()-0.5)*0.6);
       sprout.add(s);
     }
-    var carrot = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.22, 6), carrotMat);
-    carrot.position.set(0, 0.22, 0); carrot.rotation.x = Math.PI;
-    sprout.add(carrot); sprout.position.set(px, 0.15, pz); scene.add(sprout);
+    sprout.position.set(px, 0.15, pz); scene.add(sprout);
   }
   var label = makeLabelSprite('FARM', '#22c55e', 1.8);
   label.position.set(HX - 7, 2.6, HZ - 8); scene.add(label);
@@ -1452,13 +1311,9 @@ function buildHouseAt(HX, HZ, idx){
   fBody.position.y = 0.95; fridge.add(fBody);
   fridge.position.set(3.4, 0, -3.6); g.add(fridge);
 
-  // STOVE (SE corner of house)
   createStove(HX + 3.4, HZ + 3.4, Math.PI);
-
-  // CAT (SW corner of house)
   var catFurColors = [0xd48844, 0x808080, 0x1a1a1a, 0xffffff, 0xc06a30];
-  var catColor = catFurColors[idx % catFurColors.length];
-  var cat = createCat(HX - 2.2, HZ + 2.2, Math.random() * Math.PI * 2, catColor);
+  var cat = createCat(HX - 2.2, HZ + 2.2, Math.random() * Math.PI * 2, catFurColors[idx % catFurColors.length]);
   houseCats.push(cat);
 
   var houseLabel = makeLabelSprite('H' + (idx + 1), '#ffd24d', 2.2);
@@ -1480,8 +1335,7 @@ function buildHouseAt(HX, HZ, idx){
   doorGroup.position.set(HX - 1.5, 0, HZ - half);
   var doorMat = new THREE.MeshStandardMaterial({ color: 0x9a6530, roughness: 0.85 });
   var panel = new THREE.Mesh(new THREE.BoxGeometry(3.0, 2.45, 0.14), doorMat);
-  panel.position.set(1.5, 1.225, 0);
-  panel.castShadow = !isMobile;
+  panel.position.set(1.5, 1.225, 0); panel.castShadow = !isMobile;
   doorGroup.add(panel);
   scene.add(doorGroup);
   var doorCollider = { x:HX, z:HZ - half, hx:1.5, hz:0.3, door:true, disabled:false };
@@ -1491,7 +1345,6 @@ function buildHouseAt(HX, HZ, idx){
   houses.push({ x:HX, z:HZ, hw:half, group:g, door:door, bed:bed, fridge:fridge });
 }
 
-// ===================== SHOP =====================
 function buildShop(){
   var SX = SHOP.x, SZ = SHOP.z, W = SHOP.w, D = SHOP.d, H = 4;
   var halfW = W / 2, halfD = D / 2;
@@ -1499,10 +1352,8 @@ function buildShop(){
 
   var plaza = new THREE.Mesh(new THREE.CircleGeometry(16, 28),
     new THREE.MeshStandardMaterial({ color: 0xb8a888, roughness: 0.95 }));
-  plaza.rotation.x = -Math.PI / 2;
-  plaza.position.set(SX, 0.02, SZ + 4);
-  plaza.receiveShadow = !isMobile;
-  scene.add(plaza);
+  plaza.rotation.x = -Math.PI / 2; plaza.position.set(SX, 0.02, SZ + 4);
+  plaza.receiveShadow = !isMobile; scene.add(plaza);
 
   var floor = new THREE.Mesh(new THREE.BoxGeometry(W, 0.15, D),
     new THREE.MeshStandardMaterial({ color: 0x9a7040, roughness: 0.9 }));
@@ -1524,12 +1375,9 @@ function buildShop(){
   var sign = makeLabelSprite('SHOP', '#ffe066', 6.5);
   sign.position.set(0, H + 1.6, 0); g.add(sign);
 
-  var counterMat = new THREE.MeshStandardMaterial({ color: 0xa06b35, roughness: 0.85 });
-  var counter = new THREE.Mesh(new THREE.BoxGeometry(8, 1.0, 0.7), counterMat);
+  var counter = new THREE.Mesh(new THREE.BoxGeometry(8, 1.0, 0.7),
+    new THREE.MeshStandardMaterial({ color: 0xa06b35, roughness: 0.85 }));
   counter.position.set(0, 0.5, -halfD + 1.6); g.add(counter);
-  var counterTop = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.1, 0.85),
-    new THREE.MeshStandardMaterial({ color: 0xc89050, roughness: 0.7 }));
-  counterTop.position.set(0, 1.05, -halfD + 1.6); g.add(counterTop);
 
   var keeper = new THREE.Group();
   var kBody = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.45, 1.25, 10),
@@ -1541,112 +1389,12 @@ function buildShop(){
   var kHat = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.14, 12),
     new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.9 }));
   kHat.position.y = 1.78; keeper.add(kHat);
-  var eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 5), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-  eyeL.position.set(-0.1, 1.53, 0.25); keeper.add(eyeL);
-  var eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 5), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-  eyeR.position.set(0.1, 1.53, 0.25); keeper.add(eyeR);
   keeper.position.set(0, 0, -halfD + 0.9); g.add(keeper);
   var sellerLabel = makeLabelSprite('SELLER', '#4ade80', 1.6);
   sellerLabel.position.set(0, 2.55, -halfD + 0.9); g.add(sellerLabel);
 
-  var shelfMat = new THREE.MeshStandardMaterial({ color: 0xa06b35, roughness: 0.85 });
-  var productColors = [0xe63946, 0x2a9d8f, 0x3a86ff, 0xffbe0b, 0x8338ec, 0xfb5607, 0x06d6a0, 0xf4a261];
-
-  function buildShelfWall(sideX){
-    var shelfX = sideX * (halfW - 0.55);
-    for(var s = 0; s < 3; s++){
-      var shelfY = 1.2 + s * 0.9;
-      var shelf = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.08, 5.5), shelfMat);
-      shelf.position.set(shelfX, shelfY, 0.3); g.add(shelf);
-      for(var i = 0; i < 6; i++){
-        var col = productColors[Math.floor(Math.random()*productColors.length)];
-        var isCan = Math.random() < 0.55;
-        var mesh;
-        if(isCan){
-          mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.26, 8),
-            new THREE.MeshStandardMaterial({ color: col, metalness: 0.55, roughness: 0.35, emissive: col, emissiveIntensity: 0.1 }));
-          mesh.position.set(shelfX, shelfY + 0.17, -2.0 + i * 0.75);
-        } else {
-          mesh = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.28, 0.20),
-            new THREE.MeshStandardMaterial({ color: col, roughness: 0.7, emissive: col, emissiveIntensity: 0.07 }));
-          mesh.position.set(shelfX, shelfY + 0.18, -2.0 + i * 0.75);
-        }
-        mesh.rotation.y = (Math.random() - 0.5) * 0.3;
-        g.add(mesh);
-      }
-    }
-    var rail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 3.2, 5.5), shelfMat);
-    rail.position.set(sideX * (halfW - 0.1), 2.8, 0.3); g.add(rail);
-  }
-  buildShelfWall(-1);
-  buildShelfWall(1);
-
-  var fridgeGroup = new THREE.Group();
-  var fw = 1.6, fh = 2.4, fd = 0.85;
-  var frameMat = new THREE.MeshStandardMaterial({ color: 0x222436, metalness: 0.7, roughness: 0.35 });
-  var glassMat = new THREE.MeshStandardMaterial({
-    color: 0x99ddff, metalness: 0.1, roughness: 0.05, transparent: true, opacity: 0.35,
-    emissive: 0x224466, emissiveIntensity: 0.5 });
-  var innerGlowMat = new THREE.MeshStandardMaterial({ color: 0xaad8ff, emissive: 0x3366aa, emissiveIntensity: 0.9, roughness: 0.4 });
-  var innerPanel = new THREE.Mesh(new THREE.BoxGeometry(fw - 0.15, fh - 0.15, 0.04), innerGlowMat);
-  innerPanel.position.set(0, fh/2, -fd/2 + 0.08); fridgeGroup.add(innerPanel);
-
-  var ft = 0.09;
-  var frameTop = new THREE.Mesh(new THREE.BoxGeometry(fw, ft, fd), frameMat); frameTop.position.set(0, fh - ft/2, 0); fridgeGroup.add(frameTop);
-  var frameBot = new THREE.Mesh(new THREE.BoxGeometry(fw, ft, fd), frameMat); frameBot.position.set(0, ft/2, 0); fridgeGroup.add(frameBot);
-  var frameL = new THREE.Mesh(new THREE.BoxGeometry(ft, fh, fd), frameMat); frameL.position.set(-fw/2 + ft/2, fh/2, 0); fridgeGroup.add(frameL);
-  var frameR = new THREE.Mesh(new THREE.BoxGeometry(ft, fh, fd), frameMat); frameR.position.set(fw/2 - ft/2, fh/2, 0); fridgeGroup.add(frameR);
-  var frameBack = new THREE.Mesh(new THREE.BoxGeometry(fw, fh, ft), frameMat); frameBack.position.set(0, fh/2, -fd/2 + ft/2); fridgeGroup.add(frameBack);
-  var glass = new THREE.Mesh(new THREE.BoxGeometry(fw - ft*2, fh - ft*2, 0.03), glassMat);
-  glass.position.set(0, fh/2, fd/2 - 0.02); fridgeGroup.add(glass); glass.renderOrder = 5;
-  var handle = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.6, 0.06), frameMat);
-  handle.position.set(fw/2 - 0.2, fh/2, fd/2 + 0.06); fridgeGroup.add(handle);
-
-  var fridgeColors = [0xff3355, 0x33ff88, 0x3388ff, 0xffcc33, 0xaa33ff, 0xff7733];
-  for(var s2 = 0; s2 < 3; s2++){
-    var sy = 0.35 + s2 * 0.62;
-    var shelfIn = new THREE.Mesh(new THREE.BoxGeometry(fw - 0.25, 0.03, fd - 0.25),
-      new THREE.MeshStandardMaterial({ color: 0x99ddff, transparent: true, opacity: 0.5 }));
-    shelfIn.position.set(0, sy, 0); fridgeGroup.add(shelfIn);
-    for(var i2 = 0; i2 < 3; i2++){
-      var col2 = fridgeColors[(s2 * 3 + i2) % fridgeColors.length];
-      var bottle = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.34, 8),
-        new THREE.MeshStandardMaterial({ color: col2, roughness: 0.25, metalness: 0.35, emissive: col2, emissiveIntensity: 0.45 }));
-      bottle.position.set(-0.45 + i2 * 0.45, sy + 0.19, 0.05); fridgeGroup.add(bottle);
-      var cap = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.06, 8),
-        new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.8, roughness: 0.3, emissive: 0xffffff, emissiveIntensity: 0.15 }));
-      cap.position.set(-0.45 + i2 * 0.45, sy + 0.39, 0.05); fridgeGroup.add(cap);
-    }
-  }
-  var fridgeInnerLight = new THREE.Mesh(new THREE.BoxGeometry(fw - 0.3, 0.04, 0.04),
-    new THREE.MeshBasicMaterial({ color: 0xcceeff }));
-  fridgeInnerLight.position.set(0, fh - 0.15, fd/2 - 0.08); fridgeGroup.add(fridgeInnerLight);
-
-  var fridgeLabel = makeLabelSprite('FRIDGE', '#38bdf8', 1.4);
-  fridgeLabel.position.set(0, fh + 0.6, 0); fridgeGroup.add(fridgeLabel);
-
-  fridgeGroup.position.set(halfW - 1.1, 0, -halfD + 1.0);
-  g.add(fridgeGroup);
-
-  var shopLight = new THREE.PointLight(0xfff0cc, 2.5, 24); shopLight.position.set(0, 3.6, 0.5); g.add(shopLight);
-
-  var crateMat = new THREE.MeshStandardMaterial({ color: 0x9a6a35, roughness: 0.9 });
-  var produceColors = [0xff4444, 0xffaa22, 0x44cc44, 0xdd44dd];
-  for(var cIdx = 0; cIdx < 4; cIdx++){
-    var cx = -4 + cIdx * 2.6, cz = halfD + 2.2;
-    var crate = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.8, 1.2), crateMat);
-    crate.position.set(cx, 0.4, cz);
-    crate.castShadow = !isMobile; crate.receiveShadow = !isMobile;
-    g.add(crate);
-    for(var pIdx = 0; pIdx < 4; pIdx++){
-      var pcol = produceColors[(cIdx + pIdx) % produceColors.length];
-      var fruit = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 6),
-        new THREE.MeshStandardMaterial({ color: pcol, roughness: 0.6, emissive: pcol, emissiveIntensity: 0.15 }));
-      fruit.position.set(cx - 0.5 + (pIdx % 2) * 0.5, 0.86, cz - 0.25 + Math.floor(pIdx/2) * 0.5);
-      g.add(fruit);
-    }
-    colliders.push({ x:SX + cx, z:SZ + cz, hx:0.9, hz:0.7 });
-  }
+  var shopLight = new THREE.PointLight(0xfff0cc, 2.5, 24);
+  shopLight.position.set(0, 3.6, 0.5); g.add(shopLight);
 
   g.traverse(function(o){ if(o.isMesh){ o.castShadow = !isMobile; o.receiveShadow = !isMobile; } });
   scene.add(g);
@@ -1655,7 +1403,6 @@ function buildShop(){
   colliders.push({ x:SX - halfW, z:SZ, hx:0.15, hz:halfD });
   colliders.push({ x:SX + halfW, z:SZ, hx:0.15, hz:halfD });
   colliders.push({ x:SX, z:SZ - halfD + 1.6, hx:4, hz:0.35 });
-  colliders.push({ x:SX + halfW - 1.1, z:SZ - halfD + 1.0, hx:0.85, hz:0.5 });
 
   for(var li = 0; li < 4; li++){
     var ang = li * Math.PI/2 + Math.PI/4;
@@ -1671,22 +1418,18 @@ function addLamp(x, z){
   var lampHead = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 6),
     new THREE.MeshStandardMaterial({ color: 0xfff2b0, emissive: 0xffcc55, emissiveIntensity: 0.5 }));
   lampHead.position.y = 4.25; g.add(lampHead);
-  g.position.set(x, 0, z);
-  scene.add(g);
+  g.position.set(x, 0, z); scene.add(g);
   colliders.push({ x:x, z:z, r:0.5 });
 }
 
-// ===================== NATURE =====================
 function buildNature(){
   var f = FOREST;
   var treeCount = isMobile ? 30 : 55;
   var placed = 0, tries = 0;
   while(placed < treeCount && tries < 500){
     tries++;
-    var a = Math.random()*Math.PI*2;
-    var r = Math.random() * f.radius;
-    var tx = f.x + Math.cos(a)*r;
-    var tz = f.z + Math.sin(a)*r;
+    var a = Math.random()*Math.PI*2, r = Math.random() * f.radius;
+    var tx = f.x + Math.cos(a)*r, tz = f.z + Math.sin(a)*r;
     if(isPointBlocked(tx, tz, 2.2)) continue;
     createTree(tx, tz, 0.9 + Math.random()*0.4);
     placed++;
@@ -1696,10 +1439,8 @@ function buildNature(){
   placed = 0; tries = 0;
   while(placed < scatterCount && tries < 1500){
     tries++;
-    var a2 = Math.random()*Math.PI*2;
-    var r2 = 25 + Math.random()*290;
-    var tx2 = Math.cos(a2)*r2;
-    var tz2 = Math.sin(a2)*r2;
+    var a2 = Math.random()*Math.PI*2, r2 = 25 + Math.random()*290;
+    var tx2 = Math.cos(a2)*r2, tz2 = Math.sin(a2)*r2;
     if(dist2D(tx2, tz2, FOREST.x, FOREST.z) < FOREST.radius) continue;
     if(dist2D(tx2, tz2, LAKE.x, LAKE.z) < LAKE.r + 5) continue;
     if(Math.abs(tx2 - SHOP.x) < 15 && Math.abs(tz2 - SHOP.z) < 13) continue;
@@ -1728,10 +1469,8 @@ function buildNature(){
     if(isPointBlocked(bx, bz, 1.0)) continue;
     var s = 1.0 + Math.random()*1.1;
     var bush = new THREE.Mesh(new THREE.SphereGeometry(s, 8, 6), mats[Math.floor(Math.random()*mats.length)]);
-    bush.scale.set(1.1, 0.72, 1.1);
-    bush.position.set(bx, s*0.65, bz);
-    bush.castShadow = !isMobile;
-    scene.add(bush);
+    bush.scale.set(1.1, 0.72, 1.1); bush.position.set(bx, s*0.65, bz);
+    bush.castShadow = !isMobile; scene.add(bush);
     placed++;
   }
 
@@ -1750,10 +1489,9 @@ function buildNature(){
     var flower = new THREE.Group();
     var stem = new THREE.Mesh(stemGeo, stemMat); stem.position.y = 0.28; flower.add(stem);
     var head = new THREE.Mesh(headGeo, new THREE.MeshStandardMaterial({
-      color: colors[Math.floor(Math.random()*colors.length)], roughness: 0.6, emissive: 0x331111, emissiveIntensity: 0.2 }));
+      color: colors[Math.floor(Math.random()*colors.length)], roughness: 0.6 }));
     head.position.y = 0.6; flower.add(head);
-    flower.position.set(fx, 0, fz);
-    scene.add(flower);
+    flower.position.set(fx, 0, fz); scene.add(flower);
     placed++;
   }
 
@@ -1766,8 +1504,7 @@ function buildNature(){
   placed = 0; tries = 0;
   while(placed < N && tries < N * 3){
     tries++;
-    var gx = (Math.random() - 0.5) * 600;
-    var gz = (Math.random() - 0.5) * 600;
+    var gx = (Math.random() - 0.5) * 600, gz = (Math.random() - 0.5) * 600;
     if(Math.hypot(gx, gz) > BOUNDS.player) continue;
     if(dist2D(gx, gz, LAKE.x, LAKE.z) < LAKE.r + 1) continue;
     dummy.position.set(gx, 0.52 + Math.random()*0.12, gz);
@@ -1787,11 +1524,9 @@ function buildLake(){
   var sand = new THREE.Mesh(new THREE.CircleGeometry(R + 4, 28),
     new THREE.MeshStandardMaterial({ color: 0xd9c88a, roughness: 0.95 }));
   sand.rotation.x = -Math.PI / 2; sand.position.set(LX, 0.03, LZ);
-  sand.receiveShadow = !isMobile;
-  scene.add(sand);
-  var waterMat = new THREE.MeshStandardMaterial({
-    color: 0x3a9ad0, metalness: 0.5, roughness: 0.15, transparent: true, opacity: 0.9 });
-  var water = new THREE.Mesh(new THREE.CircleGeometry(R, isMobile ? 24 : 40), waterMat);
+  sand.receiveShadow = !isMobile; scene.add(sand);
+  var water = new THREE.Mesh(new THREE.CircleGeometry(R, isMobile ? 24 : 40),
+    new THREE.MeshStandardMaterial({ color: 0x3a9ad0, metalness: 0.5, roughness: 0.15, transparent: true, opacity: 0.9 }));
   water.rotation.x = -Math.PI / 2; water.position.set(LX, 0.06, LZ); scene.add(water);
   colliders.push({ x:LX, z:LZ, r:R + 1.5 });
   var label = makeLabelSprite('LAKE', '#38bdf8', 2.6);
@@ -1854,24 +1589,7 @@ function buildPlayer(skinColor, accentColor, castShadow){
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.02;
   g.add(torso, pack, head, cap, armL, armR, gun, shadow);
 
-  var beam, bulb, spot, spotTarget;
-  if(castShadow){
-    var beamGeo = new THREE.CylinderGeometry(1.4, 0.05, 8, 12, 1, true);
-    beamGeo.translate(0, 4, 0); beamGeo.rotateX(Math.PI / 2);
-    var beamMat = new THREE.MeshBasicMaterial({
-      color: 0xffe4a0, transparent: true, opacity: 0, depthWrite: false,
-      side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
-    beam = new THREE.Mesh(beamGeo, beamMat);
-    beam.position.set(0, 1.3, 0.7); beam.renderOrder = 8; g.add(beam);
-    bulb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6),
-      new THREE.MeshBasicMaterial({ color: 0xffe4a0, transparent: true, opacity: 0 }));
-    bulb.position.set(0, 1.3, 0.75); g.add(bulb);
-    spot = new THREE.SpotLight(0xffe0a0, 0, 30, 0.42, 0.75, 1.2);
-    spot.position.set(0, 1.5, 0.3); spot.castShadow = false;
-    spotTarget = new THREE.Object3D(); spotTarget.position.set(0, 0.3, 10);
-    g.add(spot); g.add(spotTarget); spot.target = spotTarget;
-  }
-  return { group:g, legL:legL, legR:legR, gun:gun, beam:beam, bulb:bulb, spot:spot, spotTarget:spotTarget };
+  return { group:g, legL:legL, legR:legR, gun:gun };
 }
 
 // ===================== ZOMBIE MESH =====================
@@ -1918,7 +1636,7 @@ function buildZombieMesh(type){
   g.add(hbSprite);
 
   g.scale.setScalar(d.scale);
-  return { group:g, legL:legL, legR:legR, mats:[skinMat, shirtMat], scale:d.scale, hbCanvas:hbCanvas, hbCtx:hbCtx, hbTex:hbTex, hbSprite:hbSprite };
+  return { group:g, legL:legL, legR:legR, mats:[skinMat, shirtMat], scale:d.scale, hbCanvas:hbCanvas, hbCtx:hbCtx, hbTex:hbTex };
 }
 
 function updateZombieHPBar(z){
@@ -2087,11 +1805,10 @@ function updateProjectiles(dt){
 }
 
 function explodeProjectile(p){
-  var geo = new THREE.SphereGeometry(0.5, 10, 8);
-  var mat = new THREE.MeshBasicMaterial({ color: 0xff6600, transparent: true, opacity: 0.85, depthWrite: false });
-  var mesh = new THREE.Mesh(geo, mat);
+  var mesh = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8),
+    new THREE.MeshBasicMaterial({ color: 0xff6600, transparent: true, opacity: 0.85, depthWrite: false }));
   mesh.position.set(p.x, Math.max(0.5, p.y), p.z); scene.add(mesh);
-  explosions.push({ mesh:mesh, mat:mat, radius:p.aoe, life:0.4, maxLife:0.4 });
+  explosions.push({ mesh:mesh, radius:p.aoe, life:0.4, maxLife:0.4 });
   for(var i = 0; i < zombies.length; i++){
     var z = zombies[i]; if(z.dead) continue;
     var d = dist2D(p.x, p.z, z.x, z.z);
@@ -2113,7 +1830,7 @@ function updateExplosions(dt){
     if(e.life <= 0){ scene.remove(e.mesh); explosions.splice(i, 1); continue; }
     var t = 1 - e.life / e.maxLife;
     e.mesh.scale.setScalar(0.5 + t * e.radius * 2);
-    e.mat.opacity = (1 - t) * 0.8;
+    e.mesh.material.opacity = (1 - t) * 0.8;
   }
 }
 
@@ -2168,8 +1885,7 @@ function spawnZombie(type){
   }
   if(!ok){
     var a2 = Math.random() * Math.PI * 2;
-    sx = px + Math.cos(a2) * 15;
-    sz = pz + Math.sin(a2) * 15;
+    sx = px + Math.cos(a2) * 15; sz = pz + Math.sin(a2) * 15;
     if(isPointBlocked(sx, sz, 1.2)){
       var res = resolveCollision(sx, sz, 1.5);
       sx = res[0]; sz = res[1];
@@ -2227,10 +1943,10 @@ function updateZombies(dt){
     }
     var atkRange = isDoorAttack ? (1.3 + z2.radius + 0.4) : (1.0 + z2.radius + 0.35);
     if(dist < atkRange){
-      z2.attackT -= dt; z2.lunge = Math.max(0, z2.lunge - dt);
+      z2.attackT -= dt;
       z2.mesh.rotation.y = Math.atan2(dx, dz);
       if(z2.attackT <= 0){
-        z2.attackT = isDoorAttack ? 1.2 : 0.9; z2.lunge = 0.22;
+        z2.attackT = isDoorAttack ? 1.2 : 0.9;
         if(isDoorAttack && doorToAttack){
           doorToAttack.hp = Math.max(0, doorToAttack.hp - z2.dmg * 0.65);
           shakeT = Math.max(shakeT, 0.1);
@@ -2419,6 +2135,7 @@ function enterCar(car){
   player.x = car.x;
   player.z = car.z;
   player.angle = car.angle;
+  camYaw = car.angle;
   if(playerMesh) playerMesh.visible = false;
   car.collider.disabled = true;
   car.speed = 0;
@@ -2453,18 +2170,13 @@ function exitCar(){
 
 function tryInteract(){
   if(!player || !player.alive) return;
-
   if(player.inCar){ exitCar(); return; }
-
   var nearCar = findNearestCar(player.x, player.z, 5.0);
   if(nearCar){ enterCar(nearCar); return; }
-
   var nearFood = findNearestFood(player.x, player.z, 4.0);
   if(nearFood){ pickupFood(nearFood); return; }
-
   var nearDoor = findNearestDoor(player.x, player.z, 4.0);
   if(nearDoor){ toggleDoor(nearDoor); return; }
-
   toast('✋ چیزی نزدیک نیست');
 }
 
@@ -2472,30 +2184,15 @@ function tryInteract(){
 function spawnFoodItem(fid, x, z){
   var f = FOODS[fid];
   if(!f || !scene) return;
-
-  var colorMap = {
-    beans: 0xaa5522, tuna: 0x4488aa, rawMeat: 0xcc3344,
-    herb: 0x33aa33, vegetable: 0x66cc33, ghormeh: 0xdd8822
-  };
+  var colorMap = { beans: 0xaa5522, tuna: 0x4488aa, rawMeat: 0xcc3344,
+    herb: 0x33aa33, vegetable: 0x66cc33, ghormeh: 0xdd8822 };
   var col = colorMap[fid] || 0xff8844;
-  var geo = new THREE.SphereGeometry(0.35, 10, 8);
-  var mat = new THREE.MeshStandardMaterial({
-    color: col, emissive: col, emissiveIntensity: 0.45, roughness: 0.4 });
-  var mesh = new THREE.Mesh(geo, mat);
-  mesh.position.set(x, 0.7, z);
-  mesh.castShadow = !isMobile;
-  scene.add(mesh);
-
+  var mesh = new THREE.Mesh(new THREE.SphereGeometry(0.35, 10, 8),
+    new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.45, roughness: 0.4 }));
+  mesh.position.set(x, 0.7, z); mesh.castShadow = !isMobile; scene.add(mesh);
   var label = makeLabelSprite(f.emoji + ' ' + f.name, '#facc15', 1.3);
-  label.position.set(x, 1.7, z);
-  scene.add(label);
-
-  foodItems.push({
-    id: 'f' + (foodIdCounter++),
-    fid: fid, x: x, z: z,
-    mesh: mesh, label: label,
-    bobT: Math.random() * 6
-  });
+  label.position.set(x, 1.7, z); scene.add(label);
+  foodItems.push({ id: 'f' + (foodIdCounter++), fid: fid, x: x, z: z, mesh: mesh, label: label, bobT: Math.random() * 6 });
 }
 
 function spawnInitialFood(){
@@ -2504,46 +2201,33 @@ function spawnInitialFood(){
     if(foodItems[i].label) scene.remove(foodItems[i].label);
   }
   foodItems.length = 0;
-
   if(player){
-    for(var p = 0; p < 1; p++){
-      var fid = FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)];
-      var fx = player.x + (Math.random()-0.5)*12;
-      var fz = player.z + (Math.random()-0.5)*12;
-      if(!isPointBlocked(fx, fz, 0.5)) spawnFoodItem(fid, fx, fz);
-    }
+    var fid = FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)];
+    var fx = player.x + (Math.random()-0.5)*12;
+    var fz = player.z + (Math.random()-0.5)*12;
+    if(!isPointBlocked(fx, fz, 0.5)) spawnFoodItem(fid, fx, fz);
   }
-
   for(var h = 0; h < houses.length; h++){
     var hs = houses[h];
     var fid2 = FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)];
-    var fx2 = hs.x - 9;
-    var fz2 = hs.z - 10;
+    var fx2 = hs.x - 9, fz2 = hs.z - 10;
     if(!isPointBlocked(fx2, fz2, 0.5)) spawnFoodItem(fid2, fx2, fz2);
   }
-
   for(var s = 0; s < 3; s++){
-    var a = Math.random() * Math.PI * 2;
-    var r = 10 + Math.random() * 12;
+    var a = Math.random() * Math.PI * 2, r = 10 + Math.random() * 12;
     var fid3 = FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)];
-    var sx = SHOP.x + Math.cos(a) * r;
-    var sz = SHOP.z + 4 + Math.sin(a) * r;
+    var sx = SHOP.x + Math.cos(a) * r, sz = SHOP.z + 4 + Math.sin(a) * r;
     if(!isPointBlocked(sx, sz, 0.5)) spawnFoodItem(fid3, sx, sz);
   }
 }
 
 function spawnWaveFood(){
-  var n = 1;
-  for(var i = 0; i < n; i++){
-    var a = Math.random() * Math.PI * 2;
-    var r = 20 + Math.random() * 40;
-    var fx = player.x + Math.cos(a) * r;
-    var fz = player.z + Math.sin(a) * r;
-    if(Math.abs(fx) > BOUNDS.player || Math.abs(fz) > BOUNDS.player) continue;
-    if(isPointBlocked(fx, fz, 0.5)) continue;
-    var fid = FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)];
-    spawnFoodItem(fid, fx, fz);
-  }
+  var a = Math.random() * Math.PI * 2, r = 20 + Math.random() * 40;
+  var fx = player.x + Math.cos(a) * r, fz = player.z + Math.sin(a) * r;
+  if(Math.abs(fx) > BOUNDS.player || Math.abs(fz) > BOUNDS.player) return;
+  if(isPointBlocked(fx, fz, 0.5)) return;
+  var fid = FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)];
+  spawnFoodItem(fid, fx, fz);
 }
 
 function updateFoodItems(dt){
@@ -2671,8 +2355,7 @@ function addCoinVisual(id, x, z, value){
   var mesh = new THREE.Mesh(
     new THREE.CylinderGeometry(0.35, 0.35, 0.08, 12),
     new THREE.MeshStandardMaterial({ color:0xfacc15, metalness:0.9, roughness:0.2,
-      emissive:0xfacc15, emissiveIntensity:0.4 })
-  );
+      emissive:0xfacc15, emissiveIntensity:0.4 }));
   mesh.rotation.x = Math.PI / 2;
   mesh.position.set(x, 0.8, z);
   scene.add(mesh);
@@ -2747,7 +2430,7 @@ function updateCarMovement(dt, mx, mz, ml){
   }
 }
 
-// ===================== PLAYER UPDATE =====================
+// ===================== PLAYER UPDATE — GTA V STYLE =====================
 function updatePlayer(dt){
   if(!player || !player.alive) return;
 
@@ -2761,59 +2444,84 @@ function updatePlayer(dt){
     if(player.reloadT <= 0) finishReload();
   }
 
-  // Manual rotation with Q/E (works always, even in car or moving)
-  if(keys['q'] || keys['Q']){
-    player.angle -= 3.5 * dt;
-    manualRotateUntil = time + 10.0;
+  // Q/E: rotate camera (GTA V style)
+  if(keys['q'] || keys['Q']) camYaw += 3.5 * dt;
+  if(keys['e'] || keys['E']) camYaw -= 3.5 * dt;
+
+  // Keyboard input
+  var inX = 0, inZ = 0;
+  if(keys['w'] || keys['arrowup'])    inZ -= 1;
+  if(keys['s'] || keys['arrowdown'])  inZ += 1;
+  if(keys['a'] || keys['arrowleft'])  inX -= 1;
+  if(keys['d'] || keys['arrowright']) inX += 1;
+
+  // Joystick input
+  if(joyActive){
+    inX += joyX;
+    inZ += joyY;
   }
-  if(keys['e'] || keys['E']){
-    player.angle += 3.5 * dt;
-    manualRotateUntil = time + 10.0;
+
+  var inMag = Math.hypot(inX, inZ);
+  var worldMoveX = 0, worldMoveZ = 0;
+
+  if(inMag > 0.01){
+    // Normalize input
+    var nX = inX / inMag;
+    var nZ = inZ / inMag;
+    // GTA V: camera-relative movement
+    // cameraForward = (sin(camYaw), cos(camYaw))
+    // cameraRight = (cos(camYaw), -sin(camYaw))  ← perpendicular
+    // input up (-nZ) → forward; input right (nX) → right
+    worldMoveX = -Math.sin(camYaw) * nZ + Math.cos(camYaw) * nX;
+    worldMoveZ = -Math.cos(camYaw) * nZ - Math.sin(camYaw) * nX;
   }
 
-  // Normalize angle to [-PI, PI] for cleanliness
-  if(player.angle > Math.PI) player.angle -= Math.PI * 2;
-  if(player.angle < -Math.PI) player.angle += Math.PI * 2;
-
-  var mx = 0, mz = 0;
-  if(keys['w'] || keys['arrowup'])    mz -= 1;
-  if(keys['s'] || keys['arrowdown'])  mz += 1;
-  if(keys['a'] || keys['arrowleft'])  mx -= 1;
-  if(keys['d'] || keys['arrowright']) mx += 1;
-  if(joyActive){ mx += joyX; mz += joyY; }
-
-  var ml = Math.hypot(mx, mz);
-
-  // CAR MODE
+  // Car mode
   if(player.inCar){
-    updateCarMovement(dt, mx, mz, ml);
+    updateCarMovement(dt, inX, inZ, inMag);
     return;
   }
 
-  // Movement
-  if(ml > 0.01){
-    mx /= ml; mz /= ml;
+  // Walk (GTA V camera-relative)
+  if(inMag > 0.01){
     var spd = player.speed * (player.dashT > 0 ? 2.2 : 1);
-    player.x += mx * spd * dt;
-    player.z += mz * spd * dt;
+    player.x += worldMoveX * spd * dt;
+    player.z += worldMoveZ * spd * dt;
   }
 
+  // Collision
   var res = resolveCollision(player.x, player.z, 0.45);
   player.x = clamp(res[0], -BOUNDS.player, BOUNDS.player);
   player.z = clamp(res[1], -BOUNDS.player, BOUNDS.player);
 
-  // Rotation: manual has priority, then auto-aim
-  var isManualActive = time < manualRotateUntil || rotDrag.active;
-  if(!isManualActive){
-    var nearest = null, nd = 25;
+  // Facing direction (GTA V logic)
+  if(firing){
+    // Auto-aim at nearest enemy
+    var nearest = null, nd = 30;
     for(var i = 0; i < zombies.length; i++){
       var z = zombies[i]; if(z.dead) continue;
       var d = dist2D(player.x, player.z, z.x, z.z);
       if(d < nd){ nd = d; nearest = z; }
     }
-    if(nearest) player.angle = Math.atan2(nearest.x - player.x, nearest.z - player.z);
-    else if(ml > 0.01) player.angle = Math.atan2(mx, mz);
+    if(nearest){
+      player.angle = Math.atan2(nearest.x - player.x, nearest.z - player.z);
+    } else {
+      player.angle = camYaw;
+    }
+  } else if(inMag > 0.01){
+    // Face movement direction
+    player.angle = Math.atan2(worldMoveX, worldMoveZ);
+  } else {
+    // Idle: slowly rotate to face camera direction (GTA V standard)
+    var diff = camYaw - player.angle;
+    while(diff > Math.PI) diff -= Math.PI * 2;
+    while(diff < -Math.PI) diff += Math.PI * 2;
+    player.angle += diff * Math.min(1, dt * 6);
   }
+
+  // Normalize
+  if(player.angle > Math.PI) player.angle -= Math.PI * 2;
+  if(player.angle < -Math.PI) player.angle += Math.PI * 2;
 
   if(playerMesh){
     playerMesh.position.set(player.x, 0, player.z);
@@ -2822,7 +2530,7 @@ function updatePlayer(dt){
 
   if(firing && canShoot()) fireWeapon();
 
-  playerAnimPhase += dt * (ml > 0.01 ? 12 : 0);
+  playerAnimPhase += dt * (inMag > 0.01 ? 12 : 0);
   if(playerParts && playerParts.legL){
     var sw = Math.sin(playerAnimPhase);
     playerParts.legL.rotation.x =  sw * 0.6;
@@ -2836,7 +2544,7 @@ function updatePlayer(dt){
   }
 }
 
-// ===================== CAMERA (4 MODES + ORBIT) =====================
+// ===================== CAMERA (GTA V ORBIT) =====================
 function updateCamera(dt){
   if(!player || !camera) return;
 
@@ -2848,14 +2556,17 @@ function updateCamera(dt){
     camera.lookAt(player.x, 0.5, player.z);
     camera.up.set(0, 1, 0);
   } else if(camMode === 1){
-    // 3RD PERSON behind player
+    // 3RD PERSON — GTA V orbit around player at camYaw
     var dist = 11, height = 5.5;
-    var targetX = player.x - Math.sin(player.angle) * dist;
-    var targetZ = player.z - Math.cos(player.angle) * dist;
-    camera.position.x += (targetX - camera.position.x) * Math.min(1, dt * 6);
-    camera.position.y += (height - camera.position.y) * Math.min(1, dt * 6);
-    camera.position.z += (targetZ - camera.position.z) * Math.min(1, dt * 6);
-    camera.lookAt(player.x + Math.sin(player.angle) * 4, 1.5, player.z + Math.cos(player.angle) * 4);
+    var targetX = player.x - Math.sin(camYaw) * dist;
+    var targetZ = player.z - Math.cos(camYaw) * dist;
+    camera.position.x += (targetX - camera.position.x) * Math.min(1, dt * 8);
+    camera.position.y += (height - camera.position.y) * Math.min(1, dt * 8);
+    camera.position.z += (targetZ - camera.position.z) * Math.min(1, dt * 8);
+    // Look slightly in front of player in camYaw direction
+    var lookX = player.x + Math.sin(camYaw) * 3;
+    var lookZ = player.z + Math.cos(camYaw) * 3;
+    camera.lookAt(lookX, 1.5, lookZ);
     camera.up.set(0, 1, 0);
   } else if(camMode === 2){
     // ISOMETRIC
@@ -2866,19 +2577,24 @@ function updateCamera(dt){
     camera.lookAt(player.x, 1, player.z);
     camera.up.set(0, 1, 0);
   } else {
-    // FIRST PERSON
+    // FIRST PERSON — look along camYaw
     var eyeY = 1.75;
-    var dirX = Math.sin(player.angle), dirZ = Math.cos(player.angle);
+    var dirX = Math.sin(camYaw), dirZ = Math.cos(camYaw);
     camera.position.x = player.x + dirX * 0.15;
     camera.position.y = eyeY;
     camera.position.z = player.z + dirZ * 0.15;
     camera.lookAt(player.x + dirX * 20, eyeY, player.z + dirZ * 20);
     camera.up.set(0, 1, 0);
-    if(playerMesh) playerMesh.visible = false;
   }
 
-  if(camMode !== 3 && playerMesh && !player.inCar) playerMesh.visible = true;
-  if(player.inCar && playerMesh) playerMesh.visible = false;
+  // Show/hide player mesh
+  if(player.inCar){
+    if(playerMesh) playerMesh.visible = false;
+  } else if(camMode === 3){
+    if(playerMesh) playerMesh.visible = false; // 1ST person hidden
+  } else {
+    if(playerMesh) playerMesh.visible = true;
+  }
 
   if(shakeT > 0){
     shakeT -= dt;
@@ -2892,7 +2608,6 @@ function cycleCamMode(){
   camMode = (camMode + 1) % 4;
   var cb = $('camBtn'); if(cb) cb.textContent = CAM_ICONS[camMode];
   var cmt = $('camModeTxt'); if(cmt) cmt.textContent = CAM_ICONS[camMode] + ' ' + CAM_NAMES[camMode];
-  if(camMode !== 3 && playerMesh) playerMesh.visible = true;
   toast('📷 ' + CAM_NAMES[camMode]);
 }
 
@@ -2947,15 +2662,6 @@ function updateDayNight(dt){
 
   var vg = $('vignette');
   if(vg) vg.style.opacity = (1 - df) * 0.85;
-
-  if(playerParts && playerParts.beam){
-    var fl = (1 - df);
-    playerParts.beam.visible = fl > 0.25;
-    if(playerParts.bulb) playerParts.bulb.visible = fl > 0.25;
-    playerParts.beam.material.opacity = 0.20 * fl;
-    if(playerParts.bulb) playerParts.bulb.material.opacity = 0.95 * fl;
-    if(playerParts.spot) playerParts.spot.intensity = 4.5 * fl;
-  }
 
   if(player){
     if(isDay){
@@ -3016,7 +2722,6 @@ function updateMinimap(){
   var scale = (W / 2 - 3) / RANGE;
 
   ctx.clearRect(0, 0, W, H);
-
   ctx.fillStyle = 'rgba(8, 30, 12, 0.85)';
   ctx.beginPath(); ctx.arc(cx, cy, W/2 - 1, 0, Math.PI*2); ctx.fill();
 
@@ -3027,10 +2732,6 @@ function updateMinimap(){
     ctx.arc(cx, cy, (W/2 - 3) * g / 2, 0, Math.PI*2);
     ctx.stroke();
   }
-  ctx.beginPath();
-  ctx.moveTo(cx, 3); ctx.lineTo(cx, H-3);
-  ctx.moveTo(3, cy); ctx.lineTo(W-3, cy);
-  ctx.stroke();
 
   function toMap(wx, wz){
     return { x: cx + (wx - player.x) * scale, y: cy + (wz - player.z) * scale };
@@ -3052,8 +2753,7 @@ function updateMinimap(){
     if(!inRange(mp.x, mp.y)) continue;
     ctx.fillStyle = '#ffd24d';
     ctx.fillRect(mp.x - 2.5, mp.y - 2.5, 5, 5);
-    ctx.strokeStyle = '#000';
-    ctx.lineWidth = 0.8;
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 0.8;
     ctx.strokeRect(mp.x - 2.5, mp.y - 2.5, 5, 5);
   }
 
@@ -3070,21 +2770,8 @@ function updateMinimap(){
     ctx.fillStyle = '#ff4d4d';
     ctx.beginPath(); ctx.arc(sp.x, sp.y, 4, 0, Math.PI*2); ctx.fill();
     ctx.fillStyle = '#fff';
-    ctx.font = 'bold 6px Arial';
-    ctx.textAlign = 'center';
+    ctx.font = 'bold 6px Arial'; ctx.textAlign = 'center';
     ctx.fillText('S', sp.x, sp.y + 2);
-  } else {
-    var dxs = sp.x - cx, dys = sp.y - cy;
-    var ang = Math.atan2(dys, dxs);
-    var rim = W/2 - 6;
-    var ax = cx + Math.cos(ang) * rim;
-    var ay = cy + Math.sin(ang) * rim;
-    ctx.save();
-    ctx.translate(ax, ay); ctx.rotate(ang);
-    ctx.fillStyle = '#ff4d4d';
-    ctx.beginPath(); ctx.moveTo(5, 0); ctx.lineTo(-3, -3); ctx.lineTo(-3, 3);
-    ctx.closePath(); ctx.fill();
-    ctx.restore();
   }
 
   for(var f = 0; f < foodItems.length; f++){
@@ -3120,14 +2807,15 @@ function updateMinimap(){
     ctx.beginPath(); ctx.arc(mp2.x, mp2.y, 2.5, 0, Math.PI*2); ctx.fill();
   });
 
+  // Player arrow (rotates with camYaw for GTA V feel)
   ctx.save();
   ctx.translate(cx, cy);
-  ctx.rotate(player.angle);
+  ctx.rotate(-camYaw + Math.PI);
   ctx.fillStyle = '#60a5fa';
   ctx.strokeStyle = '#fff';
   ctx.lineWidth = 1.2;
   ctx.beginPath();
-  ctx.moveTo(0, 6); ctx.lineTo(-4, -4); ctx.lineTo(4, -4);
+  ctx.moveTo(0, -6); ctx.lineTo(-4, 4); ctx.lineTo(4, 4);
   ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.restore();
 }
@@ -3143,10 +2831,7 @@ function updateFullMap(){
   var worldSize = BOUNDS.player * 2.1;
   var scale = W / worldSize;
   var cx = W / 2, cy = H / 2;
-
-  function toMap(wx, wz){
-    return { x: cx + wx * scale, y: cy + wz * scale };
-  }
+  function toMap(wx, wz){ return { x: cx + wx * scale, y: cy + wz * scale }; }
 
   ctx.fillStyle = '#2a4a2a'; ctx.fillRect(0, 0, W, H);
 
@@ -3158,62 +2843,28 @@ function updateFullMap(){
   ctx.fillStyle = 'rgba(56,180,255,0.65)';
   ctx.beginPath(); ctx.arc(lk.x, lk.y, LAKE.r * scale, 0, Math.PI*2); ctx.fill();
 
-  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
-  ctx.lineWidth = 1;
-  for(var g = -300; g <= 300; g += 100){
-    var gy = toMap(0, g).y;
-    ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
-    var gx = toMap(g, 0).x;
-    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
-  }
-
   for(var i = 0; i < houses.length; i++){
     var hs = houses[i];
     var mp = toMap(hs.x, hs.z);
     ctx.fillStyle = '#ffd24d';
     ctx.fillRect(mp.x - 7, mp.y - 7, 14, 14);
-    ctx.strokeStyle = '#000';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#000'; ctx.lineWidth = 1.5;
     ctx.strokeRect(mp.x - 7, mp.y - 7, 14, 14);
-    ctx.fillStyle = '#000';
-    ctx.font = 'bold 9px Arial';
-    ctx.textAlign = 'center';
+    ctx.fillStyle = '#000'; ctx.font = 'bold 9px Arial'; ctx.textAlign = 'center';
     ctx.fillText('H' + (i+1), mp.x, mp.y + 3.5);
   }
 
   var sp = toMap(SHOP.x, SHOP.z);
   ctx.fillStyle = '#ff3333';
   ctx.beginPath(); ctx.arc(sp.x, sp.y, 12, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = '#fff';
-  ctx.font = 'bold 12px Arial';
-  ctx.textAlign = 'center';
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Arial'; ctx.textAlign = 'center';
   ctx.fillText('S', sp.x, sp.y + 4);
-  ctx.fillStyle = '#fff';
-  ctx.font = 'bold 9px Arial';
-  ctx.fillText('SHOP', sp.x, sp.y + 24);
 
   for(var ci = 0; ci < cars.length; ci++){
     var car = cars[ci];
     var cmp = toMap(car.x, car.z);
     ctx.fillStyle = '#38bdf8';
     ctx.beginPath(); ctx.arc(cmp.x, cmp.y, 5, 0, Math.PI*2); ctx.fill();
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-  }
-
-  for(var f = 0; f < foodItems.length; f++){
-    var fi = foodItems[f];
-    var fp = toMap(fi.x, fi.z);
-    ctx.fillStyle = '#4ade80';
-    ctx.beginPath(); ctx.arc(fp.x, fp.y, 3.5, 0, Math.PI*2); ctx.fill();
-  }
-
-  for(var cn = 0; cn < coins.length; cn++){
-    var co = coins[cn];
-    var cp = toMap(co.x, co.z);
-    ctx.fillStyle = '#facc15';
-    ctx.fillRect(cp.x - 2.5, cp.y - 2.5, 5, 5);
   }
 
   for(var z = 0; z < zombies.length; z++){
@@ -3223,33 +2874,23 @@ function updateFullMap(){
     ctx.fillStyle = zb.boss ? '#ff00ff' : '#ef4444';
     var r = zb.boss ? 6 : 4.5;
     ctx.beginPath(); ctx.arc(zp.x, zp.y, r, 0, Math.PI*2); ctx.fill();
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 1;
-    ctx.stroke();
   }
-
-  remotePlayers.forEach(function(rp){
-    var mp2 = toMap(rp.x, rp.z);
-    ctx.fillStyle = '#a855f7';
-    ctx.beginPath(); ctx.arc(mp2.x, mp2.y, 5, 0, Math.PI*2); ctx.fill();
-  });
 
   if(player){
     var pp = toMap(player.x, player.z);
     ctx.save();
     ctx.translate(pp.x, pp.y);
-    ctx.rotate(player.angle);
+    ctx.rotate(player.angle + Math.PI);
     ctx.fillStyle = '#60a5fa';
     ctx.strokeStyle = '#fff';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(0, 12); ctx.lineTo(-8, -8); ctx.lineTo(8, -8);
+    ctx.moveTo(0, -10); ctx.lineTo(-7, 7); ctx.lineTo(7, 7);
     ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.restore();
   }
 
-  ctx.strokeStyle = '#facc15';
-  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3;
   ctx.strokeRect(0, 0, W, H);
 }
 
@@ -3304,19 +2945,6 @@ function animate(){
 
     mapTimer += dt;
     if(mapTimer > 0.1){ updateMinimap(); mapTimer = 0; }
-
-    // Rotation hint indicator
-    if(rotDrag.active || time < manualRotateUntil){
-      var rh = $('rotHint');
-      if(rh) rh.classList.add('show');
-      rotHintT = 0.6;
-    } else if(rotHintT > 0){
-      rotHintT -= dt;
-      if(rotHintT <= 0){
-        var rh2 = $('rotHint');
-        if(rh2) rh2.classList.remove('show');
-      }
-    }
 
     updatePlayer(dt);
 
@@ -3422,38 +3050,8 @@ function renderShopList(){
                  + cost + '</span><button data-upg="' + u.id + '">BUY</button></div>';
     list.appendChild(el);
   }
-  h = document.createElement('div');
-  h.className = 'shopHeader'; h.textContent = '🔫 AMMO'; list.appendChild(h);
-  for(var j = 0; j < WKEYS.length; j++){
-    var wk = WKEYS[j]; if(!player.unlocked[wk]) continue;
-    var w = WEAPONS[wk];
-    var el2 = document.createElement('div');
-    el2.className = 'shopItem';
-    el2.innerHTML = '<div><div>' + w.name + ' <small>+' + w.ammoPack + '</small></div></div>'
-                  + '<div style="display:flex;gap:6px;align-items:center"><span class="price">$'
-                  + w.ammoPrice + '</span><button data-ammo="' + wk + '">BUY</button></div>';
-    list.appendChild(el2);
-  }
-  h = document.createElement('div');
-  h.className = 'shopHeader'; h.textContent = '🍽️ FOOD'; list.appendChild(h);
-  for(var f = 0; f < FOOD_IDS.length; f++){
-    var fid = FOOD_IDS[f], food = FOODS[fid];
-    var el3 = document.createElement('div');
-    el3.className = 'shopItem';
-    el3.innerHTML = '<div><div>' + food.emoji + ' ' + food.name
-                  + ' <small>+' + food.heal + ' HP</small></div></div>'
-                  + '<div style="display:flex;gap:6px;align-items:center"><span class="price">$'
-                  + food.price + '</span><button data-food="' + fid + '">BUY</button></div>';
-    list.appendChild(el3);
-  }
   list.querySelectorAll('button[data-upg]').forEach(function(b){
     b.onclick = function(){ buyUpgrade(this.getAttribute('data-upg')); };
-  });
-  list.querySelectorAll('button[data-ammo]').forEach(function(b){
-    b.onclick = function(){ buyAmmo(this.getAttribute('data-ammo')); };
-  });
-  list.querySelectorAll('button[data-food]').forEach(function(b){
-    b.onclick = function(){ buyFood(this.getAttribute('data-food')); };
   });
 }
 function buyUpgrade(id){
@@ -3465,52 +3063,19 @@ function buyUpgrade(id){
   var cost = Math.floor(u.base * Math.pow(u.mult, lv));
   if(!spendPlayerCoins(cost)){ toast('سکه کافی نیست'); return; }
   upgLv[id] = lv + 1;
-  applyUpgrade(id);
+  if(id === 'dmg')    player.dmgMult    = 1 + upgLv.dmg * 0.15;
+  if(id === 'rate')   player.rateMult   = 1 + upgLv.rate * 0.12;
+  if(id === 'speed')  player.speed      = 6.6 * (1 + upgLv.speed * 0.08);
+  if(id === 'hp'){ player.maxHp += 20; player.hp += 20; }
+  if(id === 'reload') player.reloadMult = 1 + upgLv.reload * 0.15;
+  if(id === 'mag')    player.magMult    = 1 + upgLv.mag * 0.25;
   SFX.buy();
   var sc = $('shopCoins'); if(sc) sc.textContent = '$' + player.coins;
   renderShopList(); updateHUD();
-}
-function applyUpgrade(id){
-  if(!player) return;
-  if(id === 'dmg')    player.dmgMult    = 1 + (upgLv.dmg || 0) * 0.15;
-  if(id === 'rate')   player.rateMult   = 1 + (upgLv.rate || 0) * 0.12;
-  if(id === 'speed'){
-    var sb = (Account.data && Account.hasItem('speed_boots')) ? 0.1 : 0;
-    player.speed = 6.6 * (1 + (upgLv.speed || 0) * 0.08 + sb);
-  }
-  if(id === 'hp'){
-    var eh = (Account.data && Account.hasItem('extra_hp')) ? 20 : 0;
-    var nm = 100 + eh + (upgLv.hp || 0) * 20;
-    player.maxHp = nm; player.hp = Math.min(nm, player.hp + 20);
-  }
-  if(id === 'reload') player.reloadMult = 1 + (upgLv.reload || 0) * 0.15;
-  if(id === 'mag')    player.magMult    = 1 + (upgLv.mag || 0) * 0.25;
-}
-function buyAmmo(key){
-  if(!player) return;
-  var w = WEAPONS[key]; if(!w) return;
-  if(!spendPlayerCoins(w.ammoPrice)){ toast('سکه کافی نیست'); return; }
-  player.reserveAmmo[key] = (player.reserveAmmo[key] || 0) + w.ammoPack;
-  SFX.buy();
-  var sc = $('shopCoins'); if(sc) sc.textContent = '$' + player.coins;
-  renderShopList(); updateHUD();
-}
-function buyFood(fid){
-  if(!player) return;
-  var f = FOODS[fid]; if(!f) return;
-  if(!spendPlayerCoins(f.price)){ toast('سکه کافی نیست'); return; }
-  player.inv.food[fid] = (player.inv.food[fid] || 0) + 1;
-  SFX.buy(); toast('✓ ' + f.emoji + ' ' + f.name);
-  var sc = $('shopCoins'); if(sc) sc.textContent = '$' + player.coins;
-  renderShopList();
 }
 function openInv(){
   if(!player) return;
-  renderInvList();
-  $('invModal').classList.add('show');
-}
-function renderInvList(){
-  var list = $('invList'); if(!list || !player) return;
+  var list = $('invList'); if(!list) return;
   list.innerHTML = '';
   var any = false;
   for(var i = 0; i < FOOD_IDS.length; i++){
@@ -3527,18 +3092,18 @@ function renderInvList(){
   }
   if(!any) list.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:20px">کوله‌پشتی خالی است</div>';
   list.querySelectorAll('button[data-use]').forEach(function(b){
-    b.onclick = function(){ useFood(this.getAttribute('data-use')); };
+    b.onclick = function(){
+      var fid = this.getAttribute('data-use');
+      var cnt = player.inv.food[fid] || 0; if(cnt <= 0) return;
+      player.inv.food[fid]--;
+      var f = FOODS[fid];
+      var healed = Math.min(player.maxHp, player.hp + f.heal) - player.hp;
+      player.hp += healed;
+      toast('+' + Math.round(healed) + ' HP');
+      SFX.buy(); openInv(); updateHUD();
+    };
   });
-}
-function useFood(fid){
-  if(!player) return;
-  var cnt = player.inv.food[fid] || 0; if(cnt <= 0) return;
-  var f = FOODS[fid];
-  player.inv.food[fid]--;
-  var healed = Math.min(player.maxHp, player.hp + f.heal) - player.hp;
-  player.hp += healed;
-  toast('+' + Math.round(healed) + ' HP');
-  SFX.buy(); renderInvList(); updateHUD();
+  $('invModal').classList.add('show');
 }
 function openAccountModal(){
   if(!Account.data){ toast('ابتدا وارد شوید'); return; }
@@ -3551,20 +3116,11 @@ function openAccountModal(){
       + '<div class="statBox"><div class="v">' + Math.floor(s.playTime) + 's</div><div class="l">PLAY TIME</div></div>'
       + '</div>';
   }
-  renderAccShop();
-  $('accountModal').classList.add('show');
-}
-function renderAccShop(){
-  var list = $('accShopList'); if(!list || !Account.data) return;
-  list.innerHTML = '';
-  var cats = { weapons:'🔫 WEAPONS', bonuses:'🎁 BONUSES' };
-  for(var cat in cats){
-    if(!cats.hasOwnProperty(cat)) continue;
-    var h = document.createElement('div');
-    h.className = 'shopHeader'; h.textContent = cats[cat];
-    list.appendChild(h);
+  var list = $('accShopList');
+  if(list){
+    list.innerHTML = '';
     for(var i = 0; i < ACCOUNT_SHOP.length; i++){
-      var it = ACCOUNT_SHOP[i]; if(it.cat !== cat) continue;
+      var it = ACCOUNT_SHOP[i];
       var owned = Account.hasItem(it.id);
       var el = document.createElement('div');
       el.className = 'shopItem';
@@ -3576,16 +3132,17 @@ function renderAccShop(){
         + '</div>';
       list.appendChild(el);
     }
+    list.querySelectorAll('button[data-acc]').forEach(function(b){
+      b.onclick = function(){
+        var err = Account.buyItem(this.getAttribute('data-acc'));
+        if(err){ toast(err); return; }
+        SFX.buy(); toast('✓ خریداری شد');
+        openAccountModal();
+        var mcd = $('myCoinsDisplay'); if(mcd) mcd.textContent = '$' + Account.data.coins;
+      };
+    });
   }
-  list.querySelectorAll('button[data-acc]').forEach(function(b){
-    b.onclick = function(){
-      var err = Account.buyItem(this.getAttribute('data-acc'));
-      if(err){ toast(err); return; }
-      SFX.buy(); toast('✓ خریداری شد');
-      renderAccShop();
-      var mcd = $('myCoinsDisplay'); if(mcd) mcd.textContent = '$' + Account.data.coins;
-    };
-  });
+  $('accountModal').classList.add('show');
 }
 
 // ===================== GAME START / OVER =====================
@@ -3597,7 +3154,7 @@ function startGame(){
   dayFactor = 1; isDay = true;
   comboCount = 0; comboT = 0;
   shakeT = 0;
-  manualRotateUntil = 0;
+  camYaw = 0;
   rotDrag.active = false;
   rotTouchId = null;
   joyTouchId = null;
@@ -3626,9 +3183,7 @@ function startGame(){
   var menu = $('menu'); if(menu) menu.style.display = 'none';
   var hud = $('hud'); if(hud) hud.style.display = 'block';
   if($('voiceBtn')) $('voiceBtn').style.display = 'block';
-  if(isOnline){
-    updatePlayerList();
-  }
+  if(isOnline) updatePlayerList();
   updateDayNight(0);
   startWave(1);
   updateHUD();
@@ -3711,8 +3266,9 @@ function backToMenu(){
   }
 }
 
-// ===================== INPUT (FIXED MULTI-TOUCH) =====================
+// ===================== INPUT — GTA V STYLE =====================
 function initInput(){
+  // Keyboard
   window.addEventListener('keydown', function(e){
     var k = e.key.toLowerCase();
     keys[k] = true;
@@ -3731,6 +3287,7 @@ function initInput(){
     if(k === ' ') firing = false;
   });
 
+  // Desktop mouse
   var canvas = $('game');
   if(canvas){
     canvas.addEventListener('mousedown', function(e){
@@ -3741,23 +3298,23 @@ function initInput(){
     });
   }
 
-  var joyBase = $('joyBase'), joyKnob = $('joyKnob');
-
   // ---- Joystick (left side) ----
-  if(joyBase && joyKnob){
+  var joyBase = $('joyBase'), joyKnob = $('joyKnob');
+  if(joyBase){
     joyBase.addEventListener('touchstart', function(e){
       e.preventDefault();
+      if(joyTouchId !== null) return; // already in use
       var t = e.changedTouches[0];
       joyTouchId = t.identifier;
       var r = joyBase.getBoundingClientRect();
       joyBaseCX = r.left + r.width / 2;
-      joyBaseCY = r.top  + r.height / 2;
+      joyBaseCY = r.top + r.height / 2;
       joyActive = true;
       updateJoy(t.clientX, t.clientY);
-    }, { passive:false });
+    }, { passive: false });
   }
 
-  // ---- Rotation drag (right half of screen) ----
+  // ---- Camera rotation drag (right half of screen) ----
   document.addEventListener('touchstart', function(e){
     if(phase !== 'playing' || !player) return;
     if(rotTouchId !== null) return;
@@ -3765,22 +3322,23 @@ function initInput(){
       var t = e.changedTouches[i];
       if(t.identifier === joyTouchId) continue;
       var target = t.target;
-      if(target.closest && (
+      if(target && target.closest && (
         target.closest('button') ||
         target.closest('.modal') ||
         target.closest('#minimapWrap') ||
-        target.closest('#playerListPanel')
+        target.closest('#playerListPanel') ||
+        target.closest('#joyBase')
       )) continue;
       if(t.clientX < window.innerWidth * 0.5) continue;
       rotTouchId = t.identifier;
       rotDrag.active = true;
       rotDrag.startX = t.clientX;
-      rotDrag.startAngle = player.angle;
+      rotDrag.startYaw = camYaw;
       break;
     }
   }, { passive: true });
 
-  // ---- Touch move: BOTH joystick and rotation simultaneously ----
+  // ---- Unified touch move (handles BOTH joystick and rotation) ----
   document.addEventListener('touchmove', function(e){
     for(var i = 0; i < e.changedTouches.length; i++){
       var t = e.changedTouches[i];
@@ -3790,17 +3348,21 @@ function initInput(){
       } else if(t.identifier === rotTouchId && rotDrag.active && phase === 'playing' && player){
         e.preventDefault();
         var dx = t.clientX - rotDrag.startX;
-        player.angle = rotDrag.startAngle + dx * 0.025;
-        manualRotateUntil = time + 10.0;
+        // GTA V: swipe right → camera rotates right (camYaw decreases)
+        camYaw = rotDrag.startYaw - dx * 0.025;
+        if(camYaw > Math.PI) camYaw -= Math.PI * 2;
+        if(camYaw < -Math.PI) camYaw += Math.PI * 2;
       }
     }
   }, { passive: false });
 
+  // ---- Unified touch end ----
   function endTouchHandler(e){
     for(var i = 0; i < e.changedTouches.length; i++){
       var t = e.changedTouches[i];
       if(t.identifier === joyTouchId){
-        joyActive = false; joyX = 0; joyY = 0;
+        joyActive = false;
+        joyX = 0; joyY = 0;
         joyTouchId = null;
         if(joyKnob) joyKnob.style.opacity = '0';
       }
@@ -3820,11 +3382,12 @@ function initInput(){
     joyX = dx / joyMaxR; joyY = dy / joyMaxR;
     if(joyKnob){
       joyKnob.style.opacity = '1';
-      joyKnob.style.left = (joyBaseCX + dx - 21) + 'px';
-      joyKnob.style.top  = (joyBaseCY + dy - 21) + 'px';
+      joyKnob.style.left = (joyBaseCX + dx - 24) + 'px';
+      joyKnob.style.top  = (joyBaseCY + dy - 24) + 'px';
     }
   }
 
+  // ---- Action buttons ----
   var bdoor = $('btnDoor');
   if(bdoor){
     bdoor.addEventListener('touchstart', function(e){ e.preventDefault(); tryInteract(); }, { passive:false });
@@ -3847,10 +3410,6 @@ function initInput(){
       e.preventDefault();
       if(player && player.dashCd <= 0){ player.dashT = 0.3; player.dashCd = 2; }
     }, { passive:false });
-    bd.addEventListener('click', function(e){
-      e.preventDefault();
-      if(player && player.dashCd <= 0){ player.dashT = 0.3; player.dashCd = 2; }
-    });
   }
   var bs = $('btnSwap');
   if(bs){
@@ -3890,7 +3449,6 @@ function quickPlay(){
 function initMenu(){
   Account.init();
   $('quickPlayBtn').onclick = quickPlay;
-
   $('loginBtn').onclick = function(){
     var u = $('loginUser').value.trim(), p = $('loginPass').value;
     var all = Account.loadAll();
@@ -3943,24 +3501,12 @@ function renderSkins(){
     (function(skin, ok){
       el.onclick = function(){
         if(!ok){ toast('این اسکین قفل است'); return; }
-        mySkin = skin; renderSkins(); drawSkinPreview();
+        mySkin = skin; renderSkins();
+        var n = $('skinPreviewName'); if(n) n.textContent = mySkin.name;
       };
     })(s, unlocked);
     list.appendChild(el);
   }
-  drawSkinPreview();
-}
-
-function drawSkinPreview(){
-  var c = $('skinPreviewCanvas'); if(!c) return;
-  var ctx = c.getContext('2d');
-  ctx.clearRect(0, 0, 140, 140);
-  ctx.fillStyle = '#' + mySkin.accent.toString(16).padStart(6, '0');
-  ctx.fillRect(55, 90, 30, 40);
-  ctx.fillStyle = '#' + mySkin.color.toString(16).padStart(6, '0');
-  ctx.fillRect(45, 45, 50, 50);
-  ctx.fillStyle = '#d0a67c';
-  ctx.beginPath(); ctx.arc(70, 32, 16, 0, Math.PI * 2); ctx.fill();
   var n = $('skinPreviewName'); if(n) n.textContent = mySkin.name;
 }
 
