@@ -75,6 +75,8 @@ body.has-touch #touch{display:block}
 #btnReload{right:118px;bottom:40px;width:56px;height:56px;background:rgba(37,99,235,.75)}
 #btnDash{right:30px;bottom:132px;width:56px;height:56px;background:rgba(6,182,212,.75)}
 #btnSwap{right:122px;bottom:120px;width:56px;height:56px;background:rgba(168,85,247,.75)}
+#btnInteract{left:48px;bottom:174px;width:76px;height:48px;border-radius:14px;background:rgba(22,163,74,.88);font-size:10px;box-shadow:0 3px 12px rgba(0,0,0,.4)}
+#btnInteract:disabled{opacity:.55}
 .modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(3,4,8,.92);padding:12px}
 .modal.show{display:flex}
 .modalCard{background:#0d1118;border:1px solid rgba(255,255,255,.16);border-radius:16px;max-width:520px;width:100%;padding:18px;max-height:90vh;overflow:auto}
@@ -179,6 +181,7 @@ body.has-touch #touch{display:block}
 <button id="btnReload" class="tbtn">RELOAD</button>
 <button id="btnDash" class="tbtn">DASH</button>
 <button id="btnSwap" class="tbtn">GUN</button>
+<button id="btnInteract" class="tbtn">ACTION</button>
 </div>
 
 <div id="shopModal" class="modal"><div class="modalCard"><h2>🛒 SHOP</h2><div id="shopCoins" style="font-size:16px;font-weight:900;color:#facc15;margin-bottom:8px">$`0</div><div class="shopList" id="shopList"></div><button id="shopCloseBtn" class="bgh">CLOSE</button></div></div>
@@ -481,7 +484,7 @@ try { var call = this.peer.call('dzvoice10' + pid, this.localStream); if(call) t
 },
 toggleMute: function(){
 this.muted = !this.muted;
-if(this.localStream) this.localStream.getAudioTracks().forEach(function(t){ t.enabled = !this.muted; });
+if(this.localStream) this.localStream.getAudioTracks().forEach(function(t){ t.enabled = !this.muted; }, this);
 this.audioEls.forEach(function(el){ el.muted = this.muted; }, this);
 this._updateBtn();
 },
@@ -1002,9 +1005,9 @@ panel.position.set(1.5, 1.225, 0); doorGroup.add(panel);
 scene.add(doorGroup);
 var doorCollider = { x:HX, z:HZ - half, hx:1.5, hz:0.3, door:true, disabled:false };
 colliders.push(doorCollider);
-var door = { id:idx, locked:true, broken:false, hp:100, maxHp:100,
+var door = { id:idx, locked:true, open:false, broken:false, hp:100, maxHp:100,
 group:doorGroup, panel:panel, collider:doorCollider, wx:HX, wz:HZ - half };
-houses.push({ x:HX, z:HZ, hw:half, group:g, door:door, bed:bed, fridge:fridge });
+houses.push({ x:HX, z:HZ, hw:half, group:g, door:door, bed:bed, fridge:fridge, fridgeCooldown:0, farmCooldown:0 });
 }
 
 function buildShop(){
@@ -1737,6 +1740,7 @@ var key = player.weapon;
 player.magAmmo[key]--;
 player.fireCd = w.rate / player.rateMult;
 SFX.shoot(key);
+if(isOnline) netPublish('action', { type:'shoot', pid:myId, angle:player.angle });
 
 var dirX = Math.sin(player.angle), dirZ = Math.cos(player.angle);
 
@@ -1837,6 +1841,84 @@ SFX.coin();
 scene.remove(c.mesh);
 coins.splice(i, 1);
 }
+}
+}
+
+// ===================== HOUSE INTERACTIONS =====================
+function getNearbyInteraction(){
+if(!player || !houses.length) return null;
+var best = null, bestD = 4.2;
+for(var i = 0; i < houses.length; i++){
+var h = houses[i];
+if(h.door && !h.door.broken && !h.door.open){
+var dd = dist2D(player.x, player.z, h.door.wx, h.door.wz);
+if(dd < bestD){ bestD = dd; best = { type:'door', house:h, distance:dd, label:'🚪 OPEN' }; }
+}
+var bx = h.x - 3.15, bz = h.z;
+var bd = dist2D(player.x, player.z, bx, bz);
+if(bd < bestD){ bestD = bd; best = { type:'bed', house:h, distance:bd, label:'🛏️ SLEEP' }; }
+var fx = h.x + 3.4, fz = h.z - 3.6;
+var fd = dist2D(player.x, player.z, fx, fz);
+if(fd < bestD){ bestD = fd; best = { type:'fridge', house:h, distance:fd, label:'🥫 TASK' }; }
+var farmX = h.x - 7, farmZ = h.z - 8;
+var farmD = dist2D(player.x, player.z, farmX, farmZ);
+if(farmD < bestD){ bestD = farmD; best = { type:'farm', house:h, distance:farmD, label:'🌱 HARVEST' }; }
+}
+return best;
+}
+function updateInteractButton(){
+var btn = $('btnInteract');
+if(!btn) return;
+var target = getNearbyInteraction();
+btn.disabled = !target || phase !== 'playing';
+btn.textContent = target ? target.label : 'ACTION';
+btn.style.opacity = target ? '1' : '0.55';
+}
+function performInteraction(){
+if(phase !== 'playing' || !player || !player.alive) return;
+var target = getNearbyInteraction();
+if(!target){ toast('به در، تخت یا یخچال نزدیک شو'); return; }
+var h = target.house;
+if(target.type === 'door'){
+var door = h.door;
+if(!door || door.broken || door.open) return;
+door.open = true; door.locked = false;
+if(door.collider) door.collider.disabled = true;
+if(door.group) door.group.rotation.y = -Math.PI * 0.42;
+showBanner('DOOR OPEN', '#4ade80', '');
+SFX.buy();
+return;
+}
+if(target.type === 'bed'){
+var danger = false;
+for(var z = 0; z < zombies.length; z++){
+if(!zombies[z].dead && dist2D(player.x, player.z, zombies[z].x, zombies[z].z) < 10){ danger = true; break; }
+}
+if(danger){ toast('زامبی نزدیک است؛ فعلاً نمی‌توانی بخوابی'); return; }
+var total = DAY_DURATION + NIGHT_DURATION;
+var cyc = dayTime % total;
+var advance = total - cyc;
+dayTime += advance + 1;
+var healed = Math.min(player.maxHp, player.hp + 35) - player.hp;
+player.hp += healed; player.invuln = Math.max(player.invuln || 0, 3);
+showBanner('GOOD MORNING', '#facc15', '+' + Math.round(healed) + ' HP');
+SFX.buy(); updateHUD(); return;
+}
+if(target.type === 'fridge'){
+if(h.fridgeCooldown > 0){ toast('یخچال فعلاً خالی است'); return; }
+var ids = ['beans','tuna','vegetable','herb'];
+var fid = ids[Math.floor(Math.random() * ids.length)];
+player.inv.food[fid] = (player.inv.food[fid] || 0) + 1;
+h.fridgeCooldown = 45;
+toast('پیدا شد: ' + FOODS[fid].emoji + ' ' + FOODS[fid].name);
+SFX.buy(); return;
+}
+if(target.type === 'farm'){
+if(h.farmCooldown > 0){ toast('محصولات هنوز آماده نیستند'); return; }
+player.inv.food.vegetable = (player.inv.food.vegetable || 0) + 1;
+h.farmCooldown = 60;
+toast('🥬 یک سبزی برداشت کردی؛ در کوله‌پشتی است');
+SFX.buy(); return;
 }
 }
 
@@ -1979,6 +2061,8 @@ if(phase === 'playing'){
 hudTimer += dt;
 if(hudTimer > 0.15){ updateHUD(); hudTimer = 0; }
 updatePlayer(dt);
+for(var hi = 0; hi < houses.length; hi++){ if(houses[hi].fridgeCooldown > 0) houses[hi].fridgeCooldown = Math.max(0, houses[hi].fridgeCooldown - dt); if(houses[hi].farmCooldown > 0) houses[hi].farmCooldown = Math.max(0, houses[hi].farmCooldown - dt); }
+updateInteractButton();
 updateZombies(dt);
 updateCoins(dt);
 updateProjectiles(dt);
@@ -1996,6 +2080,10 @@ lastNetSyncT += dt;
 if(lastNetSyncT > 0.1){
 netPublish('action', { type:'move', pid:myId, x:player.x, z:player.z, angle:player.angle });
 lastNetSyncT = 0;
+}
+if(isHost){
+lastHostBroadcastT += dt;
+if(lastHostBroadcastT > 2){ netPublish('host', { type:'heartbeat', pid:myId, ts:Date.now() }); lastHostBroadcastT = 0; }
 }
 remotePlayers.forEach(function(rp){
 rp.x += (rp.targetX - rp.x) * Math.min(1, dt * 10);
@@ -2100,6 +2188,7 @@ playerMesh.position.set(player.x, 0, player.z);
 scene.add(playerMesh);
 
 phase = 'playing';
+updateInteractButton();
 var hud = $('hud'); if(hud) hud.style.display = 'block';
 var menu = $('menu'); if(menu) menu.style.display = 'none';
 showBanner('WAVE 1', '#ffd24d', 'Survive!');
@@ -2163,7 +2252,13 @@ $('gameOver').classList.remove('show');
 if(playerMesh){ scene.remove(playerMesh); playerMesh = null; }
 upgLv = {};
 player = freshPlayer();
-startGame();
+if(isOnline){
+phase = 'loading'; hostId = null; hostTs = 0; isHost = false;
+connectOnline().then(function(){ startGame(); }).catch(function(){
+toast('اتصال آنلاین برقرار نشد؛ دوباره تلاش کن');
+$('gameOver').classList.add('show'); phase = 'gameover';
+});
+} else { startGame(); }
 }
 
 // ===================== INPUT =====================
@@ -2174,6 +2269,7 @@ keys[k] = true;
 if(phase === 'playing' && player){
 if(k === 'r') startReload();
 if(k === 'q') swapWeapon();
+if(k === 'e') performInteraction();
 if(k === ' '){ e.preventDefault(); firing = true; }
 if(k === 'shift' && player.dashCd <= 0){ player.dashT = 0.3; player.dashCd = 2; }
 }
@@ -2222,7 +2318,7 @@ function updateJoy(cx, cy){
 var dx = cx - joyBaseCX, dy = cy - joyBaseCY;
 var d = Math.hypot(dx, dy);
 if(d > joyMaxR){ dx = dx / d * joyMaxR; dy = dy / d * joyMaxR; }
-joyX = -dx / joyMaxR; joyY = -dy / joyMaxR;
+joyX = dx / joyMaxR; joyY = dy / joyMaxR;
 if(joyKnob){
 joyKnob.style.opacity = '1';
 joyKnob.style.left = (joyBaseCX + dx - 26) + 'px';
@@ -2242,6 +2338,8 @@ fireBtn.addEventListener('touchcancel', function(){ firing = false; });
 }
 var dashBtn = $('btnDash');
 if(dashBtn) dashBtn.addEventListener('touchstart', function(e){ e.preventDefault(); if(player && player.dashCd <= 0){ player.dashT = 0.3; player.dashCd = 2; } }, { passive:false });
+var interactBtn = $('btnInteract');
+if(interactBtn) interactBtn.addEventListener('click', performInteraction);
 var shopBtn = $('topShopBtn');
 if(shopBtn) shopBtn.addEventListener('click', openShop);
 }
@@ -2372,4 +2470,4 @@ r.readAsDataURL(file);
 });
 </script>
 </body>
- </html>
+</html>
