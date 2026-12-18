@@ -684,7 +684,7 @@ var dx = x - c.x, dz = z - c.z;
 var nx = Math.max(-c.hx, Math.min(c.hx, dx));
 var nz = Math.max(-c.hz, Math.min(c.hz, dz));
 var ox = dx - nx, oz = dz - nz;
-var d2 = oxox + ozoz;
+var d2 = ox*ox + oz*oz;
 if(d2 < radius*radius){
 var d = Math.sqrt(d2);
 if(d > 0.0001){ x += ox/d * (radius - d); z += oz/d * (radius - d); }
@@ -2372,4 +2372,4 @@ r.readAsDataURL(file);
 });
 </script>
 </body>
-  </html>
+ </html>
