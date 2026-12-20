@@ -245,7 +245,9 @@ window.addEventListener('error', function(e){
 var HOUSE_SLOTS=10, HOUSE_RING_RADIUS=120, HOUSE_HALF=4.5;
 var SHOP={x:0,z:-75,w:10,d:8};
 var FOREST={x:0,z:-250,radius:50};
-var SEA={x:210,z:110,r:55};
+var SEA={x:250,z:-40,r:80};
+var SEA_COL=null;
+var BOATS=[];
 var STATION={x:-170,z:-40};
 var SHOP_DEFS=[
   {id:'market',name:'سوپرمارکت',x:0,z:-75,color:'#f59e0b'},
@@ -471,6 +473,59 @@ var SFX={
 
 // ===================== VOICE (میکروفون) =====================
 // دکمه سبز = میکروفون روشن و فعال، قرمز = خاموش یا قطع
+
+// ===================== صدا از کانال آنلاین (بدون اتصال مستقیم) =====================
+var VOXMODE=true;
+var VOX={ctx:null,proc:null,src:null,next:{}};
+function voxCtx(){
+  if(!VOX.ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; VOX.ctx=new AC(); }
+  if(VOX.ctx.state==='suspended') VOX.ctx.resume();
+  return VOX.ctx;
+}
+function voxStart(){
+  if(VOX.proc||!Voice.stream) return;
+  if(!voxCtx()) return;
+  VOX.src=VOX.ctx.createMediaStreamSource(Voice.stream);
+  VOX.proc=VOX.ctx.createScriptProcessor(4096,1,1);
+  var step=Math.max(1,Math.round(VOX.ctx.sampleRate/8000));
+  VOX.proc.onaudioprocess=function(e){
+    if(Voice.muted||!Voice.enabled) return;
+    var inp=e.inputBuffer.getChannelData(0);
+    var n=Math.floor(inp.length/step), out=new Int16Array(n), energy=0;
+    for(var i=0;i<n;i++){
+      var sum=0;
+      for(var j=0;j<step;j++) sum+=inp[i*step+j];
+      var v=Math.max(-1,Math.min(1,sum/step));
+      energy+=v*v;
+      out[i]=v<0?v*32768:v*32767;
+    }
+    if(n===0||Math.sqrt(energy/n)<0.01) return;
+    var u8=new Uint8Array(out.buffer), bin='';
+    for(var k=0;k<u8.length;k+=8192) bin+=String.fromCharCode.apply(null,u8.subarray(k,k+8192));
+    netPublish('vox',{d:btoa(bin)});
+  };
+  VOX.src.connect(VOX.proc);
+  VOX.proc.connect(VOX.ctx.destination);
+}
+function voxPlay(pid,b64){
+  if(Voice.deaf||!voxCtx()) return;
+  try{
+    var bin=atob(b64), u8=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+    var i16=new Int16Array(u8.buffer,0,Math.floor(u8.length/2));
+    var f=new Float32Array(i16.length);
+    for(var j=0;j<i16.length;j++) f[j]=i16[j]/32768;
+    if(VOX.ctx.state==='suspended') VOX.ctx.resume();
+    var buf=VOX.ctx.createBuffer(1,f.length,8000);
+    buf.copyToChannel(f,0);
+    var src=VOX.ctx.createBufferSource();
+    src.buffer=buf; src.connect(VOX.ctx.destination);
+    var now=VOX.ctx.currentTime, t=VOX.next[pid]||0;
+    if(t<now+0.12) t=now+0.12;
+    src.start(t);
+    VOX.next[pid]=t+buf.duration;
+  }catch(err){}
+}
 var RTC_CFG={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.stunprotocol.org:3478'}]};
 var Voice={
   peer:null, stream:null, calls:new Map(), audios:new Map(), pcs:new Map(),
@@ -493,7 +548,7 @@ var Voice={
     this.busy=true; this.paint();
     navigator.mediaDevices.getUserMedia({audio:true,video:false}).then(function(st){
       self.stream=st; self.enabled=true; self.muted=false; self.busy=false;
-      self.createPeer(); if(self.peer&&self.peer.open) self.callAll(); self.applyTx(); self.paint();
+      self.createPeer(); self.applyTx(); self.paint(); voxStart();
       toast('🎤 میکروفون فعال شد',2000);
     }).catch(function(e){
       self.busy=false; self.paint();
@@ -515,6 +570,7 @@ var Voice={
   callAll:function(){ var self=this; remotePlayers.forEach(function(rp){ self.link(rp.id); }); },
   callPeer:function(pid){ return this.link(pid); },
   link:function(pid){
+    if(VOXMODE) return null;
     if(this.pcs.has(pid)) return this.pcs.get(pid).pc;
     var self=this;
     var pc=new RTCPeerConnection(RTC_CFG);
@@ -651,6 +707,7 @@ function connectOnline(){
 function handleNetMsg(data,topic){
   if(!data||data.pid===myId) return;
   if(topic.indexOf('/voice')>=0){ if(data.to===myId) Voice.onSig(data.pid,data); return; }
+  if(topic.indexOf('/vox')>=0){ if(data.d) voxPlay(data.pid,data.d); return; }
   if(topic.indexOf('/lobby')>=0){
     if(data.type==='join'){
       addRemotePlayer(data);
@@ -899,7 +956,7 @@ function buildWorld(){
   moonLight.position.set(-200,200,-260); scene.add(moonLight);
 
   buildSky(); buildClouds(); buildGround(); buildArenaWalls(); buildProps();
-  buildAllHouses(); buildShops(); buildSea(); buildStation(); buildTunnelBase();
+  buildAllHouses(); buildShops(); buildSea(); buildBoats(); buildStation(); buildTunnelBase();
   buildNature(); buildFireflies(); initPools(); initDmgPool();
   onResize();
 }
@@ -1156,8 +1213,80 @@ function buildSea(){
   sand.rotation.x=-Math.PI/2; sand.position.set(SEA.x,0.03,SEA.z); scene.add(sand);
   seaMesh=new THREE.Mesh(new THREE.CircleGeometry(SEA.r,48),new THREE.MeshStandardMaterial({color:0x1d6fa8,metalness:0.4,roughness:0.1,transparent:true,opacity:0.92}));
   seaMesh.rotation.x=-Math.PI/2; seaMesh.position.set(SEA.x,0.07,SEA.z); scene.add(seaMesh);
-  colliders.push({x:SEA.x,z:SEA.z,r:SEA.r+0.5});
+  SEA_COL={x:SEA.x,z:SEA.z,r:SEA.r+0.5}; colliders.push(SEA_COL);
   addLabel('SEA','#60a5fa',3,SEA.x,4,SEA.z);
+}
+
+function buildBoatMesh(kind){
+  var g=new THREE.Group();
+  if(kind==='boat'){
+    var hull=new THREE.Mesh(new THREE.BoxGeometry(6,0.9,2.6),mat(0xf8fafc,0.4)); hull.position.y=0.5; g.add(hull);
+    var stripe=new THREE.Mesh(new THREE.BoxGeometry(6.04,0.2,2.64),mat(0xdc2626,0.5)); stripe.position.y=0.5; g.add(stripe);
+    var cabin=new THREE.Mesh(new THREE.BoxGeometry(2,1.2,1.8),mat(0x94a3b8,0.6)); cabin.position.set(-0.6,1.5,0); g.add(cabin);
+    var glass=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.6,1.5),new THREE.MeshStandardMaterial({color:0x1e3a5a,roughness:0.1,metalness:0.9})); glass.position.set(0.4,1.5,0); g.add(glass);
+  } else {
+    var body=new THREE.Mesh(new THREE.BoxGeometry(2.8,0.6,1.1),mat(0x0ea5e9,0.35)); body.position.y=0.5; g.add(body);
+    var seat=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.4,0.8),mat(0x111827,0.6)); seat.position.set(-0.2,0.95,0); g.add(seat);
+    var nose=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.5,0.9),mat(0xfacc15,0.4)); nose.position.set(1.2,0.6,0); g.add(nose);
+  }
+  shadowAll(g);
+  return g;
+}
+function buildBoats(){
+  BOATS=[];
+  var sx=SEA.x-SEA.r+16;
+  var spots=[{k:'boat',x:sx,z:SEA.z-16},{k:'ski',x:sx,z:SEA.z+22}];
+  spots.forEach(function(sp){
+    var g=buildBoatMesh(sp.k);
+    g.position.set(sp.x,0.05,sp.z); g.rotation.y=0; scene.add(g);
+    BOATS.push({kind:sp.k,group:g,x:sp.x,z:sp.z,angle:0,speed:0,accel:sp.k==='boat'?60:110,max:sp.k==='boat'?90:150,occ:false});
+  });
+  addLabel('🚤 قایق و جت‌اسکی','#7dd3fc',3.2,sx,6,SEA.z);
+}
+function nearestBoat(maxD){
+  var best=null,bd=maxD;
+  BOATS.forEach(function(b){
+    if(b.occ) return;
+    var d=dist2D(player.x,player.z,b.x,b.z);
+    if(d<bd){ bd=d; best=b; }
+  });
+  return best;
+}
+function enterBoat(b){
+  if(player.boat||player.inCar||b.occ) return;
+  player.boat=b; b.occ=true; b.speed=0; firing=false;
+  if(SEA_COL) SEA_COL.disabled=true;
+  player.x=b.x; player.z=b.z;
+  toast(b.kind==='boat'?'🚤 سوار قایق شدی':'🛥 سوار جت‌اسکی شدی');
+}
+function exitBoat(){
+  var b=player.boat; if(!b) return;
+  var dx=b.x-SEA.x, dz=b.z-SEA.z, d=Math.hypot(dx,dz)||1;
+  var ex=SEA.x+dx/d*(SEA.r+16), ez=SEA.z+dz/d*(SEA.r+16);
+  player.boat=null; b.occ=false; b.speed=0;
+  if(SEA_COL) SEA_COL.disabled=false;
+  var rc=resolveCollision(ex,ez,0.6);
+  player.x=rc[0]; player.z=rc[1];
+  toast('🚶 به ساحل برگشتی');
+}
+function updateBoat(dt,b){
+  var throttle=-joyY, steer=joyX;
+  if(keys['w']||keys['W']||keys['ArrowUp']) throttle+=1;
+  if(keys['s']||keys['S']||keys['ArrowDown']) throttle-=1;
+  if(keys['d']||keys['D']||keys['ArrowRight']) steer+=1;
+  if(keys['a']||keys['A']||keys['ArrowLeft']) steer-=1;
+  throttle=clamp(throttle,-1,1); steer=clamp(steer,-1,1);
+  b.speed+=throttle*b.accel*dt;
+  b.speed*=Math.pow(0.4,dt);
+  b.speed=clamp(b.speed,-b.max*0.4,b.max);
+  if(Math.abs(b.speed)>0.5) b.angle-=steer*(b.kind==='boat'?1.3:2.2)*dt*Math.sign(b.speed);
+  var nx=b.x+Math.cos(b.angle)*b.speed*dt, nz=b.z-Math.sin(b.angle)*b.speed*dt;
+  var dx=nx-SEA.x, dz=nz-SEA.z, d=Math.hypot(dx,dz), lim=SEA.r-8;
+  if(d>lim){ nx=SEA.x+dx/d*lim; nz=SEA.z+dz/d*lim; b.speed*=0.5; }
+  b.x=nx; b.z=nz;
+  b.group.position.set(b.x,0.05,b.z);
+  b.group.rotation.y=b.angle;
+  player.x=b.x; player.z=b.z; player.angle=b.angle;
 }
 // پمپ بنزین با اپراتور
 function buildStation(){
@@ -1205,11 +1334,11 @@ function buildTunnelBase(){
   var bed=new THREE.Group();
   var bb=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.4,3.2),mat(0x5a4030,0.85)); bb.position.y=0.4; bed.add(bb);
   var mt=new THREE.Mesh(new THREE.BoxGeometry(2,0.3,3),mat(0xc0a080,0.95)); mt.position.y=0.75; bed.add(mt);
-  bed.position.set(cx-12,0,cz-2); g.add(bed);
+  bed.position.set(-12,0,-2); g.add(bed);
   colliders.push({x:cx-12,z:cz-2,hx:1.1,hz:1.6});
-  var crate=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.4,1.6),mat(0x7c5a2e,0.9)); crate.position.set(cx+8,0.7,cz); g.add(crate);
+  var crate=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.4,1.6),mat(0x7c5a2e,0.9)); crate.position.set(8,0.7,0); g.add(crate);
   colliders.push({x:cx+8,z:cz,hx:0.8,hz:0.8});
-  var lad=new THREE.Mesh(new THREE.BoxGeometry(0.8,3,0.2),mat(0x92400e,0.8)); lad.position.set(cx+13,1.5,cz-4.6); g.add(lad);
+  var lad=new THREE.Mesh(new THREE.BoxGeometry(0.8,3,0.2),mat(0x92400e,0.8)); lad.position.set(13,1.5,-4.6); g.add(lad);
   [[cx-8,cz],[cx+6,cz]].forEach(function(p){
     var pl=new THREE.PointLight(0xffe8b0,1.4,18); pl.position.set(p[0],2.6,p[1]); scene.add(pl);
   });
@@ -1568,7 +1697,7 @@ function getAimAngle(w){
   return player.angle;
 }
 function tryShoot(){
-  if(!player||!player.alive||player.inCar||player.busy||player.reloading||player.fireCd>0||phase!=='playing') return;
+  if(!player||!player.alive||player.inCar||player.boat||player.busy||player.reloading||player.fireCd>0||phase!=='playing') return;
   var w=WEAPONS[player.weapon];
   if(!w) return;
   if((player.magAmmo[player.weapon]||0)<=0){
@@ -1857,6 +1986,9 @@ function getAction(){
     return null;
   }
   if(player.inCar) return {label:'🚶 پیاده',fn:exitCar};
+  if(player.boat) return {label:'🚶 نزول از '+(player.boat.kind==='boat'?'قایق':'جت‌اسکی'),fn:exitBoat};
+  var bt=nearestBoat(50);
+  if(bt) return {label:bt.kind==='boat'?'🚤 سوار قایق':'🛥 سوار جت‌اسکی',fn:function(){ enterBoat(bt); }};
   var car=nearestCar(3.5);
   if(car) return {label:'🚗 سوار',fn:function(){ enterCar(car); }};
   for(var i=0;i<houses.length;i++){
@@ -2079,6 +2211,7 @@ function updatePlayer(dt){
     return;
   }
   if(player.inCar){ updateCar(dt,player.inCar); updatePlayerMesh(); return; }
+  if(player.boat){ updateBoat(dt,player.boat); updatePlayerMesh(); return; }
 
   var ix=joyX, iz=joyY;
   if(keys['w']||keys['W']||keys['ArrowUp']) iz-=1;
@@ -2105,7 +2238,7 @@ function updatePlayerMesh(){
   playerMesh.group.rotation.y=player.angle;
   var sw=Math.sin(playerAnimPhase)*0.6;
   playerMesh.legL.rotation.x=sw; playerMesh.legR.rotation.x=-sw;
-  playerMesh.group.visible=!player.inCar&&camMode!==3;
+  playerMesh.group.visible=!player.inCar&&!player.boat&&camMode!==3;
 }
 function spawnPlayerMesh(){
   playerMesh=buildPlayer(mySkin.color,mySkin.accent,true);
