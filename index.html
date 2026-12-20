@@ -476,53 +476,71 @@ var SFX={
 
 // ===================== صدا از کانال آنلاین (بدون اتصال مستقیم) =====================
 var VOXMODE=true;
-var VOX={ctx:null,proc:null,src:null,next:{}};
+var VOX={ctx:null,proc:null,src:null,gain:null,next:{},rate:8000};
 function voxCtx(){
-  if(!VOX.ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; VOX.ctx=new AC(); }
-  if(VOX.ctx.state==='suspended') VOX.ctx.resume();
+  if(!VOX.ctx){
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null;
+    try{ VOX.ctx=new AC(); }catch(e){ return null; }
+  }
+  if(VOX.ctx.state==='suspended'){ try{ VOX.ctx.resume(); }catch(e){} }
   return VOX.ctx;
 }
+// موبایل/مرورگر تا اولین لمس اجازهٔ پخش صدا نمی‌دهد → با اولین تعامل کاربر AudioContext را بیدار می‌کنیم
+['touchstart','touchend','pointerdown','mousedown','click','keydown'].forEach(function(ev){
+  document.addEventListener(ev,function(){ voxCtx(); },{passive:true});
+});
 function voxStart(){
   if(VOX.proc||!Voice.stream) return;
-  if(!voxCtx()) return;
-  VOX.src=VOX.ctx.createMediaStreamSource(Voice.stream);
-  VOX.proc=VOX.ctx.createScriptProcessor(4096,1,1);
-  var step=Math.max(1,Math.round(VOX.ctx.sampleRate/8000));
+  var ctx=voxCtx(); if(!ctx) return;
+  VOX.src=ctx.createMediaStreamSource(Voice.stream);
+  VOX.proc=ctx.createScriptProcessor(4096,1,1);
+  var ratio=ctx.sampleRate/VOX.rate;
+  var hang=0;
   VOX.proc.onaudioprocess=function(e){
-    if(Voice.muted||!Voice.enabled) return;
+    if(Voice.muted||!Voice.enabled||!isOnline) return;
     var inp=e.inputBuffer.getChannelData(0);
-    var n=Math.floor(inp.length/step), out=new Int16Array(n), energy=0;
+    var n=Math.floor(inp.length/ratio), out=new Int16Array(n), energy=0;
     for(var i=0;i<n;i++){
-      var sum=0;
-      for(var j=0;j<step;j++) sum+=inp[i*step+j];
-      var v=Math.max(-1,Math.min(1,sum/step));
+      var a=Math.floor(i*ratio), b=Math.max(a+1,Math.floor((i+1)*ratio)), sum=0;
+      for(var j=a;j<b&&j<inp.length;j++) sum+=inp[j];
+      var v=Math.max(-1,Math.min(1,sum/(b-a)*1.8));
       energy+=v*v;
       out[i]=v<0?v*32768:v*32767;
     }
-    if(n===0||Math.sqrt(energy/n)<0.01) return;
+    if(n===0) return;
+    if(Math.sqrt(energy/n)>0.006) hang=4; else if(hang>0) hang--; else return;
     var u8=new Uint8Array(out.buffer), bin='';
     for(var k=0;k<u8.length;k+=8192) bin+=String.fromCharCode.apply(null,u8.subarray(k,k+8192));
-    netPublish('vox',{d:btoa(bin)});
+    netPublish('vox',{pid:myId,r:VOX.rate,d:btoa(bin)});
   };
   VOX.src.connect(VOX.proc);
-  VOX.proc.connect(VOX.ctx.destination);
+  var mute=ctx.createGain(); mute.gain.value=0;
+  VOX.proc.connect(mute); mute.connect(ctx.destination);
 }
-function voxPlay(pid,b64){
-  if(Voice.deaf||!voxCtx()) return;
+function voxPlay(pid,b64,rate){
+  if(Voice.deaf) return;
+  var ctx=voxCtx(); if(!ctx) return;
   try{
     var bin=atob(b64), u8=new Uint8Array(bin.length);
     for(var i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
     var i16=new Int16Array(u8.buffer,0,Math.floor(u8.length/2));
-    var f=new Float32Array(i16.length);
-    for(var j=0;j<i16.length;j++) f[j]=i16[j]/32768;
-    if(VOX.ctx.state==='suspended') VOX.ctx.resume();
-    var buf=VOX.ctx.createBuffer(1,f.length,8000);
+    var inRate=rate||8000, outRate=ctx.sampleRate;
+    var outLen=Math.floor(i16.length*outRate/inRate);
+    if(outLen<2) return;
+    var f=new Float32Array(outLen);
+    for(var j=0;j<outLen;j++){
+      var p=j*inRate/outRate, i0=Math.floor(p), i1=Math.min(i16.length-1,i0+1), fr=p-i0;
+      f[j]=((i16[i0]||0)*(1-fr)+(i16[i1]||0)*fr)/32768;
+    }
+    var buf=ctx.createBuffer(1,outLen,outRate);
     buf.copyToChannel(f,0);
-    var src=VOX.ctx.createBufferSource();
-    src.buffer=buf; src.connect(VOX.ctx.destination);
-    var now=VOX.ctx.currentTime, t=VOX.next[pid]||0;
-    if(t<now+0.12) t=now+0.12;
-    src.start(t);
+    var s=ctx.createBufferSource();
+    s.buffer=buf;
+    if(!VOX.gain){ VOX.gain=ctx.createGain(); VOX.gain.gain.value=1.6; VOX.gain.connect(ctx.destination); }
+    s.connect(VOX.gain);
+    var now=ctx.currentTime, t=VOX.next[pid]||0;
+    if(t<now+0.15||t>now+1.5) t=now+0.15;
+    s.start(t);
     VOX.next[pid]=t+buf.duration;
   }catch(err){}
 }
@@ -546,9 +564,11 @@ var Voice={
       toast('❌ میکروفون فقط روی آدرس https یا localhost کار می‌کند',3200); return;
     }
     this.busy=true; this.paint();
-    navigator.mediaDevices.getUserMedia({audio:true,video:false}).then(function(st){
+    voxCtx();
+    navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false}).then(function(st){
       self.stream=st; self.enabled=true; self.muted=false; self.busy=false;
       self.createPeer(); self.applyTx(); self.paint(); voxStart();
+      if(!isOnline) toast('ℹ️ صدا فقط در حالت آنلاین ارسال می‌شود',2600);
       toast('🎤 میکروفون فعال شد',2000);
     }).catch(function(e){
       self.busy=false; self.paint();
@@ -653,7 +673,7 @@ var Voice={
   },
   pttDown:false,
   applyTx:function(){
-    var on=this.enabled&&!this.muted&&this.pttDown;
+    var on=this.enabled&&!this.muted;
     if(this.stream) this.stream.getAudioTracks().forEach(function(t){ t.enabled=on; });
     this.paint(); paintPtt();
   },
@@ -707,7 +727,7 @@ function connectOnline(){
 function handleNetMsg(data,topic){
   if(!data||data.pid===myId) return;
   if(topic.indexOf('/voice')>=0){ if(data.to===myId) Voice.onSig(data.pid,data); return; }
-  if(topic.indexOf('/vox')>=0){ if(data.d) voxPlay(data.pid,data.d); return; }
+  if(topic.indexOf('/vox')>=0){ if(data.d&&data.pid) voxPlay(data.pid,data.d,data.r); return; }
   if(topic.indexOf('/lobby')>=0){
     if(data.type==='join'){
       addRemotePlayer(data);
@@ -2563,7 +2583,7 @@ $('spkBtn').addEventListener('click',function(){
 paintSpk();
 function paintPtt(){
   var b=$('pttBtn'); if(!b) return;
-  var tx=Voice.enabled&&!Voice.muted&&Voice.pttDown;
+  var tx=Voice.enabled&&!Voice.muted;
   b.classList.toggle('tx',!!tx);
   b.innerHTML=tx?'🎙<br>در حال صحبت':'🎙<br>صحبت';
 }
