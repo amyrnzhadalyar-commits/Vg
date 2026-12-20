@@ -72,12 +72,13 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #packBtn{top:58px;border-color:rgba(168,85,247,.6);color:#c084fc}
 #mapBtn{top:84px;border-color:rgba(56,189,248,.65);color:#38bdf8}
 #camBtn{top:110px;border-color:rgba(250,204,21,.65);color:#facc15;font-size:11px}
+#spkBtn{top:162px}
 #voiceBtn{top:136px;border:1.5px solid #ef4444;background:rgba(220,38,38,.95);color:#fff;font-size:9px;font-weight:900;padding:4px 8px}
 #playerListPanel{position:absolute;left:10px;top:140px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:5px;min-width:110px;display:none;font-size:9px;max-height:120px;overflow-y:auto}
 #playerListPanel.show{display:block}
 .plp-item{display:flex;gap:4px;padding:1px 0;color:#e2e8f0;font-weight:700;font-size:9px;align-items:center}
 .plp-item .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-#minimapWrap{position:absolute;right:10px;top:162px;width:85px;height:85px;border-radius:50%;overflow:hidden;border:2px solid #facc15;background:rgba(5,12,8,.85);pointer-events:auto}
+#minimapWrap{position:absolute;right:10px;top:196px;width:85px;height:85px;border-radius:50%;overflow:hidden;border:2px solid #facc15;background:rgba(5,12,8,.85);pointer-events:auto}
 #minimapCanvas{width:100%;height:100%;display:block}
 #weaponTxt{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;font-size:10px;font-weight:800;color:#e2e8f0;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:7px;border:1px solid rgba(255,255,255,.2)}
 #reloadTxt{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);font-size:10px;font-weight:900;color:#ffb020;display:none}
@@ -107,7 +108,7 @@ body.has-touch #touch{display:block}
 #btnReload{right:90px;bottom:26px;width:44px;height:44px;background:rgba(37,99,235,.85);font-size:8px}
 #btnDash{right:22px;bottom:94px;width:44px;height:44px;background:rgba(6,182,212,.85);font-size:8px}
 #btnSwap{right:94px;bottom:86px;width:44px;height:44px;background:rgba(168,85,247,.85);font-size:8px}
-#btnAct{left:146px;bottom:40px;width:auto;min-width:120px;height:46px;border-radius:12px;padding:0 12px;font-size:12px;background:rgba(22,163,74,.9);display:none}
+#btnAct{left:18px;bottom:222px;width:auto;min-width:120px;height:46px;border-radius:12px;padding:0 12px;font-size:12px;background:rgba(22,163,74,.9);display:none}
 .modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(3,4,8,.92);padding:12px}
 .modal.show{display:flex}
 .modalCard{background:#0d1118;border:1px solid rgba(255,255,255,.16);border-radius:16px;max-width:520px;width:100%;padding:18px;max-height:90vh;overflow:auto;touch-action:pan-y}
@@ -130,6 +131,10 @@ body.has-touch #touch{display:block}
 #errorBox.show{display:flex}
 #errorBox .errCard{background:#1a0808;border:2px solid #ef4444;border-radius:12px;padding:20px;max-width:600px}
 #errorBox pre{background:#000;padding:10px;border-radius:8px;font-size:11px;text-align:left;overflow:auto;max-height:200px;color:#ff9999;white-space:pre-wrap}
+</style>
+<style>
+#pttBtn{display:none!important;position:fixed;left:18px;bottom:150px;width:60px;height:60px;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:rgba(0,0,0,.6);color:#fff;font-weight:900;font-size:10px;line-height:1.1;z-index:16;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;text-align:center;-webkit-user-select:none;user-select:none;cursor:pointer;box-shadow:0 0 0 0 rgba(0,0,0,0)}
+#pttBtn.tx{background:rgba(220,38,38,.92);border-color:#fecaca;box-shadow:0 0 14px rgba(239,68,68,.8)}
 </style>
 </head>
 <body>
@@ -193,6 +198,7 @@ body.has-touch #touch{display:block}
 <button class="rbtn" id="mapBtn">🗺️ MAP</button>
 <button class="rbtn" id="camBtn">👁️</button>
 <button class="rbtn" id="voiceBtn">🎤 OFF</button>
+<button class="rbtn" id="spkBtn" style="top:162px;border:1.5px solid #22c55e;background:rgba(22,163,74,.95);color:#fff">🔊 صدا</button>
 <div id="minimapWrap"><canvas id="minimapCanvas" width="85" height="85"></canvas></div>
 <div id="crosshair"></div>
 <div id="comboTxt">x2</div>
@@ -224,6 +230,7 @@ body.has-touch #touch{display:block}
 <div id="accountModal" class="modal"><div class="modalCard"><h2>👤 حساب کاربری</h2><div id="accStats"></div><h2>🛍️ فروشگاه اکانت</h2><div class="shopList" id="accShopList"></div><button id="accCloseBtn" class="bgh">CLOSE</button></div></div>
 <div id="fullMap" class="modal"><div class="modalCard" style="max-width:560px"><h2>🗺️ نقشه</h2><canvas id="fullMapCanvas" width="520" height="520" style="width:100%;border-radius:8px;background:#0a1218;display:block"></canvas><div style="display:flex;gap:8px;margin-top:8px;font-size:10px;flex-wrap:wrap;justify-content:center"><span style="color:#60a5fa">▲ شما</span><span style="color:#ef4444">● زامبی</span><span style="color:#ffd24d">■ خانه</span><span style="color:#ff3333">■ فروشگاه</span><span style="color:#f97316">■ پمپ بنزین</span><span style="color:#60a5fa">■ دریا</span><span style="color:#a3e635">■ پایگاه</span></div><button id="fullMapClose" class="bgh" style="margin-top:10px">CLOSE</button></div></div>
 <div id="storeModal" class="modal"><div class="modalCard"><h2 id="storeTitle"></h2><div id="storeCoins" style="font-size:16px;font-weight:900;color:#facc15;margin-bottom:8px"></div><div class="shopList" id="storeList"></div><button id="storeClose" class="bgh">CLOSE</button></div></div>
+<button id="pttBtn" title="نگه دار و صحبت کن (کیبورد: V)">🎙<br>صحبت</button>
 <div id="gameOver" class="modal"><div class="modalCard"><h1>YOU DIED</h1><div id="goStats"></div><button id="restartBtn" class="bb" style="margin-bottom:8px">RESTART</button><button id="backMenuBtn" class="bgh">بازگشت به منو</button></div></div>
 
 <script>
@@ -466,14 +473,14 @@ var SFX={
 // دکمه سبز = میکروفون روشن و فعال، قرمز = خاموش یا قطع
 var Voice={
   peer:null, stream:null, calls:new Map(), audios:new Map(),
-  enabled:false, muted:false, busy:false,
+  enabled:false, muted:false, busy:false, deaf:false,
   toggle:function(){
     if(this.busy) return;
     if(!this.enabled){ this.enable(); return; }
     this.muted=!this.muted;
     var self=this;
-    if(this.stream) this.stream.getAudioTracks().forEach(function(t){ t.enabled=!self.muted; });
-    this.audios.forEach(function(el){ el.muted=self.muted; });
+    this.applyTx();
+    this.audios.forEach(function(el){ el.muted=self.deaf; });
     this.paint();
   },
   enable:function(){
@@ -485,7 +492,7 @@ var Voice={
     this.busy=true; this.paint();
     navigator.mediaDevices.getUserMedia({audio:true,video:false}).then(function(st){
       self.stream=st; self.enabled=true; self.muted=false; self.busy=false;
-      self.createPeer(); self.paint();
+      self.createPeer(); if(self.peer&&self.peer.open) self.callAll(); self.applyTx(); self.paint();
       toast(window.Peer?'🎤 میکروفون فعال شد':'🎤 میکروفون فعال است (سرور صدا لود نشد)',2400);
     }).catch(function(e){
       self.busy=false; self.paint();
@@ -495,7 +502,8 @@ var Voice={
   },
   createPeer:function(){
     var self=this;
-    if(this.peer||!window.Peer) return;
+    if(this.peer) return;
+    if(!window.Peer){ toast('❌ کتابخانه‌ی صدا (PeerJS) لود نشد — CDN مسدود است؟',3800); return; }
     try{
       this.peer=new Peer('dzvoice12'+myId,{debug:0});
     }catch(e){ this.peer=null; return; }
@@ -506,6 +514,7 @@ var Voice={
       self.attach(call,String(call.peer).replace('dzvoice12',''));
     });
     this.peer.on('error',function(err){
+      if(err&&(err.type==='network'||err.type==='server-error'||err.type==='socket-error'||err.type==='socket-closed')) toast('❌ سرور صدا (PeerJS) در دسترس نیست',3800);
       if(err&&err.type==='unavailable-id'){
         setTimeout(function(){ try{ self.peer.destroy(); }catch(e){} self.peer=null; self.createPeer(); },2000);
       }
@@ -513,7 +522,7 @@ var Voice={
   },
   callAll:function(){
     var self=this;
-    remotePlayers.forEach(function(rp){ if(myId<rp.id) self.callPeer(rp.id); });
+    remotePlayers.forEach(function(rp){ self.callPeer(rp.id); });
   },
   callPeer:function(pid){
     if(!this.enabled||!this.peer||!this.peer.open||this.calls.has(pid)) return;
@@ -528,8 +537,8 @@ var Voice={
     call.on('stream',function(remote){
       var el=self.audios.get(pid);
       if(!el){ el=new Audio(); el.autoplay=true; self.audios.set(pid,el); }
-      el.srcObject=remote; el.muted=self.muted;
-      var p=el.play(); if(p&&p.catch) p.catch(function(){});
+      el.srcObject=remote; el.muted=self.deaf;
+      var p=el.play(); if(p&&p.catch) p.catch(function(){ toast('🔈 برای شنیدن صدا یک بار صفحه را لمس کن',3000); });
       self.paint();
     });
     var cleanup=function(){ self.dropCall(pid); };
@@ -551,6 +560,21 @@ var Voice={
     else if(!this.enabled) b.textContent='🎤 OFF';
     else if(this.muted) b.textContent='🔇 MUTE';
     else b.textContent='🎤 ON'+(this.calls.size?' ('+this.calls.size+')':'');
+  },
+  pttDown:false,
+  applyTx:function(){
+    var on=this.enabled&&!this.muted&&this.pttDown;
+    if(this.stream) this.stream.getAudioTracks().forEach(function(t){ t.enabled=on; });
+    this.paint(); paintPtt();
+  },
+  pttStart:function(){
+    this.pttDown=true;
+    if(!this.enabled&&!this.busy) this.enable();
+    this.applyTx();
+  },
+  pttEnd:function(){
+    this.pttDown=false;
+    this.applyTx();
   },
   shutdown:function(){
     var self=this;
@@ -612,7 +636,7 @@ function addRemotePlayer(data){
   parts.group.position.set(data.x||0,0,data.z||0);
   scene.add(parts.group);
   remotePlayers.set(data.pid,{id:data.pid,name:data.name,x:data.x||0,z:data.z||0,targetX:data.x||0,targetZ:data.z||0,angle:0,parts:parts});
-  if(Voice.enabled&&myId<data.pid) Voice.callPeer(data.pid);
+  if(Voice.enabled) Voice.callPeer(data.pid);
   updatePlayerList();
 }
 function removeRemotePlayer(pid){
@@ -2357,6 +2381,40 @@ $('camBtn').addEventListener('click',function(){
   updateHUD();
 });
 $('voiceBtn').addEventListener('click',function(){ Voice.toggle(); });
+function paintSpk(){
+  var b=$('spkBtn'); if(!b) return;
+  if(Voice.deaf){ b.textContent='🔇 صدا OFF'; b.style.background='rgba(220,38,38,.95)'; b.style.borderColor='#ef4444'; }
+  else { b.textContent='🔊 صدا ON'; b.style.background='rgba(22,163,74,.95)'; b.style.borderColor='#22c55e'; }
+}
+$('spkBtn').addEventListener('click',function(){
+  Voice.deaf=!Voice.deaf;
+  Voice.audios.forEach(function(el){ el.muted=Voice.deaf; });
+  paintSpk();
+  toast(Voice.deaf?'🔇 صدای دیگران قطع شد':'🔊 صدای دیگران روشن شد',1400);
+});
+paintSpk();
+function paintPtt(){
+  var b=$('pttBtn'); if(!b) return;
+  var tx=Voice.enabled&&!Voice.muted&&Voice.pttDown;
+  b.classList.toggle('tx',!!tx);
+  b.innerHTML=tx?'🎙<br>در حال صحبت':'🎙<br>صحبت';
+}
+(function(){
+  var b=$('pttBtn');
+  var dn=function(e){ e.preventDefault(); Voice.pttStart(); paintPtt(); };
+  var up=function(e){ if(e&&e.preventDefault) e.preventDefault(); Voice.pttEnd(); paintPtt(); };
+  b.addEventListener('touchstart',dn,{passive:false});
+  b.addEventListener('touchend',up,{passive:false});
+  b.addEventListener('touchcancel',up,{passive:true});
+  b.addEventListener('mousedown',dn);
+  window.addEventListener('mouseup',function(){ if(Voice.pttDown){ up(); } });
+  document.addEventListener('keydown',function(e){
+    if((e.key==='v'||e.key==='V')&&!e.repeat&&!isTypingTarget(e.target)){ Voice.pttStart(); paintPtt(); }
+  });
+  document.addEventListener('keyup',function(e){
+    if(e.key==='v'||e.key==='V'){ Voice.pttEnd(); paintPtt(); }
+  });
+})();
 $('mapBtn').addEventListener('click',function(){ $('fullMap').classList.add('show'); drawFullMap(); });
 $('fullMapClose').addEventListener('click',function(){ $('fullMap').classList.remove('show'); });
 $('topShopBtn').addEventListener('click',function(){ $('shopModal').classList.add('show'); renderShop(); });
