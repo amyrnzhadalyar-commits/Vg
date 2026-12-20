@@ -471,8 +471,9 @@ var SFX={
 
 // ===================== VOICE (میکروفون) =====================
 // دکمه سبز = میکروفون روشن و فعال، قرمز = خاموش یا قطع
+var RTC_CFG={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.stunprotocol.org:3478'}]};
 var Voice={
-  peer:null, stream:null, calls:new Map(), audios:new Map(),
+  peer:null, stream:null, calls:new Map(), audios:new Map(), pcs:new Map(),
   enabled:false, muted:false, busy:false, deaf:false,
   toggle:function(){
     if(this.busy) return;
@@ -493,43 +494,75 @@ var Voice={
     navigator.mediaDevices.getUserMedia({audio:true,video:false}).then(function(st){
       self.stream=st; self.enabled=true; self.muted=false; self.busy=false;
       self.createPeer(); if(self.peer&&self.peer.open) self.callAll(); self.applyTx(); self.paint();
-      toast(window.Peer?'🎤 میکروفون فعال شد':'🎤 میکروفون فعال است (سرور صدا لود نشد)',2400);
+      toast('🎤 میکروفون فعال شد',2000);
     }).catch(function(e){
       self.busy=false; self.paint();
       var msg=(e&&e.name==='NotAllowedError')?'اجازه میکروفون داده نشد (از تنظیمات مرورگر فعال کن)':((e&&e.name==='NotFoundError')?'میکروفونی پیدا نشد':((e&&e.message)||'خطا'));
       toast('❌ '+msg,3200);
     });
   },
-  createPeer:function(){
+  createPeer:function(){ this.addLocal(); },
+  addLocal:function(){
     var self=this;
-    if(this.peer) return;
-    if(!window.Peer){ toast('❌ کتابخانه‌ی صدا (PeerJS) لود نشد — CDN مسدود است؟',3800); return; }
+    this.pcs.forEach(function(e){ self.addTracksTo(e.pc); });
+  },
+  addTracksTo:function(pc){
+    var self=this;
+    if(!this.stream) return;
+    var have=pc.getSenders().map(function(x){ return x.track; });
+    this.stream.getTracks().forEach(function(t){ if(have.indexOf(t)<0) pc.addTrack(t,self.stream); });
+  },
+  callAll:function(){ var self=this; remotePlayers.forEach(function(rp){ self.link(rp.id); }); },
+  callPeer:function(pid){ return this.link(pid); },
+  link:function(pid){
+    if(this.pcs.has(pid)) return this.pcs.get(pid).pc;
+    var self=this;
+    var pc=new RTCPeerConnection(RTC_CFG);
+    var e={pc:pc,making:false,ignore:false};
+    this.pcs.set(pid,e);
+    pc.onicecandidate=function(ev){ if(ev.candidate) netPublish('voice',{pid:myId,to:pid,ice:ev.candidate}); };
+    pc.onnegotiationneeded=async function(){
+      try{
+        e.making=true;
+        await pc.setLocalDescription();
+        netPublish('voice',{pid:myId,to:pid,desc:pc.localDescription});
+      }catch(err){} finally{ e.making=false; }
+    };
+    pc.ontrack=function(ev){
+      var el=self.audios.get(pid);
+      if(!el){ el=new Audio(); el.autoplay=true; self.audios.set(pid,el); }
+      el.srcObject=ev.streams[0]||new MediaStream([ev.track]);
+      el.muted=self.deaf;
+      var pr=el.play(); if(pr&&pr.catch) pr.catch(function(){ toast('🔈 برای شنیدن صدا یک بار صفحه را لمس کن',3000); });
+      var rp=remotePlayers.get(pid);
+      toast('🔊 صدای '+(rp?rp.name:'بازیکن')+' وصل شد',1600);
+    };
+    pc.onconnectionstatechange=function(){
+      if(pc.connectionState==='failed') toast('❌ صدا با یک بازیکن وصل نشد (شبکه یا NAT)',3200);
+    };
+    this.addTracksTo(pc);
+    return pc;
+  },
+  onSig:async function(pid,d){
+    var e=this.pcs.get(pid);
+    if(!e){ this.link(pid); e=this.pcs.get(pid); }
+    var pc=e.pc;
     try{
-      this.peer=new Peer('dzvoice12'+myId,{debug:0});
-    }catch(e){ this.peer=null; return; }
-    this.peer.on('open',function(){ self.callAll(); });
-    this.peer.on('call',function(call){
-      if(!self.stream){ try{ call.close(); }catch(e){} return; }
-      call.answer(self.stream);
-      self.attach(call,String(call.peer).replace('dzvoice12',''));
-    });
-    this.peer.on('error',function(err){
-      if(err&&(err.type==='network'||err.type==='server-error'||err.type==='socket-error'||err.type==='socket-closed')) toast('❌ سرور صدا (PeerJS) در دسترس نیست',3800);
-      if(err&&err.type==='unavailable-id'){
-        setTimeout(function(){ try{ self.peer.destroy(); }catch(e){} self.peer=null; self.createPeer(); },2000);
+      if(d.desc){
+        var desc=d.desc;
+        var polite=myId<pid;
+        var collision=desc.type==='offer'&&(e.making||pc.signalingState!=='stable');
+        e.ignore=!polite&&collision;
+        if(e.ignore) return;
+        await pc.setRemoteDescription(desc);
+        if(desc.type==='offer'){
+          await pc.setLocalDescription();
+          netPublish('voice',{pid:myId,to:pid,desc:pc.localDescription});
+        }
+      } else if(d.ice){
+        try{ await pc.addIceCandidate(d.ice); }catch(err){ if(!e.ignore) throw err; }
       }
-    });
-  },
-  callAll:function(){
-    var self=this;
-    remotePlayers.forEach(function(rp){ self.callPeer(rp.id); });
-  },
-  callPeer:function(pid){
-    if(!this.enabled||!this.peer||!this.peer.open||this.calls.has(pid)) return;
-    try{
-      var c=this.peer.call('dzvoice12'+pid,this.stream);
-      if(c) this.attach(c,pid);
-    }catch(e){}
+    }catch(err){}
   },
   attach:function(call,pid){
     var self=this;
@@ -546,6 +579,7 @@ var Voice={
     this.paint();
   },
   dropCall:function(pid){
+    var pe=this.pcs.get(pid); if(pe){ try{ pe.pc.close(); }catch(x){} this.pcs.delete(pid); }
     var c=this.calls.get(pid); if(c){ try{ c.close(); }catch(e){} }
     this.calls.delete(pid);
     var el=this.audios.get(pid); if(el){ el.pause(); el.srcObject=null; this.audios.delete(pid); }
@@ -616,6 +650,7 @@ function connectOnline(){
 }
 function handleNetMsg(data,topic){
   if(!data||data.pid===myId) return;
+  if(topic.indexOf('/voice')>=0){ if(data.to===myId) Voice.onSig(data.pid,data); return; }
   if(topic.indexOf('/lobby')>=0){
     if(data.type==='join'){
       addRemotePlayer(data);
@@ -636,7 +671,7 @@ function addRemotePlayer(data){
   parts.group.position.set(data.x||0,0,data.z||0);
   scene.add(parts.group);
   remotePlayers.set(data.pid,{id:data.pid,name:data.name,x:data.x||0,z:data.z||0,targetX:data.x||0,targetZ:data.z||0,angle:0,parts:parts});
-  if(Voice.enabled) Voice.callPeer(data.pid);
+  Voice.callPeer(data.pid);
   updatePlayerList();
 }
 function removeRemotePlayer(pid){
